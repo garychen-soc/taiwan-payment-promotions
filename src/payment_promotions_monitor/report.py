@@ -301,6 +301,7 @@ def build_payload(
         "coverage_by_provider": by_provider,
         "changes": changes or [],
         "source_failures": failed,
+        "catalogue_accounting": run.catalogue_accounting,
         "coverage_gaps": coverage_gaps,
     }
 

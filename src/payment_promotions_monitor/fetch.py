@@ -32,6 +32,8 @@ class FetchResult:
     text: str
     content_type: str
     content_hash: str
+    catalogue_total: int | None = None
+    catalogue_pages: int | None = None
 
 
 def is_allowed_url(url: str, allowed_domains: list[str]) -> bool:
@@ -147,6 +149,8 @@ def fetch_url(
                     text=text,
                     content_type=content_type,
                     content_hash=hashlib.sha256(body).hexdigest(),
+                    catalogue_total=int(response.headers["X-WP-Total"]) if response.headers.get("X-WP-Total") else None,
+                    catalogue_pages=int(response.headers["X-WP-TotalPages"]) if response.headers.get("X-WP-TotalPages") else None,
                 )
         except (urllib.error.URLError, OSError, http.client.HTTPException, ValueError) as exc:
             last_error = exc

@@ -63,6 +63,7 @@ class Crawler:
         self.announcement_documents: list[CollectedDocument] = []
         self._seen_fetches: set[tuple[str, str]] = set()
         self._fullpay_scan_plans: dict[str, dict[str, Any]] = {}
+        self._catalogue_accounting: dict[str, dict[str, Any]] = {}
 
     @staticmethod
     def _task_identity(task: Task) -> tuple[str, str]:
@@ -796,6 +797,15 @@ class Crawler:
                 url=url, ok=True, fetched_at=fetched_at, status_code=result.status_code, final_url=result.final_url))
         if len({str(r.get("id")) for r in records}) != len(records):
             raise ValueError("WordPress catalogue returned duplicate IDs across pages")
+        if first.catalogue_total is not None and len(records) != first.catalogue_total:
+            raise ValueError("WordPress catalogue total does not reconcile")
+        if first.catalogue_pages is not None and page != max(1, first.catalogue_pages):
+            raise ValueError("WordPress catalogue page count does not reconcile")
+        self._catalogue_accounting[task.source_name] = {
+            "provider_id": task.provider["id"], "source_name": task.source_name,
+            "url": task.fetch_url, "pages": page, "records_total": len(records),
+            "pagination_complete": True,
+        }
         body = json.dumps(records, ensure_ascii=False).encode()
         return FetchResult(first.requested_url, first.final_url, first.status_code, body,
                            body.decode(), "application/json", hashlib.sha256(body).hexdigest())
@@ -828,6 +838,8 @@ class Crawler:
         discovered: list[Task] = []
         seen: set[str] = set()
         next_role = "announcement_detail" if task.role == "announcement_listing" else "activity_detail"
+        inline_count = 0
+        eligible_total = 0
         for record in records:
             if not isinstance(record, dict):
                 continue
@@ -840,12 +852,20 @@ class Crawler:
             seen.add(normalized)
             title = self._wordpress_rendered(record.get("title"))
             summary = self._wordpress_rendered(record.get("excerpt"))
+            if next_role == "announcement_detail" and not re.search(
+                r"額滿|回饋|名額|優惠|加碼|活動|贈|折|P幣|點數", title + summary
+            ):
+                continue
+            eligible_total += 1
+            if eligible_total > task.max_links:
+                continue
             content = self._wordpress_rendered(record.get("content"))
             if content:
                 inline_task = Task(provider=task.provider, source_name=task.source_name,
                                    role=next_role, fetch_url=task.fetch_url, display_url=url,
                                    title_hint=title, external_id=str(record.get("id", "")))
                 self._inline_record(collected, inline_task, title, f"{title}\n{content}")
+                inline_count += 1
                 continue
             summary_dates = (
                 parse_date_range(f"活動期間：{summary}")
@@ -867,10 +887,13 @@ class Crawler:
                     end_date=summary_dates.end.isoformat() if summary_dates.start and summary_dates.end else "",
                 )
             )
-            if len(discovered) >= task.max_links:
-                break
-        inline_count = sum(bool(self._wordpress_rendered(r.get("content"))) for r in records if isinstance(r, dict))
-        self._set_discovery_result(task, len(discovered) + inline_count, total_count=len(records))
+        selected_count = len(discovered) + inline_count
+        if task.source_name in self._catalogue_accounting:
+            self._catalogue_accounting[task.source_name].update(
+                selected=selected_count, excluded=len(records) - eligible_total,
+                remaining=eligible_total - selected_count,
+                exclusion_reason="not_a_promotion_or_quota_notice")
+        self._set_discovery_result(task, selected_count, total_count=eligible_total)
         return discovered
 
     def _inline_record(self, collected: CollectedDocument, task: Task, title: str, text: str) -> None:
@@ -943,7 +966,8 @@ class Crawler:
                          fetch_url=task.fetch_url, display_url=url, external_id=external_id)
             self._inline_record(collected, child, title, text)
             dates = parse_date_range(parse_html(text, url).text)
-            if dates.start and dates.end and dates.end >= self.now.date() and "額滿公告" not in title:
+            announcement_only = any(word in title for word in ("額滿公告", "贈獎公告", "得獎公告", "派發"))
+            if dates.start and dates.end and dates.end >= self.now.date() and not announcement_only:
                 child = Task(provider=task.provider, source_name=task.source_name, role="activity_detail",
                              fetch_url=task.fetch_url, display_url=url, external_id=external_id)
                 self._inline_record(collected, child, title, text)
@@ -1720,6 +1744,7 @@ class Crawler:
             crawl_limit_pending=list(pending_by_provider.values()),
             discovery_state_updates=self._fullpay_discovery_state_updates(),
             discovery_scan_summary=self._fullpay_discovery_scan_summary(),
+            catalogue_accounting=list(self._catalogue_accounting.values()),
         )
 
     def _activity_from_document(self, collected: CollectedDocument) -> Activity:

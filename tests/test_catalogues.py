@@ -37,6 +37,13 @@ class OfficialCatalogueTests(unittest.TestCase):
         self.assertFalse(self.crawler.attempts[-1].ok)
         self.assertIn('duplicate IDs',self.crawler.attempts[-1].error)
 
+    def test_wordpress_short_response_must_match_advertised_total(self):
+        t=Task(self.provider,'posts','activity_listing','https://web.piapp.com.tw/api?per_page=2','https://web.piapp.com.tw/',adapter='pi_wordpress_listing')
+        response=self.response([{'id':1}]);response.catalogue_total=3;response.catalogue_pages=2
+        with patch('payment_promotions_monitor.discovery.fetch_url',return_value=response):
+            self.assertIsNone(self.crawler._attempt(t))
+        self.assertIn('total does not reconcile',self.crawler.attempts[-1].error)
+
     def test_jko_embedded_notices_retain_content_and_hidden_state(self):
         data={'announce-1-visible':'TRUE','announce-1-name':'優惠額滿','announce-1-content':'活動二已額滿','announce-1-date':'2026/12/1',
               'announce-2-visible':'FALSE','announce-2-name':'隱藏','announce-2-content':'已額滿'}
@@ -59,14 +66,27 @@ class OfficialCatalogueTests(unittest.TestCase):
         result=query_page('https://web.piapp.com.tw/posts?categories=55&per_page=40','page',3)
         self.assertEqual(parse_qs(urlsplit(result).query),{'categories':['55'],'per_page':['40'],'page':['3']})
 
+    def test_pi_notice_filter_accounts_for_every_catalogue_record(self):
+        t=Task(self.provider,'notices','announcement_listing','https://web.piapp.com.tw/api?per_page=3','https://web.piapp.com.tw/',adapter='pi_wordpress_listing',max_links=20)
+        records=[{'id':1,'link':'https://web.piapp.com.tw/a','title':{'rendered':'12月回饋額滿公告'},'excerpt':{'rendered':''}},
+                 {'id':2,'link':'https://web.piapp.com.tw/b','title':{'rendered':'銀行系統維護通知'},'excerpt':{'rendered':''}}]
+        with patch('payment_promotions_monitor.discovery.fetch_url',return_value=self.response(records)):
+            document=self.crawler._attempt(t)
+        tasks=self.crawler._discovered_tasks(document)
+        self.assertEqual(len(tasks),1)
+        accounting=self.crawler._catalogue_accounting['notices']
+        self.assertEqual((accounting['records_total'],accounting['selected'],accounting['excluded'],accounting['remaining']),(2,1,1,0))
+        self.assertIsNone(self.crawler.attempts[-1].coverage_issue)
+
     def test_pluspay_inline_announcements_do_not_promote_expired_offers(self):
         provider={'id':'pluspay','name':'全盈','official_domains':['pluspay.com.tw']}
         task=Task(provider,'news','mixed_listing','https://www.pluspay.com.tw/api/Api/GetNewsList','https://www.pluspay.com.tw/News/activity',adapter='pluspay_news_listing',max_links=3000)
         data={'SysCode':'00','Data':[{'NewsNo':'1','NewsType':'活動消息','NewsTitle':'消費回饋','NewsContent':'活動期間：2026/12/1至2026/12/31。消費享5%回饋。'},
-                                   {'NewsNo':'2','NewsType':'活動消息','NewsTitle':'舊活動','NewsContent':'活動期間：2025/1/1至2025/1/31。享5%。'}]}
+                                   {'NewsNo':'2','NewsType':'活動消息','NewsTitle':'舊活動','NewsContent':'活動期間：2025/1/1至2025/1/31。享5%。'},
+                                   {'NewsNo':'3','NewsType':'活動消息','NewsTitle':'【活動贈獎公告】10月新戶禮派發','NewsContent':'活動期間：2026/1/1至2026/12/31。全年活動，10月獎勵已派發。'}]}
         doc=Document(task.display_url,'news','',[],'fixture',data)
         self.crawler._discovered_tasks(CollectedDocument(task,doc,self.now.isoformat()))
-        self.assertEqual(len(self.crawler.announcement_documents),2)
+        self.assertEqual(len(self.crawler.announcement_documents),3)
         self.assertEqual(len(self.crawler.activity_documents),1)
         self.assertIn('pluspay-news-1',self.crawler.activity_documents[0].task.display_url)
 

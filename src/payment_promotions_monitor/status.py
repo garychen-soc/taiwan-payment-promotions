@@ -39,8 +39,9 @@ WHOLE_EVENT_PATTERNS = (
 )
 # Scope is carried by the announcement clause, regardless of the length of
 # the benefit name between its month/component and exhaustion statement.
+NUMBERED_COMPONENT = r"(?:活動|優惠)\s*(?:[一二三四五六七八九十]+|\d+)"
 SCOPE_PATTERN = re.compile(
-    r"(?<!\d)\d{1,2}\s*月(?:份)?|活動[一二三四1234]|第[一二三四1234]重|"
+    rf"(?<!\d)\d{{1,2}}\s*月(?:份)?|{NUMBERED_COMPONENT}|第[一二三四1234]重|"
     r"加碼|指定通路|指定銀行|早鳥|滿額回饋禮|滿額禮|首週|本週|第[一二三四五六七八九十\d]+週|週次"
 )
 
@@ -70,6 +71,9 @@ def _sentences(text: str) -> list[str]:
     sentences = []
     for line in text.replace("\xa0", " ").splitlines():
         heading = re.match(r"\s*[*▌•-]?\s*(早鳥[^：:。]{0,12}|滿額[^：:。]{0,12}|高額加碼[^：:。]{0,12})[：:]", line)
+        numbered_heading = re.match(
+            rf"\s*(?:[（(][一二三四五六七八九十\d]+[）)]\s*)?"
+            rf"[【\[]?({NUMBERED_COMPONENT})[】\]]?\s*[：:]", line)
         for chunk in re.split(r"(?<=[。！？!?；;])", line):
             chunk = re.sub(r"\s+", " ", chunk).strip()
             if not chunk:
@@ -78,6 +82,9 @@ def _sentences(text: str) -> list[str]:
             # the entire campaign. Do not inherit context across line items.
             if heading and re.match(r"^[【〖](?:已於|業已)", chunk):
                 chunk = heading.group(1) + "：" + chunk
+            elif (numbered_heading and re.match(r"^[【〖\[(（]", chunk)
+                  and any(pattern.search(chunk) for pattern in SOLD_OUT_PATTERNS)):
+                chunk = numbered_heading.group(1) + "：" + chunk
             sentences.append(chunk)
     return sentences
 
@@ -112,7 +119,7 @@ def _component_from(sentence: str) -> dict[str, str]:
     scope = _scope_text(sentence)
     month = re.search(r"(?<!\d)(\d{1,2})\s*月(?:份)?", scope)
     week = re.search(r"(首週|本週|第[一二三四五六七八九十\d]+週)", sentence)
-    component = re.search(r"(活動[一二三四1234]|第[一二三四1234]重|早鳥[^，。；]{0,12}?回饋|早鳥|滿額回饋禮|滿額禮|[^，。；]{0,16}加碼)", scope)
+    component = re.search(rf"({NUMBERED_COMPONENT}|第[一二三四1234]重|早鳥[^，。；]{{0,12}}?回饋|早鳥|滿額回饋禮|滿額禮|[^，。；]{{0,16}}加碼)", scope)
     result = {"status": "sold_out", "evidence": sentence[:300]}
     if month:
         result["period"] = f"{int(month.group(1)):02d}月"

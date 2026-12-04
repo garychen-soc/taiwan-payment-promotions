@@ -53,6 +53,33 @@ class QuotaStatusTests(unittest.TestCase):
         self.assertEqual(result.status, "partial_sold_out")
         self.assertEqual(result.components[0]["period"], "09月")
 
+    def test_numbered_benefit_exhaustion_keeps_other_benefits(self) -> None:
+        for label in ("優惠二", "【優惠二】", "[優惠2]", "優惠 10"):
+            with self.subTest(label=label):
+                text = ("優惠一：綁定扣款任一筆，即享騎乘券50元。\n"
+                        f"{label}：扣款享10%回饋 (消費享10%活動回饋上限已於2026/11/11 19:00額滿)")
+                result = analyze_quota(text)
+                self.assertEqual(result.status, "partial_sold_out")
+                self.assertEqual(result.components[0]["component"], label.strip("【】[]"))
+                self.assertEqual(result.sold_out_at, "2026-11-11")
+                self.assertNotIn("period", result.components[0])
+
+    def test_whole_event_notice_overrides_numbered_benefit(self) -> None:
+        result = analyze_quota("優惠二回饋已額滿。\n本活動所有名額已全數額滿。")
+        self.assertEqual(result.status, "sold_out")
+
+    def test_inline_notice_keeps_numbered_heading_after_sentences(self) -> None:
+        text = ("優惠一：夜市回饋10%，每月限量。\n"
+                "(三)優惠三：使用付款碼享10%回饋。詳請見活動網頁。"
+                "[本活動回饋上限已於2026/11/11 19:00額滿]")
+        result = analyze_quota(text)
+        self.assertEqual(result.status, "partial_sold_out")
+        self.assertEqual(result.components[0]["component"], "優惠三")
+
+    def test_benefit_scope_does_not_leak_to_another_line(self) -> None:
+        result = analyze_quota("優惠二：消費享10%回饋。\n本活動回饋已於2026/11/11全數額滿。")
+        self.assertEqual(result.status, "sold_out")
+
     def test_weekly_quota_is_partial_not_whole_campaign(self) -> None:
         result = analyze_quota("(首週回饋已額滿)，次週活動仍將繼續。")
         self.assertEqual(result.status, "partial_sold_out")

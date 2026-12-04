@@ -33,6 +33,32 @@ class IcashQuotaScopeTests(unittest.TestCase):
                 self.assertIn("10%", activity.components[0]["evidence"])
 
 
+class IpassQuotaScopeTests(unittest.TestCase):
+    def test_html_benefit_notice_does_not_exhaust_whole_campaign(self):
+        now = datetime(2026, 12, 4, 8, tzinfo=ZoneInfo("Asia/Taipei"))
+        provider = {"id": "ipassmoney", "name": "一卡通 MONEY", "official_domains": ["i-pass.com.tw"]}
+        for label in ("優惠二", "【優惠二】"):
+            with self.subTest(label=label):
+                url = "https://www.i-pass.com.tw/Preferential/Detail/example"
+                task = Task(provider=provider, source_name="官方活動", role="activity_detail",
+                            fetch_url=url, display_url=url, adapter="html")
+                html = ("<html><title>綁定扣款送騎乘券，再享10%回饋</title>"
+                        "<p>活動日期：2026/8/14 00:00 - 2026/12/31 23:59</p>"
+                        "<p>優惠一：綁定扣款任一筆，即享騎乘券50元。</p>"
+                        f"<p>{label}：用 iPASS MONEY 扣款享一卡通綠點10%回饋 "
+                        "<span>(消費享10%活動回饋上限已於2026/11/11 19:00額滿)</span></p></html>")
+                raw = html.encode()
+                doc = parse_document(FetchResult(
+                    requested_url=url, final_url=url, status_code=200, body=raw,
+                    text=html, content_type="text/html", content_hash="fixture"))
+                activity = Crawler({"providers": [provider]}, now)._activity_from_document(
+                    CollectedDocument(task, doc, now.isoformat()))
+                self.assertEqual(activity.quota_status, "partial_sold_out")
+                self.assertEqual(activity.end_date, "2026-12-31")
+                self.assertEqual(activity.components[0]["component"], "優惠二")
+                self.assertIn("2026/11/11 19:00", activity.components[0]["evidence"])
+
+
 class TaiwanPayConsistencyTests(unittest.TestCase):
     def test_rejects_unrelated_detail_title(self) -> None:
         self.assertFalse(

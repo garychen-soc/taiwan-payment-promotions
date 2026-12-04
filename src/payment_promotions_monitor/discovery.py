@@ -852,6 +852,10 @@ class Crawler:
             seen.add(normalized)
             title = self._wordpress_rendered(record.get("title"))
             summary = self._wordpress_rendered(record.get("excerpt"))
+            if (next_role == "announcement_detail"
+                    and re.search(r"系統升級|系統維護|服務維護|付款恢復", title)
+                    and not re.search(r"額滿|活動終止|停止回饋", title)):
+                continue
             if next_role == "announcement_detail" and not re.search(
                 r"額滿|回饋|名額|優惠|加碼|活動|贈|折|P幣|點數", title + summary
             ):
@@ -940,8 +944,17 @@ class Crawler:
         if not isinstance(records, list):
             raise ValueError("Gama Pay official news list is missing")
         # System-maintenance notices are not promotions or quota announcements.
-        eligible = [r for r in records if r.get("Type") in {1, 3}]
+        eligible = [r for r in records if r.get("Type") in {1, 3}
+                    and not re.search(r"得獎名單|得獎公告|抽獎結果|贈獎公告", str(r.get("Title", "")))
+                    and (r.get("Type") == 3 or re.search(r"額滿|回饋|名額|活動|優惠|贈|加碼", str(r.get("Title", ""))))]
         selected = eligible[:task.max_links]
+        self._catalogue_accounting[task.source_name] = {
+            "provider_id": task.provider["id"], "source_name": task.source_name,
+            "url": task.fetch_url, "pages": 1, "records_total": len(records),
+            "pagination_complete": True, "selected": len(selected),
+            "excluded": len(records) - len(eligible), "remaining": len(eligible) - len(selected),
+            "exclusion_reason": "maintenance_or_award_results_not_participation_offers",
+        }
         self._set_discovery_result(task, len(selected), total_count=len(eligible))
         return [Task(provider=task.provider, source_name=task.source_name, role="announcement_detail" if r.get("Type") == 1 else "activity_detail",
                      fetch_url=f"https://www.gamapay.com.tw/api/News/{r['Id']}",

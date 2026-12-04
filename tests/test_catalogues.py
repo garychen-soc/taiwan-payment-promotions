@@ -69,7 +69,7 @@ class OfficialCatalogueTests(unittest.TestCase):
     def test_pi_notice_filter_accounts_for_every_catalogue_record(self):
         t=Task(self.provider,'notices','announcement_listing','https://web.piapp.com.tw/api?per_page=3','https://web.piapp.com.tw/',adapter='pi_wordpress_listing',max_links=20)
         records=[{'id':1,'link':'https://web.piapp.com.tw/a','title':{'rendered':'12月回饋額滿公告'},'excerpt':{'rendered':''}},
-                 {'id':2,'link':'https://web.piapp.com.tw/b','title':{'rendered':'銀行系統維護通知'},'excerpt':{'rendered':''}}]
+                 {'id':2,'link':'https://web.piapp.com.tw/b','title':{'rendered':'銀行系統維護通知'},'excerpt':{'rendered':'維護期間請查看回饋紀錄'}}]
         with patch('payment_promotions_monitor.discovery.fetch_url',return_value=self.response(records)):
             document=self.crawler._attempt(t)
         tasks=self.crawler._discovered_tasks(document)
@@ -77,6 +77,18 @@ class OfficialCatalogueTests(unittest.TestCase):
         accounting=self.crawler._catalogue_accounting['notices']
         self.assertEqual((accounting['records_total'],accounting['selected'],accounting['excluded'],accounting['remaining']),(2,1,1,0))
         self.assertIsNone(self.crawler.attempts[-1].coverage_issue)
+
+    def test_gamapay_award_images_and_system_notices_are_not_offers(self):
+        provider={'id':'gamapay','name':'Gama','official_domains':['gamapay.com.tw']}
+        t=Task(provider,'news','mixed_listing','https://www.gamapay.com.tw/api/NewsList','https://www.gamapay.com.tw/news_list.html',adapter='gamapay_listing',max_links=100)
+        data={'ResultCode':'0000','Data':{'News':[{'Id':1,'Type':3,'Title':'【得獎名單公告】抽獎得獎名單'},
+              {'Id':2,'Type':2,'Title':'系統維護'}, {'Id':3,'Type':1,'Title':'額滿公告'},
+              {'Id':4,'Type':3,'Title':'12月消費享回饋'}]}}
+        tasks=self.crawler._discovered_tasks(CollectedDocument(t,Document(t.display_url,'news','',[],'fixture',data),self.now.isoformat()))
+        self.assertEqual([x.external_id for x in tasks],['3','4'])
+        self.assertEqual([x.role for x in tasks],['announcement_detail','activity_detail'])
+        a=self.crawler._catalogue_accounting['news']
+        self.assertEqual((a['records_total'],a['selected'],a['excluded'],a['remaining']),(4,2,2,0))
 
     def test_pluspay_inline_announcements_do_not_promote_expired_offers(self):
         provider={'id':'pluspay','name':'全盈','official_domains':['pluspay.com.tw']}

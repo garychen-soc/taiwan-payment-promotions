@@ -150,6 +150,15 @@ class QuotaStatusTests(unittest.TestCase):
 
 
 class AnnouncementMatchingTests(unittest.TestCase):
+    def test_same_month_previous_year_notice_does_not_exhaust_new_campaign(self) -> None:
+        matched, method, _ = match_announcement(
+            activity_url="https://example.com/current", activity_title="聖誕消費回饋",
+            activity_text="活動期間：2026/12/1至2026/12/31。",
+            announcement_url="https://example.com/old", announcement_title="聖誕消費回饋額滿公告",
+            announcement_text="12月活動已額滿。official_publication_date: 2025-12-05")
+        self.assertFalse(matched)
+        self.assertEqual(method, "period_conflict")
+
     def test_generic_page_titles_do_not_match(self) -> None:
         matched, method, _ = match_announcement(
             activity_url="https://example.com/event/1",

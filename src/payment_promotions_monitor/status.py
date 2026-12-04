@@ -253,6 +253,10 @@ def match_announcement(
     if a_title in generic or n_title in generic:
         return False, "insufficient", 0.0
     score = SequenceMatcher(None, a_title, n_title).ratio()
+    year_a = set(re.findall(r"20\d{2}", activity_title + activity_text[:1000]))
+    year_n = set(re.findall(r"20\d{2}", announcement_title + announcement_text[:1000]))
+    if year_a and year_n and not (year_a & year_n):
+        return False, "period_conflict", score
     month_a = _mentioned_months(activity_title + activity_text[:1000])
     month_n = _mentioned_months(announcement_title + announcement_text[:1000])
     if month_a and month_n and not (month_a & month_n):

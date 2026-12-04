@@ -856,6 +856,8 @@ class Crawler:
                 r"額滿|回饋|名額|優惠|加碼|活動|贈|折|P幣|點數", title + summary
             ):
                 continue
+            if next_role == "announcement_detail" and record.get("date"):
+                summary += "\nofficial_publication_date: " + str(record["date"])
             eligible_total += 1
             if eligible_total > task.max_links:
                 continue
@@ -913,7 +915,8 @@ class Crawler:
             url = task.display_url + "#announce-" + record["id"]
             child = Task(provider=task.provider, source_name=task.source_name, role="announcement_detail",
                          fetch_url=task.fetch_url, display_url=url, external_id="announce-" + record["id"])
-            self._inline_record(collected, child, record["title"], record["title"] + "\n" + record["content"])
+            self._inline_record(collected, child, record["title"], record["title"] + "\n" + record["content"]
+                                + "\nofficial_publication_date: " + record["date"])
         self._set_discovery_result(task, len(records), total_count=len(records))
 
     def _collect_openwallet(self, collected: CollectedDocument) -> None:
@@ -964,7 +967,7 @@ class Crawler:
             # old notices. Only dated, unexpired campaign terms create offers.
             child = Task(provider=task.provider, source_name=task.source_name, role="announcement_detail",
                          fetch_url=task.fetch_url, display_url=url, external_id=external_id)
-            self._inline_record(collected, child, title, text)
+            self._inline_record(collected, child, title, text + "\nofficial_publication_date: " + str(record.get("NewsDate", "")))
             dates = parse_date_range(parse_html(text, url).text)
             announcement_only = any(word in title for word in ("額滿公告", "贈獎公告", "得獎公告", "派發"))
             if dates.start and dates.end and dates.end >= self.now.date() and not announcement_only:

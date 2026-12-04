@@ -165,6 +165,7 @@ def post_json_url(
     allowed_domains: list[str],
     *,
     timeout: float = 20.0,
+    extra_headers: dict[str, str] | None = None,
 ) -> FetchResult:
     if not is_allowed_url(url, allowed_domains):
         raise ValueError(f"URL domain is not in this provider's allow-list: {url}")
@@ -180,6 +181,7 @@ def post_json_url(
             "Referer": "https://www.taiwanpay.com.tw/fisc-tpay/news/event",
             "Cache-Control": "no-cache",
             "Pragma": "no-cache",
+            **(extra_headers or {}),
         },
     )
     try:

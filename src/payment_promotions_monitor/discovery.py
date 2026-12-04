@@ -18,6 +18,7 @@ from .fetch import FetchResult, canonical_url, fetch_url, is_allowed_url, post_j
 from .html_extract import parse_html
 from .models import Activity, Evidence, RunResult, SourceAttempt
 from .status import analyze_quota, match_announcement
+from .catalogues import query_page, jko_announcements, openwallet_rows
 
 
 @dataclass(slots=True)
@@ -126,6 +127,7 @@ class Crawler:
                     "easywallet",
                     "ipassmoney",
                     "jkopay",
+                    "openwallet",
                 }:
                     # Their registered listing adapters enumerate the complete
                     # public catalogue and attach authoritative list metadata.
@@ -136,6 +138,8 @@ class Crawler:
                 source_url = target.get("source_url") or target["url"]
                 if target["provider_id"] == "famipay" or (
                     target["provider_id"] == "pxpay" and "GetEventList" in source_url
+                ) or (
+                    target["provider_id"] == "pluspay" and str(target.get("external_id", "")).startswith("pluspay-news-")
                 ):
                     # These records are synthesized from their registered
                     # official listing/API adapters. Re-fetching the raw source
@@ -153,6 +157,11 @@ class Crawler:
                     adapter = "ipass_detail"
                 elif target["provider_id"] == "jkopay":
                     adapter = "jkopay_detail"
+                elif target["provider_id"] == "gamapay":
+                    adapter = "gamapay_detail"
+                    news_id = target.get("external_id") or external_id_from_url(target["url"])
+                    if news_id and str(news_id).isdigit():
+                        source_url = f"https://www.gamapay.com.tw/api/News/{news_id}"
                 elif (
                     target["provider_id"] == "pxpay"
                     and "/campaign/pxpay-card/" in source_url
@@ -521,7 +530,13 @@ class Crawler:
         self._seen_fetches.add(key)
         fetched_at = self.now.isoformat()
         try:
-            if task.adapter == "fullpay_detail":
+            if task.adapter == "pluspay_news_listing":
+                result = post_json_url(task.fetch_url, {}, task.provider["official_domains"],
+                                       timeout=self.timeout, extra_headers={"X-Requested-With": "XMLHttpRequest",
+                                       "Referer": "https://www.pluspay.com.tw/News/"})
+            elif task.adapter == "pi_wordpress_listing":
+                result = self._paginated_catalogue(task, fetched_at)
+            elif task.adapter == "fullpay_detail":
                 result = self._fetch_fullpay_detail(task, fetched_at)
             elif task.adapter == "fullpay_id_probe":
                 initial_result = fetch_url(
@@ -640,10 +655,21 @@ class Crawler:
                     content_hash=result.content_hash,
                     raw_json={"html": result.text},
                 )
-            elif task.adapter in {"easywallet_listing", "ipass_listing", "jkopay_listing"}:
+            elif task.adapter in {"easywallet_listing", "ipass_listing", "jkopay_listing", "openwallet_listing", "jko_announcement_listing"}:
                 document = self._html_listing_document(result, task.source_name)
             elif task.adapter == "jkopay_detail":
                 document = self._jkopay_document(result)
+            elif task.adapter == "gamapay_detail":
+                data = json.loads(result.text)
+                if data.get("ResultCode") != "0000" or not isinstance(data.get("Data"), dict):
+                    raise ValueError("Gama Pay detail API validation failed")
+                detail = data["Data"]
+                parsed = parse_html(str(detail.get("Content", "")), task.display_url)
+                title = str(detail.get("Title", task.title_hint))
+                if not parsed.text:
+                    raise ValueError("Gama Pay detail has no public content")
+                document = Document(task.display_url, title, title + "\n" + parsed.text,
+                                    parsed.links, result.content_hash, data)
             else:
                 document = parse_document(result)
             if task.adapter == "pi_wordpress_listing" and not isinstance(document.raw_json, list):
@@ -746,6 +772,34 @@ class Crawler:
             )
         return discovered
 
+    def _paginated_catalogue(self, task: Task, fetched_at: str) -> FetchResult:
+        first = fetch_url(task.fetch_url, task.provider["official_domains"], timeout=self.timeout, attempts=2)
+        rows = json.loads(first.text)
+        if not isinstance(rows, list):
+            raise ValueError("WordPress catalogue is not a post list")
+        size = int(dict(parse_qs(urlsplit(task.fetch_url).query)).get("per_page", ["50"])[0])
+        records = list(rows)
+        page = 1
+        while len(rows) == size:
+            page += 1
+            if page > 64:
+                raise ValueError("WordPress catalogue did not reach a terminal page")
+            url = query_page(task.fetch_url, "page", page)
+            result = fetch_url(url, task.provider["official_domains"], timeout=self.timeout, attempts=2)
+            rows = json.loads(result.text)
+            if not isinstance(rows, list):
+                raise ValueError("WordPress catalogue page is not a post list")
+            records.extend(rows)
+            self.attempts.append(SourceAttempt(
+                provider_id=task.provider["id"], provider_name=task.provider["name"],
+                source_name=f"{task.source_name} → page {page}", role="listing_page",
+                url=url, ok=True, fetched_at=fetched_at, status_code=result.status_code, final_url=result.final_url))
+        if len({str(r.get("id")) for r in records}) != len(records):
+            raise ValueError("WordPress catalogue returned duplicate IDs across pages")
+        body = json.dumps(records, ensure_ascii=False).encode()
+        return FetchResult(first.requested_url, first.final_url, first.status_code, body,
+                           body.decode(), "application/json", hashlib.sha256(body).hexdigest())
+
     def _set_discovery_result(self, task: Task, discovered_count: int, *, total_count: int | None = None) -> None:
         total = discovered_count if total_count is None else total_count
         for attempt in reversed(self.attempts):
@@ -786,6 +840,13 @@ class Crawler:
             seen.add(normalized)
             title = self._wordpress_rendered(record.get("title"))
             summary = self._wordpress_rendered(record.get("excerpt"))
+            content = self._wordpress_rendered(record.get("content"))
+            if content:
+                inline_task = Task(provider=task.provider, source_name=task.source_name,
+                                   role=next_role, fetch_url=task.fetch_url, display_url=url,
+                                   title_hint=title, external_id=str(record.get("id", "")))
+                self._inline_record(collected, inline_task, title, f"{title}\n{content}")
+                continue
             summary_dates = (
                 parse_date_range(f"活動期間：{summary}")
                 if summary
@@ -808,8 +869,85 @@ class Crawler:
             )
             if len(discovered) >= task.max_links:
                 break
-        self._set_discovery_result(task, len(discovered), total_count=len(records))
+        inline_count = sum(bool(self._wordpress_rendered(r.get("content"))) for r in records if isinstance(r, dict))
+        self._set_discovery_result(task, len(discovered) + inline_count, total_count=len(records))
         return discovered
+
+    def _inline_record(self, collected: CollectedDocument, task: Task, title: str, text: str) -> None:
+        parsed = parse_html(text, task.display_url)
+        raw = text.encode()
+        item = CollectedDocument(task, Document(task.display_url, title, parsed.text, parsed.links,
+                                  hashlib.sha256(raw).hexdigest()), collected.fetched_at)
+        if task.role == "announcement_detail":
+            self.announcement_documents.append(item)
+        else:
+            self.activity_documents.append(item)
+
+    def _collect_jko_announcements(self, collected: CollectedDocument) -> None:
+        task = collected.task
+        records = jko_announcements(self._listing_html(collected.document))
+        for record in records:
+            url = task.display_url + "#announce-" + record["id"]
+            child = Task(provider=task.provider, source_name=task.source_name, role="announcement_detail",
+                         fetch_url=task.fetch_url, display_url=url, external_id="announce-" + record["id"])
+            self._inline_record(collected, child, record["title"], record["title"] + "\n" + record["content"])
+        self._set_discovery_result(task, len(records), total_count=len(records))
+
+    def _collect_openwallet(self, collected: CollectedDocument) -> None:
+        task = collected.task
+        records = openwallet_rows(self._listing_html(collected.document), task.display_url)
+        for record in records:
+            external_id = "openwallet-" + hashlib.sha256(record["title"].encode()).hexdigest()[:12]
+            url = task.display_url + "#" + external_id
+            child = Task(provider=task.provider, source_name=task.source_name, role="activity_detail",
+                         fetch_url=task.fetch_url, display_url=url, external_id=external_id)
+            text = record["title"] + "\n活動期間：" + record["period"] + "\n" + record["content"]
+            self._inline_record(collected, child, record["title"], text)
+        self._set_discovery_result(task, len(records), total_count=len(records))
+
+    def _gamapay_tasks(self, collected: CollectedDocument) -> list[Task]:
+        task = collected.task
+        data = collected.document.raw_json
+        if not isinstance(data, dict) or data.get("ResultCode") != "0000":
+            raise ValueError("Gama Pay official news API validation failed")
+        records = data.get("Data", {}).get("News")
+        if not isinstance(records, list):
+            raise ValueError("Gama Pay official news list is missing")
+        # System-maintenance notices are not promotions or quota announcements.
+        eligible = [r for r in records if r.get("Type") in {1, 3}]
+        selected = eligible[:task.max_links]
+        self._set_discovery_result(task, len(selected), total_count=len(eligible))
+        return [Task(provider=task.provider, source_name=task.source_name, role="announcement_detail" if r.get("Type") == 1 else "activity_detail",
+                     fetch_url=f"https://www.gamapay.com.tw/api/News/{r['Id']}",
+                     display_url=f"https://www.gamapay.com.tw/news.html?id={r['Id']}",
+                     title_hint=str(r.get("Title", "")), external_id=str(r["Id"]),
+                     adapter="gamapay_detail") for r in selected]
+
+    def _collect_pluspay_news(self, collected: CollectedDocument) -> None:
+        task = collected.task
+        data = collected.document.raw_json
+        if not isinstance(data, dict) or data.get("SysCode") != "00" or not isinstance(data.get("Data"), list):
+            raise ValueError("PlusPay official news API validation failed")
+        records = data["Data"]
+        for record in records:
+            if record.get("NewsType") != "活動消息":
+                continue
+            title = str(record.get("NewsTitle", ""))
+            content = str(record.get("NewsContent", ""))
+            external_id = "pluspay-news-" + str(record["NewsNo"])
+            url = "https://www.pluspay.com.tw/News/activity#" + external_id
+            text = title + "\n" + content
+            # Every activity notice participates in quota matching, including
+            # old notices. Only dated, unexpired campaign terms create offers.
+            child = Task(provider=task.provider, source_name=task.source_name, role="announcement_detail",
+                         fetch_url=task.fetch_url, display_url=url, external_id=external_id)
+            self._inline_record(collected, child, title, text)
+            dates = parse_date_range(parse_html(text, url).text)
+            if dates.start and dates.end and dates.end >= self.now.date() and "額滿公告" not in title:
+                child = Task(provider=task.provider, source_name=task.source_name, role="activity_detail",
+                             fetch_url=task.fetch_url, display_url=url, external_id=external_id)
+                self._inline_record(collected, child, title, text)
+        self._set_discovery_result(task, len(records), total_count=len(records))
 
     @staticmethod
     def _listing_html(document: Document) -> str:
@@ -1361,6 +1499,27 @@ class Crawler:
 
     def _discovered_tasks(self, collected: CollectedDocument) -> list[Task]:
         task = collected.task
+        if task.adapter == "pluspay_news_listing":
+            self._collect_pluspay_news(collected)
+            return []
+        if task.adapter in {"opay_partner_listing", "linepaymoney_entry"}:
+            links = collected.document.links
+            matching = [url for url, _ in links if url.startswith("https://p.opay.tw/")]
+            self._set_discovery_result(task, len(matching))
+            issue = "official_partner_terms_unverified" if task.adapter == "opay_partner_listing" else "no_public_campaign_catalogue"
+            for attempt in reversed(self.attempts):
+                if attempt.url == task.fetch_url:
+                    attempt.coverage_issue = issue
+                    break
+            return []
+        if task.adapter == "openwallet_listing":
+            self._collect_openwallet(collected)
+            return []
+        if task.adapter == "jko_announcement_listing":
+            self._collect_jko_announcements(collected)
+            return []
+        if task.adapter == "gamapay_listing":
+            return self._gamapay_tasks(collected)
         if task.adapter == "easywallet_listing":
             return self._easywallet_tasks(collected)
         if task.adapter == "ipass_listing":
@@ -1478,6 +1637,9 @@ class Crawler:
                     attempt.coverage_issue = "listing_zero_discovery"
                 elif len(discovered) >= task.max_links:
                     attempt.coverage_issue = "listing_reached_max_links"
+                elif any(re.search(r"/announcement/moreannouncement\?pageNo=\d+", url, re.I)
+                         for url, _ in collected.document.links):
+                    attempt.coverage_issue = "listing_pagination_incomplete"
                 break
         return discovered
 

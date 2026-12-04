@@ -2,12 +2,16 @@
   "schema_version": 1,
   "timezone": "Asia/Taipei",
   "request_delay_seconds": 0.15,
-  "max_total_pages": 650,
+  "max_total_pages": 1800,
   "providers": [
     {
       "id": "fullpay",
       "name": "全支付／PX Pay Plus",
-      "official_domains": ["pxpayplus.com", "marketing.pxpayplus.com", "service.pxpayplus.com"],
+      "official_domains": [
+        "pxpayplus.com",
+        "marketing.pxpayplus.com",
+        "service.pxpayplus.com"
+      ],
       "public_status_scope": "partial",
       "public_status_coverage": "官網主題總覽、官方活動編號探索、活動頁公開狀態 API 與官網最新消息可擷取；編號探索仍非官方完整清單，App 小鈴鐺活動通知無公開列表，無公開額滿證據時維持 App-only 未知",
       "sources": [
@@ -64,7 +68,9 @@
     {
       "id": "piwallet",
       "name": "Pi 拍錢包",
-      "official_domains": ["piapp.com.tw"],
+      "official_domains": [
+        "piapp.com.tw"
+      ],
       "public_status_scope": "partial",
       "public_status_coverage": "Pi 拍錢包官方活動與公告文章；WordPress 官方 API 僅代表公開文章，非 App 內完整活動清單，維持部分覆蓋",
       "sources": [
@@ -75,7 +81,7 @@
           "display_url": "https://web.piapp.com.tw/events/",
           "adapter": "pi_wordpress_listing",
           "coverage_scope": "partial",
-          "max_links": 40
+          "max_links": 600
         },
         {
           "name": "Pi 拍錢包官方公告 API",
@@ -84,7 +90,7 @@
           "display_url": "https://web.piapp.com.tw/",
           "adapter": "pi_wordpress_listing",
           "coverage_scope": "partial",
-          "max_links": 30
+          "max_links": 600
         }
       ],
       "seeds": []
@@ -92,7 +98,10 @@
     {
       "id": "pxpay",
       "name": "PX Pay",
-      "official_domains": ["pxmart.com.tw", "pxmartevent.com.tw"],
+      "official_domains": [
+        "pxmart.com.tw",
+        "pxmartevent.com.tw"
+      ],
       "public_status_scope": "partial",
       "public_status_coverage": "全聯官網僅納入明確標示「PX Pay」的活動卡，並查詢全聯官方福利點即時名額 API；其他信用卡、悠遊卡或全支付標籤不歸入 PX Pay，維持部分覆蓋",
       "sources": [
@@ -119,7 +128,9 @@
     {
       "id": "famipay",
       "name": "My FamiPay",
-      "official_domains": ["family.com.tw"],
+      "official_domains": [
+        "family.com.tw"
+      ],
       "public_status_scope": "partial",
       "public_status_coverage": "只採全家便利商店官網活動列表中標題明確含 FamiPay 的卡片；列表連往銀行或其他合作方的外部詳情不當成全家官方證據，維持部分覆蓋",
       "sources": [
@@ -137,7 +148,9 @@
     {
       "id": "openwallet",
       "name": "OPEN錢包",
-      "official_domains": ["7-11.com.tw"],
+      "official_domains": [
+        "7-11.com.tw"
+      ],
       "public_status_scope": "partial",
       "public_status_coverage": "7-ELEVEN 官方支付入口與 OPEN錢包固定活動頁；尚無已驗證的完整公開活動 API，維持部分覆蓋",
       "sources": [
@@ -145,9 +158,13 @@
           "name": "7-ELEVEN 官方支付服務入口",
           "role": "activity_listing",
           "url": "https://www.7-11.com.tw/service/Pay.aspx/1000",
-          "link_patterns": ["7-11\\.com\\.tw/openpoint_event1/", "OPEN(?:POINT)?錢包"],
+          "link_patterns": [
+            "7-11\\.com\\.tw/openpoint_event1/",
+            "OPEN(?:POINT)?錢包"
+          ],
           "coverage_scope": "partial",
-          "max_links": 8
+          "max_links": 40,
+          "adapter": "openwallet_listing"
         }
       ],
       "seeds": [
@@ -161,7 +178,11 @@
     {
       "id": "easywallet",
       "name": "悠遊付",
-      "official_domains": ["easycard.com.tw", "easywallet.easycard.com.tw", "yax.easycard.com.tw"],
+      "official_domains": [
+        "easycard.com.tw",
+        "easywallet.easycard.com.tw",
+        "yax.easycard.com.tw"
+      ],
       "public_status_scope": "partial",
       "public_status_coverage": "活動頁與官網最新消息；若頁面指定 App 公告則維持 App-only 未知",
       "sources": [
@@ -176,8 +197,10 @@
           "name": "悠遊卡公司最新消息",
           "role": "announcement_listing",
           "url": "https://www.easycard.com.tw/news?cls=1&page=1",
-          "link_patterns": ["easycard\\.com\\.tw/news\\?.*id=", "easycard\\.com\\.tw/news/[0-9A-Za-z_-]+"],
-          "max_links": 15
+          "link_patterns": [
+            "easycard\\.com\\.tw/new\\?.*id="
+          ],
+          "max_links": 50
         }
       ],
       "seeds": [
@@ -194,7 +217,9 @@
     {
       "id": "taiwanpay",
       "name": "台灣 Pay",
-      "official_domains": ["taiwanpay.com.tw"],
+      "official_domains": [
+        "taiwanpay.com.tw"
+      ],
       "public_status_scope": "partial",
       "public_status_coverage": "活動頁；依各活動規則加查主辦銀行及合作通路官方公告",
       "sources": [
@@ -203,7 +228,7 @@
           "role": "taiwanpay_api_listing",
           "url": "https://www.taiwanpay.com.tw/tpay/v1.0.0/950/taiwanpayfapi/TF02/TF020109",
           "adapter": "taiwanpay_listing",
-          "max_links": 45
+          "max_links": 300
         }
       ],
       "seeds": [
@@ -220,7 +245,10 @@
     {
       "id": "ipassmoney",
       "name": "一卡通 MONEY",
-      "official_domains": ["i-pass.com.tw", "web.i-pass.com.tw"],
+      "official_domains": [
+        "i-pass.com.tw",
+        "web.i-pass.com.tw"
+      ],
       "public_status_scope": "public",
       "public_status_coverage": "優惠列表與活動詳情；列表標題中的額滿註記也會隨詳情擷取",
       "sources": [
@@ -235,7 +263,11 @@
           "name": "一卡通官方公告",
           "role": "announcement_listing",
           "url": "https://www.i-pass.com.tw/News/Notice",
-          "link_patterns": ["/News/Detail/", "/News/Notice/", "[?&](?:id|newsId)="],
+          "link_patterns": [
+            "/News/Detail/",
+            "/News/Notice/",
+            "[?&](?:id|newsId)="
+          ],
           "max_links": 15
         }
       ],
@@ -244,7 +276,9 @@
     {
       "id": "icashpay",
       "name": "icash Pay",
-      "official_domains": ["icashpay.com.tw"],
+      "official_domains": [
+        "icashpay.com.tw"
+      ],
       "public_status_scope": "public",
       "public_status_coverage": "活動專頁與官方公告訊息",
       "sources": [
@@ -252,14 +286,20 @@
           "name": "icash Pay 活動列表",
           "role": "activity_listing",
           "url": "https://www.icashpay.com.tw/advertMessage/index",
-          "link_patterns": ["/event/", "/advertMessage/view/id/"],
+          "link_patterns": [
+            "/event/",
+            "/advertMessage/view/id/"
+          ],
           "max_links": 16
         },
         {
           "name": "icash Pay 最新消息",
           "role": "announcement_listing",
           "url": "https://www.icashpay.com.tw/news",
-          "link_patterns": ["/news/", "/advertMessage/view/id/"],
+          "link_patterns": [
+            "/news/",
+            "/advertMessage/view/id/"
+          ],
           "max_links": 15
         }
       ],
@@ -273,23 +313,21 @@
     {
       "id": "pluspay",
       "name": "全盈+PAY",
-      "official_domains": ["pluspay.com.tw", "event2023.pluspay.com.tw"],
+      "official_domains": [
+        "pluspay.com.tw",
+        "event2023.pluspay.com.tw"
+      ],
       "public_status_scope": "partial",
-      "public_status_coverage": "官網活動頁；若活動另指定 App 或合作通路公告，會標示覆蓋缺口",
+      "public_status_coverage": "官方公告API完整讀取活動公告，日期明確且未過期的辦法納入；舊動態活動總覽無法公開解析，App名額與未刊登公告的活動仍未確認",
       "sources": [
         {
-          "name": "全盈+PAY 活動列表",
-          "role": "activity_listing",
-          "url": "https://event2023.pluspay.com.tw/",
-          "link_patterns": ["event2023\\.pluspay\\.com\\.tw/[^#?]+", "/Content/Event/"],
-          "max_links": 16
-        },
-        {
-          "name": "全盈+PAY 最新消息",
-          "role": "announcement_listing",
-          "url": "https://www.pluspay.com.tw/News/",
-          "link_patterns": ["/News/[^#?]+", "/Content/Event/"],
-          "max_links": 15
+          "name": "全盈+PAY 官方完整公告 API",
+          "role": "mixed_listing",
+          "url": "https://www.pluspay.com.tw/api/Api/GetNewsList",
+          "display_url": "https://www.pluspay.com.tw/News/activity",
+          "adapter": "pluspay_news_listing",
+          "max_links": 3000,
+          "coverage_scope": "partial"
         }
       ],
       "seeds": [
@@ -302,16 +340,22 @@
     {
       "id": "gamapay",
       "name": "橘子支付",
-      "official_domains": ["gamapay.com.tw"],
+      "official_domains": [
+        "gamapay.com.tw"
+      ],
       "public_status_scope": "public",
       "public_status_coverage": "官網最新消息同時含活動與額滿公告，採混合掃描",
       "sources": [
         {
           "name": "橘子支付最新消息",
           "role": "mixed_listing",
-          "url": "https://www.gamapay.com.tw/news_list.html",
-          "link_patterns": ["news\\.html\\?id=\\d+"],
-          "max_links": 20
+          "url": "https://www.gamapay.com.tw/api/NewsList",
+          "link_patterns": [
+            "news\\.html\\?id=\\d+"
+          ],
+          "max_links": 500,
+          "display_url": "https://www.gamapay.com.tw/news_list.html",
+          "adapter": "gamapay_listing"
         }
       ],
       "seeds": [
@@ -325,7 +369,10 @@
     {
       "id": "jkopay",
       "name": "街口支付",
-      "official_domains": ["jkopay.com", "mkt.jkopay.com"],
+      "official_domains": [
+        "jkopay.com",
+        "mkt.jkopay.com"
+      ],
       "public_status_scope": "public",
       "public_status_coverage": "官方行銷活動頁；公開列表結構若變更會列為來源失敗",
       "sources": [
@@ -340,8 +387,12 @@
           "name": "街口支付官方公告",
           "role": "announcement_listing",
           "url": "https://www.jkopay.com/application/announce",
-          "link_patterns": ["/application/announce/", "[?&](?:id|announceId)="],
-          "max_links": 15
+          "link_patterns": [
+            "/application/announce/",
+            "[?&](?:id|announceId)="
+          ],
+          "max_links": 200,
+          "adapter": "jko_announcement_listing"
         }
       ],
       "seeds": [
@@ -354,7 +405,9 @@
     {
       "id": "opay",
       "name": "歐付寶",
-      "official_domains": ["opay.tw"],
+      "official_domains": [
+        "opay.tw"
+      ],
       "public_status_scope": "public",
       "public_status_coverage": "官方公告頁；活動與額滿通知採混合掃描",
       "sources": [
@@ -362,14 +415,20 @@
           "name": "歐付寶活動入口",
           "role": "mixed_listing",
           "url": "https://www.opay.tw/Banner/Event",
-          "link_patterns": ["/Banner/Event/", "/announcement/DetailAnnouncement\\?nID=\\d+"],
-          "max_links": 20
+          "link_patterns": [
+            "/Banner/Event/",
+            "/announcement/DetailAnnouncement\\?nID=\\d+"
+          ],
+          "max_links": 20,
+          "adapter": "opay_partner_listing"
         },
         {
           "name": "歐付寶完整公告",
           "role": "announcement_listing",
           "url": "https://www.opay.tw/announcement/moreannouncement",
-          "link_patterns": ["/announcement/DetailAnnouncement\\?nID=\\d+"],
+          "link_patterns": [
+            "/announcement/DetailAnnouncement\\?nID=\\d+"
+          ],
           "max_links": 20
         }
       ],
@@ -383,7 +442,9 @@
     {
       "id": "ezpay",
       "name": "簡單行動支付 ezPay",
-      "official_domains": ["ezpay.com.tw"],
+      "official_domains": [
+        "ezpay.com.tw"
+      ],
       "public_status_scope": "public",
       "public_status_coverage": "官網服務與公告入口；無活動日期時送 AI／人工複核",
       "sources": [
@@ -391,7 +452,11 @@
           "name": "ezPay 最新消息",
           "role": "mixed_listing",
           "url": "https://www.ezpay.com.tw/info/Announcement/lastest_news/person",
-          "link_patterns": ["/info/Announcement/[^?#]+(?:detail|content)", "[?&](?:id|nID)=\\d+", "/event/"],
+          "link_patterns": [
+            "/info/Announcement/[^?#]+(?:detail|content)",
+            "[?&](?:id|nID)=\\d+",
+            "/event/"
+          ],
           "max_links": 14
         }
       ],
@@ -400,16 +465,24 @@
     {
       "id": "linepaymoney",
       "name": "LINE Pay Money",
-      "official_domains": ["pay.line.me"],
+      "official_domains": [
+        "pay.line.me"
+      ],
       "public_status_scope": "partial",
-      "public_status_coverage": "官方入口可能為動態頁面；無法公開解析時列入覆蓋缺口",
+      "public_status_coverage": "已核對LINE Pay Money專屬官方入口；尚無可驗證的公開活動清單，不能以LINE Pay活動代替，維持公開活動與App名額未知",
       "sources": [
         {
           "name": "LINE Pay Money 官方入口",
           "role": "activity_listing",
-          "url": "https://pay.line.me/portal/tw/about/promotions?progressType=ONGOING",
-          "link_patterns": ["/promotions/", "/campaign/", "/event/"],
-          "max_links": 14
+          "url": "https://pay.line.me/portal/tw-lpm",
+          "link_patterns": [
+            "/promotions/",
+            "/campaign/",
+            "/event/"
+          ],
+          "max_links": 14,
+          "adapter": "linepaymoney_entry",
+          "coverage_scope": "partial"
         }
       ],
       "seeds": []

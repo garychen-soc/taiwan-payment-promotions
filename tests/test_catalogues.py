@@ -1,0 +1,73 @@
+from __future__ import annotations
+import json
+import unittest
+from datetime import datetime
+from unittest.mock import patch
+from zoneinfo import ZoneInfo
+from payment_promotions_monitor.catalogues import jko_announcements, openwallet_rows, query_page
+from payment_promotions_monitor.discovery import Crawler, Task, CollectedDocument
+from payment_promotions_monitor.adapters import Document
+from payment_promotions_monitor.fetch import FetchResult
+
+class OfficialCatalogueTests(unittest.TestCase):
+    def setUp(self):
+        self.now = datetime(2026, 12, 5, tzinfo=ZoneInfo('Asia/Taipei'))
+        self.provider = {'id':'piwallet', 'name':'Pi', 'official_domains':['piapp.com.tw']}
+        self.crawler = Crawler({'providers':[self.provider]}, self.now)
+
+    def response(self, records):
+        text=json.dumps(records)
+        return FetchResult('https://web.piapp.com.tw/api','https://web.piapp.com.tw/api',200,text.encode(),text,'application/json','fixture')
+
+    def test_wordpress_reads_until_terminal_page_with_unique_ids(self):
+        t=Task(self.provider,'posts','activity_listing','https://web.piapp.com.tw/api?per_page=2','https://web.piapp.com.tw/',adapter='pi_wordpress_listing',max_links=20)
+        with patch('payment_promotions_monitor.discovery.fetch_url',side_effect=[self.response([{'id':1},{'id':2}]),self.response([{'id':3}])]) as fetch:
+            result=self.crawler._attempt(t)
+        self.assertIsNotNone(result)
+        self.assertEqual(len(result.document.raw_json),3)
+        self.assertEqual(fetch.call_count,2)
+        self.assertIn('page=2',fetch.call_args_list[1].args[0])
+        self.assertEqual(len(self.crawler.attempts),2)
+        self.assertTrue(all(a.ok for a in self.crawler.attempts))
+
+    def test_wordpress_repeated_page_is_not_claimed_complete(self):
+        t=Task(self.provider,'posts','activity_listing','https://web.piapp.com.tw/api?per_page=2','https://web.piapp.com.tw/',adapter='pi_wordpress_listing')
+        with patch('payment_promotions_monitor.discovery.fetch_url',side_effect=[self.response([{'id':1},{'id':2}]),self.response([{'id':1}])]):
+            self.assertIsNone(self.crawler._attempt(t))
+        self.assertFalse(self.crawler.attempts[-1].ok)
+        self.assertIn('duplicate IDs',self.crawler.attempts[-1].error)
+
+    def test_jko_embedded_notices_retain_content_and_hidden_state(self):
+        data={'announce-1-visible':'TRUE','announce-1-name':'優惠額滿','announce-1-content':'活動二已額滿','announce-1-date':'2026/12/1',
+              'announce-2-visible':'FALSE','announce-2-name':'隱藏','announce-2-content':'已額滿'}
+        raw='<script id="__NEXT_DATA__" type="application/json">'+json.dumps({'props':{'pageProps':{'editorData':data}}})+'</script>'
+        records=jko_announcements(raw)
+        self.assertEqual(len(records),1)
+        self.assertEqual(records[0]['content'],'活動二已額滿')
+        with self.assertRaises(ValueError):jko_announcements('<html>loading</html>')
+
+    def test_openwallet_keeps_bank_scope_and_ignores_commented_row(self):
+        raw='''<h3>OPEN錢包</h3><table><!--<tr><td>OPEN錢包舊銀行</td><td>2025</td><td>已額滿</td><td>link</td></tr>-->
+        <tr><td>OPEN錢包綁中信</td><td>2026/10/1-2026/12/31</td><td>滿300享10%<span>12月名額已額滿</span></td><td><a href="https://bank.example/">官方銀行</a></td></tr></table>'''
+        records=openwallet_rows(raw,'https://www.7-11.com.tw/service/Pay.aspx/1000')
+        self.assertEqual(len(records),1)
+        self.assertIn('12月名額已額滿',records[0]['content'])
+        self.assertEqual(records[0]['title'],'OPEN錢包綁中信')
+
+    def test_api_page_query_preserves_filters(self):
+        from urllib.parse import parse_qs,urlsplit
+        result=query_page('https://web.piapp.com.tw/posts?categories=55&per_page=40','page',3)
+        self.assertEqual(parse_qs(urlsplit(result).query),{'categories':['55'],'per_page':['40'],'page':['3']})
+
+    def test_pluspay_inline_announcements_do_not_promote_expired_offers(self):
+        provider={'id':'pluspay','name':'全盈','official_domains':['pluspay.com.tw']}
+        task=Task(provider,'news','mixed_listing','https://www.pluspay.com.tw/api/Api/GetNewsList','https://www.pluspay.com.tw/News/activity',adapter='pluspay_news_listing',max_links=3000)
+        data={'SysCode':'00','Data':[{'NewsNo':'1','NewsType':'活動消息','NewsTitle':'消費回饋','NewsContent':'活動期間：2026/12/1至2026/12/31。消費享5%回饋。'},
+                                   {'NewsNo':'2','NewsType':'活動消息','NewsTitle':'舊活動','NewsContent':'活動期間：2025/1/1至2025/1/31。享5%。'}]}
+        doc=Document(task.display_url,'news','',[],'fixture',data)
+        self.crawler._discovered_tasks(CollectedDocument(task,doc,self.now.isoformat()))
+        self.assertEqual(len(self.crawler.announcement_documents),2)
+        self.assertEqual(len(self.crawler.activity_documents),1)
+        self.assertIn('pluspay-news-1',self.crawler.activity_documents[0].task.display_url)
+
+if __name__=='__main__':unittest.main()

@@ -10,7 +10,7 @@ from .fetch import canonical_url
 
 
 SOLD_OUT_PATTERNS = (
-    re.compile(r"(?:[（(]\s*活動額滿\s*[）)]|已(?:於.{0,24})?(?:全數|全部)?額滿|業已(?:全數|全部)?額滿)"),
+    re.compile(r"(?:[（(]\s*活動額滿\s*[）)]|已(?:於.{0,24})?(?:全數|全部)?額滿(?!前)|業已(?:全數|全部)?額滿(?!前))"),
     re.compile(r"(?:回饋|額度|名額|活動).{0,30}(?:已達|達到).{0,12}(?:上限|額度)"),
     re.compile(r"已(?:贈|送|領|兌換|發放)(?:罄|完)"),
     re.compile(r"(?:已|自.{0,20}起)(?:停止回饋|提前結束)"),
@@ -91,7 +91,7 @@ def _sentences(text: str) -> list[str]:
 
 def _is_conditional(sentence: str) -> bool:
     if (
-        re.search(r"(?:每人|每戶|每卡|每一帳戶|單一帳戶).{0,35}(?:上限|額滿)", sentence)
+        re.search(r"(?:每人|每戶|每卡|每一帳戶|單一帳戶|個人).{0,35}(?:上限|額滿)", sentence)
         and not re.search(r"(?:活動總|每月總|總回饋|總贈點|總名額).{0,8}上限", sentence)
     ):
         return True

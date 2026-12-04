@@ -38,6 +38,23 @@ class QuotaStatusTests(unittest.TestCase):
     def test_official_title_marker_is_sold_out(self) -> None:
         self.assertEqual(analyze_quota("title: （活動額滿）市場回饋活動").status, "sold_out")
 
+    def test_personal_stored_value_limit_is_not_campaign_exhaustion(self) -> None:
+        text = ("本活動回饋金發送時，若悠遊付錢包儲值額度已達個人悠遊付帳戶儲值額度上限，"
+                "將無法完成本活動回饋金發送。")
+        result = analyze_quota(text)
+        self.assertEqual(result.status, "not_marked_full")
+        self.assertEqual(result.components, [])
+        self.assertEqual(result.evidence_excerpt, "")
+        self.assertEqual(analyze_quota(text + "\n本活動回饋已於2026/12/4全數額滿。").status, "sold_out")
+
+    def test_eligibility_before_exhaustion_is_not_an_exhaustion_notice(self) -> None:
+        text = "已於額滿前符合活動資格之參加者，仍依活動辦法及對應發放時程進行全點發放。"
+        self.assertEqual(analyze_quota(text).status, "not_marked_full")
+        notice = "（活動於2026/10/25已額滿）"
+        result = analyze_quota(text + "\n" + notice)
+        self.assertEqual(result.status, "sold_out")
+        self.assertEqual(result.evidence_excerpt, notice)
+
     def test_app_sold_out_notice_is_app_only(self) -> None:
         result = analyze_quota("暑假遊韓20%回饋【電支機構APP額滿公告詳如活動提醒】")
         self.assertEqual(result.status, "unknown_app_only")

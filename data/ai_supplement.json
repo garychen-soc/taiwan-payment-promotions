@@ -1,8 +1,24 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T13:09:42.290729+08:00",
-  "headline": "子優惠與個人額度條件誤判已修正；12月活動部分覆蓋更新，名額仍以官方與App為準。",
+  "generated_at": "2026-12-05T12:48:33.377625+08:00",
+  "headline": "官方清單分頁與動態公告已補強；仍保留公開範圍限制及一筆舊活動待確認。",
   "highlights": [
+    {
+      "kind": "official_activity",
+      "provider_id": "openwallet",
+      "provider_name": "OPEN錢包",
+      "title": "OPEN錢包：四家銀行12月10%回饋名額已滿",
+      "summary": "活動10/1–12/31；7-ELEVEN官方表格明列中信、國泰、富邦、玉山的12月10%回饋名額已滿。門檻依序單筆滿300／300／200／300元，每人每月上限80／80／50／60點。僅這四家銀行12月回饋池額滿，不代表整季或其他銀行同時額滿；其餘銀行剩餘名額未確認。",
+      "url": "https://www.7-11.com.tw/service/Pay.aspx/1000#openwallet-8ff81528edad"
+    },
+    {
+      "kind": "official_activity",
+      "provider_id": "piwallet",
+      "provider_name": "Pi 拍錢包",
+      "title": "Pi拍錢包7-ELEVEN：滿999折100，12/6截止",
+      "summary": "12/1–12/6指定商品以Pi拍錢包App付款碼、綁玉山／台新／聯邦／中信等指定信用卡，單筆實付滿999元折100元；限前1.25萬筆、單筆不累折，P幣折抵不計入實付。商品與實際額滿以7-ELEVEN系統為準；公開剩餘名額未確認，不把限量條件當成已額滿。",
+      "url": "https://web.piapp.com.tw/events-7-eleven-202612/"
+    },
     {
       "kind": "official_activity",
       "provider_id": "jkopay",
@@ -24,32 +40,8 @@
       "provider_id": "easywallet",
       "provider_name": "悠遊付",
       "title": "悠遊付電商：先領券，12/11滿5000回饋500",
-      "summary": "12/1–12/11領取500元券，每會員限1張；僅12/11指定電商悠遊付單筆滿5,000元可用。回饋依用券交易排序限200份，領券不保證回饋，付款前查領券頁及App券況；官方尚無明確額滿公告，不把限量規則當已額滿。",
+      "summary": "12/1–12/11領取500元券，每會員限1張；僅12/11指定電商悠遊付單筆滿5,000元可用。依用券交易排序限200份，領券不保證回饋，付款前查領券頁及App券況；官方尚無明確額滿公告，不把限量規則當成已額滿。",
       "url": "https://easywallet.easycard.com.tw/benefit/content?id=1794211341"
-    },
-    {
-      "kind": "official_activity",
-      "provider_id": "ipassmoney",
-      "provider_name": "一卡通 MONEY",
-      "title": "WeMo：僅10%綠點額滿，50元騎乘券分開判定",
-      "summary": "活動8/14–12/31。官方僅公告優惠二10%綠點於11/11 19:00額滿；優惠一綁定iPASS MONEY扣款任一筆送50元騎乘券，為25元×2張、每人限1次，未見該子項額滿公告。騎乘券效期至2027/1/31，實際派券請查WeMo App。",
-      "url": "https://www.i-pass.com.tw/Preferential/Detail/GM2DAMQVOGGMI64EFjxC"
-    },
-    {
-      "kind": "official_activity",
-      "provider_id": "ipassmoney",
-      "provider_name": "一卡通 MONEY",
-      "title": "旅電：僅10%綠點額滿，滿百借電券分開判定",
-      "summary": "活動9/18–12/31，於旅電App使用iPASS MONEY租借行動電源；優惠二10%綠點已於11/11 19:00額滿。優惠一每月累積付款每滿100元贈2小時借電券、每人每月最多3張，未見該子項額滿公告；不能據10%公告判定整個活動額滿。",
-      "url": "https://www.i-pass.com.tw/Preferential/Detail/GM2DCNYDQKTX564d2xFQ"
-    },
-    {
-      "kind": "official_activity",
-      "provider_id": "ipassmoney",
-      "provider_name": "一卡通 MONEY",
-      "title": "高雄兩大夜市：5%及10%綠點額滿，TWQR現金回饋另列",
-      "summary": "活動至12/31。優惠二5%綠點於11/23 16:00額滿、優惠三10%綠點於11/11 19:00額滿。優惠一限六合／瑞豐指定店家掃一卡通TWQR立牌、指定帳戶或電支工具享10%現金回饋，每人每帳戶每月上限200元，12月總額23萬元；剩餘額度未確認，不保證原最高25%。",
-      "url": "https://www.i-pass.com.tw/Preferential/Detail/GMZDSNALO3OM764nIIXY"
     }
   ],
   "supplemental_activities": []

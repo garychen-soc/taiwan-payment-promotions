@@ -11,6 +11,7 @@ from .models import Activity, RunResult
 
 
 STATUS_LABELS = {
+    "unknown": "公開名額無法確認",
     "unknown_withdrawn": "官方頁面已下架，額滿狀態未確認",
     "not_marked_full": "公開官網未見額滿公告",
     "partial_sold_out": "部分期別／子活動已額滿",

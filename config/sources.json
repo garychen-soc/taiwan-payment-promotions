@@ -129,7 +129,21 @@
         ],
         "verification_kind": "official_public_entry_review",
         "scope_conclusion": "public_entry_verified_not_a_guarantee_of_all_app_offers"
-      }
+      },
+      "verified_media_dates": [
+        {
+          "url": "https://web.piapp.com.tw/pi-tickets-event202510-1/",
+          "asset_url": "https://web.piapp.com.tw/wp-content/uploads/%E6%B4%BB%E5%8B%95%E9%A0%81%E5%85%A7-40.jpg",
+          "sha256": "b4165d178bfdf94b347ce75fe4d87f6b032e37f82e1343a2c0b1c2a1d4abdcaa",
+          "start_date": "2025-10-01",
+          "end_date": "2025-10-31",
+          "required_text": [
+            "2025百貨周年慶"
+          ],
+          "reviewed_at": "2026-12-05T14:27:36.964419+08:00",
+          "excerpt": "官方主視覺：2025.10.1 - 10.31 百貨週年慶；綁定玉山Pi拍錢包信用卡最高加碼350P。"
+        }
+      ]
     },
     {
       "id": "pxpay",
@@ -409,6 +423,20 @@
           "name": "icash Pay 會員優惠入口",
           "url": "https://www.icashpay.com.tw/event/memberbenefits/"
         }
+      ],
+      "verified_media_dates": [
+        {
+          "url": "https://www.icashpay.com.tw/advertMessage/view/id/2410",
+          "asset_url": "https://www.icashpay.com.tw/images/backend/advertMessage/1dfe4db9f5b30dde1d653dc23213ca8e.jpg",
+          "sha256": "c0ddcb0fce39aad316d0cf27206aa5e32c5f8d702e7dbeab432405c5a49fb076",
+          "start_date": "2026-07-07",
+          "end_date": "2026-07-28",
+          "required_text": [
+            "行動隨時取"
+          ],
+          "reviewed_at": "2026-12-05T14:27:36.964419+08:00",
+          "excerpt": "官方海報明載2026年7/07、7/14、7/21、7/28週二指定茶飲同品項買2送2；每日限量5000組。其他子優惠7/13–7/19及7/20–7/26各依商品條件；最晚適用日2026/7/28，不代表期間每日皆適用。"
+        }
       ]
     },
     {
@@ -454,7 +482,9 @@
       "id": "gamapay",
       "name": "橘子支付",
       "official_domains": [
-        "gamapay.com.tw"
+        "gamapay.com.tw",
+        "twqr.com.tw",
+        "tcparking.taichung.gov.tw"
       ],
       "public_status_scope": "public",
       "public_status_coverage": "官網最新消息同時含活動與額滿公告，採混合掃描",
@@ -476,6 +506,23 @@
           "name": "橘子支付額滿公告樣本",
           "url": "https://www.gamapay.com.tw/news.html?id=2646",
           "title": "橘子支付官方額滿公告"
+        },
+        {
+          "name": "已核對路段參考每日重讀",
+          "url": "https://www.gamapay.com.tw/news.html?id=4936",
+          "fetch_url": "https://www.gamapay.com.tw/api/News/4936",
+          "adapter": "gamapay_detail",
+          "external_id": "4936"
+        }
+      ],
+      "verified_references": [
+        {
+          "url": "https://www.gamapay.com.tw/news.html?id=4936",
+          "source_sha256": "93467e5a9f1303bf0d3f0402339839d47d13d0d20ecffe12631b4946bac0cfe8",
+          "summary": "官方圖片為2026/7/22智慧停車無紙化AVI路段地圖，並連至停管處繳費說明；路段上線公告不另算一筆限期優惠，6折政策另依4977與停管處正式辦法追蹤。",
+          "reason": "官方內容已逐項核對為服務／路段參考，保留來源而不混入限期優惠。",
+          "excerpt": "智慧停車無紙化(AVI)路段地圖；115年7月22日實施。",
+          "reviewed_at": "2026-12-05T14:27:36.964419+08:00"
         }
       ]
     },
@@ -519,6 +566,30 @@
           "url": "https://mkt.jkopay.com/zh-TW/event/temple",
           "adapter": "jkopay_detail",
           "external_id": "temple"
+        },
+        {
+          "name": "已核對服務參考每日重讀",
+          "url": "https://mkt.jkopay.com/zh-TW/event/jkopay-donation",
+          "adapter": "jkopay_detail",
+          "external_id": "jkopay-donation"
+        }
+      ],
+      "verified_references": [
+        {
+          "url": "https://mkt.jkopay.com/zh-TW/event/temple",
+          "source_sha256": "e4ee0ff9e3bae25746d6d210ce00de91627d9acac01dcaed1bad0e05c8aefc8f",
+          "summary": "線上點燈／宗教捐款服務目錄；頁內台新街口豬富卡1%屬指定付款工具條件，未提供點燈專屬固定活動期間，不當獨立限期優惠；卡片回饋須另依銀行辦法。",
+          "reason": "官方內容已逐項核對為服務／路段參考，保留來源而不混入限期優惠。",
+          "excerpt": "使用街口支付，線上點燈，祈福添香油錢；指定付款工具最高1%。",
+          "reviewed_at": "2026-12-05T14:27:36.964419+08:00"
+        },
+        {
+          "url": "https://mkt.jkopay.com/zh-TW/event/jkopay-donation",
+          "source_sha256": "8a38b6d9087d027e9c8ac7b92a510598cbb89a7393e8518b4d259e15562ab37e",
+          "summary": "單次／定期公益捐款服務及公益團體介紹，未提供獨立限期回饋；不列入優惠或待複核活動數。",
+          "reason": "官方內容已逐項核對為服務／路段參考，保留來源而不混入限期優惠。",
+          "excerpt": "公益團體推薦、單次與定期捐款，以及帳戶／信用卡等多元捐款方式。",
+          "reviewed_at": "2026-12-05T14:27:36.964419+08:00"
         }
       ]
     },

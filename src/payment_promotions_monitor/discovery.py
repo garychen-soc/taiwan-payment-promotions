@@ -18,6 +18,8 @@ from .fetch import FetchResult, canonical_url, fetch_url, is_allowed_url, post_j
 from .html_extract import parse_html
 from .models import Activity, Evidence, RunResult, SourceAttempt
 from .official_review import jko_public_document, title_deadline, review_reason
+from .public_fragments import static_shadow_document
+from .media_evidence import matching_record, verified_reference, media_is_linked, attach_evidence, parking_terms_document, twqr_terms_document, apply_twqr_component_scope
 from .status import analyze_quota, match_announcement
 from .catalogues import query_page, jko_announcements, openwallet_rows, is_award_notice, is_payment_service_notice, linepaymoney_document
 
@@ -169,6 +171,9 @@ class Crawler:
                     adapter = "jkopay_detail"
                 elif target["provider_id"] == "linepaymoney" and "web-tw-pay.line.me/cms/event/" in source_url:
                     adapter = "linepaymoney_detail"
+                elif target["provider_id"] == "gamapay" and str(target.get("external_id", "")).startswith("twqr-"):
+                    adapter = "twqr_gamapay_detail"
+                    source_url = target["url"]
                 elif target["provider_id"] == "gamapay":
                     adapter = "gamapay_detail"
                     news_id = target.get("external_id") or external_id_from_url(target["url"])
@@ -182,6 +187,8 @@ class Crawler:
                 else:
                     adapter = ""
                 external_id = target.get("external_id") or ""
+                fresh_period_required = bool(matching_record(provider, "verified_media_dates", target["url"])) or (
+                    target["provider_id"] == "gamapay" and external_id == "4977")
                 tasks.append(
                     Task(
                         provider=provider,
@@ -190,8 +197,10 @@ class Crawler:
                         fetch_url=source_url,
                         display_url=target["url"],
                         title_hint=target.get("title") or "",
-                        start_date=target.get("start_date") or "",
-                        end_date=target.get("end_date") or "",
+                        # Stored dates cannot replace this run's required image
+                        # digest or the linked organizer's live period evidence.
+                        start_date="" if fresh_period_required else target.get("start_date") or "",
+                        end_date="" if fresh_period_required else target.get("end_date") or "",
                         adapter=adapter,
                         external_id=external_id,
                     )
@@ -643,6 +652,10 @@ class Crawler:
                 document = self._html_listing_document(result, task.source_name)
             elif task.adapter == "jkopay_detail":
                 document = self._jkopay_document(result)
+            elif task.adapter == "gamapay_parking_terms":
+                document = parking_terms_document(result, task)
+            elif task.adapter == "twqr_gamapay_detail":
+                document = twqr_terms_document(result, task)
             elif task.adapter == "linepaymoney_detail":
                 document = linepaymoney_document(result.text, task.display_url, result.content_hash)
             elif task.adapter == "gamapay_detail":
@@ -656,6 +669,8 @@ class Crawler:
                     raise ValueError("Gama Pay detail has no public content")
                 document = Document(task.display_url, title, title + "\n" + parsed.text,
                                     parsed.links, result.content_hash, data)
+            elif task.provider["id"] == "icashpay" and "/advertMessage/view/" in task.display_url:
+                document = static_shadow_document(result)
             else:
                 document = parse_document(result)
             if task.adapter == "pi_wordpress_listing" and not isinstance(document.raw_json, list):
@@ -670,6 +685,26 @@ class Crawler:
                     raise RuntimeError("PX Pay quota API validation failed")
             if task.adapter in {"pi_post_detail", "easywallet_detail", "ipass_detail", "opay_detail"}:
                 document = self._official_metadata_document(document, task)
+            reference = verified_reference(task.provider, task.display_url, result.content_hash)
+            if reference:
+                document = attach_evidence(document, "verified_reference", reference)
+            media = matching_record(task.provider, "verified_media_dates", task.display_url)
+            if (media and media_is_linked(result.text, media)
+                    and all(value in document.text for value in media.get("required_text", []))):
+                try:
+                    asset = fetch_url(media["asset_url"], task.provider["official_domains"], timeout=self.timeout, attempts=2)
+                    self.attempts.append(SourceAttempt(task.provider["id"], task.provider["name"],
+                        task.source_name + " → 官方圖片日期證據", "evidence_asset", media["asset_url"], True,
+                        fetched_at, status_code=asset.status_code, final_url=asset.final_url))
+                    if asset.content_hash == media["sha256"]:
+                        document = attach_evidence(document, "verified_media_period", media, media["excerpt"])
+                    else:
+                        document = attach_evidence(document, "media_review_issue", "官方圖片已更新，原日期證據不再適用；須重新讀圖。")
+                except Exception as exc:
+                    self.attempts.append(SourceAttempt(task.provider["id"], task.provider["name"],
+                        task.source_name + " → 官方圖片日期證據", "evidence_asset", media["asset_url"], False,
+                        fetched_at, error=type(exc).__name__))
+                    document = attach_evidence(document, "media_review_issue", "官方圖片本輪無法讀取，日期證據尚未重新確認。")
             if task.adapter in {"fullpay_detail", "fullpay_id_probe"}:
                 self._record_fullpay_probe_outcome(task, "valid")
             self.attempts.append(
@@ -1602,6 +1637,23 @@ class Crawler:
 
     def _discovered_tasks(self, collected: CollectedDocument) -> list[Task]:
         task = collected.task
+        if task.adapter == "gamapay_detail":
+            linked = []
+            if task.external_id == "4977":
+                url = "https://tcparking.taichung.gov.tw/ParkWeb/Pages/PublicService/AviTicketQA"
+                if any(u == url for u, _ in collected.document.links):
+                    linked.append(Task(task.provider, "橘子支付 → 臺中停管處AVI正式辦法", "activity_detail",
+                        url, task.display_url, title_hint=task.title_hint, adapter="gamapay_parking_terms", external_id=task.external_id))
+            if task.external_id == "4909":
+                for number, title in ((37, "十大商圈TWQR：橘子支付掃碼享10%回饋"),
+                                      (41, "高雄兩大夜市TWQR：橘子支付適用優惠一10%")):
+                    url = f"https://www.twqr.com.tw/activity_{number}.html"
+                    if any(u == url for u, _ in collected.document.links):
+                        linked.append(Task(task.provider, "橘子支付 → TWQR主辦正式辦法", "activity_detail",
+                            url, url, title_hint=title, adapter="twqr_gamapay_detail", external_id=f"twqr-{number}"))
+                collected.document = attach_evidence(collected.document, "monitor_review_reason",
+                    "本頁為多項TWQR活動入口：37、41已依主辦條款另列子優惠；35本輪回到總目錄，原活動條款無法確認，不推定已過期。")
+            return linked
         if task.adapter == "opay_partner_listing":
             self._review_opay_banner_links(collected)
             return []
@@ -1922,6 +1974,15 @@ class Crawler:
                 self._mark_parse_failure(item, exc)
         activities = self._deduplicate(activities)
         self._apply_announcements(activities)
+        target = next((a for a in activities if a.provider_id == "gamapay" and a.external_id == "twqr-41"), None)
+        if target:
+            reference = next((a for a in activities if a.provider_id == "ipassmoney" and a.external_id == "GMZDSNALO3OM764nIIXY"), None)
+            if reference and reference.fetched_at == self.now.isoformat():
+                apply_twqr_component_scope(target, reference, self.now.isoformat())
+            else:
+                target.review_required = True
+                target.quota_evidence_complete = False
+                target.review_reasons = ["共用活動的主辦額滿公告本輪未能重新核對，名額狀態保留待複核。"]
         finished_at = datetime.now(self.now.tzinfo).isoformat()
         return RunResult(
             run_id=str(uuid.uuid4()),
@@ -1948,6 +2009,16 @@ class Crawler:
                 content_hash=document.content_hash, evidence=[Evidence(document.url,
                     "TF0200：該優惠活動已下架", collected.fetched_at, kind="official_availability",
                     content_hash=document.content_hash)])
+        metadata = document.raw_json if isinstance(document.raw_json, dict) else {}
+        reference = metadata.get("verified_reference")
+        if reference:
+            return Activity(task.provider["id"], task.provider["name"], document.title, task.display_url,
+                task.display_url, external_id=task.external_id or external_id_from_url(task.display_url),
+                lifecycle="reference", quota_status="unknown", quota_evidence_complete=False,
+                record_kind="service_reference", conditions_summary=reference["summary"],
+                review_reasons=[reference["reason"]], fetched_at=collected.fetched_at,
+                content_hash=document.content_hash, evidence=[Evidence(document.url, reference["excerpt"],
+                    collected.fetched_at, kind="official_reference_scope", content_hash=document.content_hash)])
         if task.adapter == "famipay_service_reference":
             if "Fami錢包告知事項" not in document.text:
                 raise ValueError("Official Fami wallet service terms are missing")
@@ -1992,6 +2063,10 @@ class Crawler:
         if task.adapter == "linepaymoney_detail":
             start, end = document.raw_json["official_period"]
             date_range = DateRange(date.fromisoformat(start), date.fromisoformat(end), "high", "official GMT+00 period converted to Asia/Taipei")
+        media = metadata.get("verified_media_period")
+        if media:
+            date_range = DateRange(date.fromisoformat(media["start_date"]) if media.get("start_date") else None,
+                date.fromisoformat(media["end_date"]), "high", media["excerpt"])
         date_range = drop_implausible_dates(date_range, self.now.date())
         if date_range.start and date_range.end and date_range.start > date_range.end:
             date_range = DateRange(date_range.start, date_range.end, "none", date_range.excerpt)
@@ -2013,7 +2088,15 @@ class Crawler:
                 and quota_status == "not_marked_full"):
             quota_status = "unknown_app_only"
             quota_evidence_complete = False
+        if task.adapter == "twqr_gamapay_detail" and task.external_id == "twqr-37" and quota_status == "not_marked_full":
+            quota_status = "unknown_app_only"
+            quota_evidence_complete = False
         quota_evidence_excerpt = quota.evidence_excerpt
+        hidden_quota = re.search(r"已達活動總回饋上限[^\n]{0,180}不另行公告", document.text)
+        if task.provider["id"] == "icashpay" and hidden_quota and quota_status == "not_marked_full":
+            quota_status = "unknown"
+            quota_evidence_complete = False
+            quota_evidence_excerpt = hidden_quota[0]
         quota_components = quota.components
         pxmart_quota_has_unknown = (
             task.adapter == "pxmart_quota_activity"
@@ -2084,6 +2167,12 @@ class Crawler:
             if content_title:
                 title = content_title
         evidence: list[Evidence] = []
+        if media:
+            evidence.append(Evidence(media["asset_url"], media["excerpt"], collected.fetched_at,
+                kind="official_image_terms", content_hash=media["sha256"]))
+        if task.adapter in {"gamapay_parking_terms", "twqr_gamapay_detail"}:
+            evidence.append(Evidence(document.url, metadata["linked_terms_excerpt"], collected.fetched_at,
+                kind="official_organizer_terms", content_hash=document.content_hash))
         if quota_evidence_excerpt:
             quota_api_notice = (
                 str(public_quota_status.get("notice", ""))
@@ -2136,6 +2225,7 @@ class Crawler:
             or "monitor_review_required: true" in document.text
             or quota_status == "unknown_source_failure"
             or pxmart_quota_has_unknown
+            or bool(metadata.get("media_review_issue"))
         )
         return Activity(
             provider_id=task.provider["id"],
@@ -2156,7 +2246,7 @@ class Crawler:
             content_hash=document.content_hash,
             evidence=evidence,
             components=quota_components,
-            review_reasons=[review_reason(task.provider["id"], task.display_url, document.text, date_range)] if review_required else [],
+            review_reasons=[metadata.get("media_review_issue") or metadata.get("monitor_review_reason") or review_reason(task.provider["id"], task.display_url, document.text, date_range)] if review_required else [],
         )
 
     @staticmethod

@@ -37,7 +37,7 @@
     unknown_source_failure: { label: "額滿來源暫時無法讀取", className: "is-app" },
     not_marked_full: { label: "官網未標示額滿", className: "is-open" },
     confirmed_available: { label: "尚有名額", className: "is-open" },
-    unknown: { label: "名額待確認", className: "" }
+    unknown: { label: "公開名額無法確認", className: "" }
   };
 
   const insightKeyLabels = {
@@ -760,7 +760,7 @@
           const href = safeExternalUrl(reference.source_url);
           if (href) {
             const link = document.createElement("a");
-            link.href = href; link.textContent = "官方服務條款";
+            link.href = href; link.textContent = "官方說明";
             link.target = "_blank"; link.rel = "noopener noreferrer";
             note.append(link);
           }

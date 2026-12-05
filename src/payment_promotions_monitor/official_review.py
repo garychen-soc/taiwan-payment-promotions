@@ -7,11 +7,13 @@ import calendar
 from .adapters import Document
 from .html_extract import parse_html
 from .dates import DateRange, parse_date_range, _single_date
+from .public_fragments import render_jko
 
 
 def jko_public_document(result):
     parsed_source = parse_html(result.text, result.final_url)
-    texts, links = [], list(parsed_source.links)
+    rendered = render_jko(result.text, result.final_url)
+    texts, links = (list(rendered["texts"]), list(parsed_source.links) + rendered["links"]) if rendered else ([], list(parsed_source.links))
     def add(value):
         if not isinstance(value, str) or not value.strip() or value.startswith("$"):
             return
@@ -32,20 +34,21 @@ def jko_public_document(result):
         elif isinstance(value, list):
             for child in value:
                 walk(child)
-    for m in re.finditer(r'self\.__next_f\.push\(\[1,("(?:\\.|[^"\\])*")\]\)', result.text):
-        try:
-            chunk = json.loads(m[1])
-        except ValueError:
-            continue
-        if chunk.lstrip().startswith("<"):
-            add(chunk)
-            continue
-        for record in re.finditer(r"(?:^|\n)[0-9a-f]+:", chunk):
+    if rendered is None:
+        for m in re.finditer(r'self\.__next_f\.push\(\[1,("(?:\\.|[^"\\])*")\]\)', result.text):
             try:
-                value, _ = json.JSONDecoder().raw_decode(chunk[record.end():])
-                walk(value)
+                chunk = json.loads(m[1])
             except ValueError:
                 continue
+            if chunk.lstrip().startswith("<"):
+                add(chunk)
+                continue
+            for record in re.finditer(r"(?:^|\n)[0-9a-f]+:", chunk):
+                try:
+                    value, _ = json.JSONDecoder().raw_decode(chunk[record.end():])
+                    walk(value)
+                except ValueError:
+                    continue
     match = re.search(r'<meta\s+name=["\']description["\']\s+content=["\']([^"\']*)["\']', result.text, re.I)
     description = html.unescape(match[1]).strip() if match else ""
     # Metadata periods qualify only when the public description begins with a
@@ -59,8 +62,14 @@ def jko_public_document(result):
         year, first, last = map(int, months.groups())
         if 1 <= first <= last <= 12:
             period = [f"{year:04d}-{first:02d}-01",f"{year:04d}-{last:02d}-{calendar.monthrange(year,last)[1]:02d}"]
+    if not period and rendered:
+        main_period = parse_date_range("\n".join(texts))
+        if main_period.confidence == "high" and main_period.start and main_period.end:
+            period = [main_period.start.isoformat(), main_period.end.isoformat()]
+    if rendered and rendered["unresolved_refs"]:
+        texts.append("monitor_review_required: true")
     text = "\n".join(x for x in [description, *texts, parsed_source.text] if x)
-    return Document(result.final_url, parsed_source.title or parsed_source.heading or "街口支付", text, list(dict.fromkeys(links)), result.content_hash, {"official_primary_period": period})
+    return Document(result.final_url, parsed_source.title or parsed_source.heading or "街口支付", text, list(dict.fromkeys(links)), result.content_hash, {"official_primary_period": period, "public_render_complete": not rendered or not rendered["unresolved_refs"]})
 
 
 def title_deadline(title):

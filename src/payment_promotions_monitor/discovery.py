@@ -137,6 +137,10 @@ class Crawler:
                     # titles/dates that exist only on the listing.
                     continue
                 source_url = target.get("source_url") or target["url"]
+                if mode == "full" and target["provider_id"] == "opay" and "detailannouncement?" in source_url.lower():
+                    # The complete official archive supplies the real title
+                    # and determines whether an old notice is a current offer.
+                    continue
                 if target["provider_id"] == "famipay" or (
                     target["provider_id"] == "pxpay" and "GetEventList" in source_url
                 ) or (
@@ -689,7 +693,7 @@ class Crawler:
                     or not isinstance(quota_data.get("data"), list)
                 ):
                     raise RuntimeError("PX Pay quota API validation failed")
-            if task.adapter in {"pi_post_detail", "easywallet_detail", "ipass_detail"}:
+            if task.adapter in {"pi_post_detail", "easywallet_detail", "ipass_detail", "opay_detail"}:
                 document = self._official_metadata_document(document, task)
             if task.adapter in {"fullpay_detail", "fullpay_id_probe"}:
                 self._record_fullpay_probe_outcome(task, "valid")
@@ -1623,6 +1627,13 @@ class Crawler:
 
     def _discovered_tasks(self, collected: CollectedDocument) -> list[Task]:
         task = collected.task
+        if task.adapter == "opay_detail":
+            dates = drop_implausible_dates(parse_date_range(collected.document.text), self.now.date())
+            if dates.end and dates.end >= self.now.date() and not is_award_notice(task.title_hint):
+                child = Task(provider=task.provider, source_name=task.source_name, role="activity_detail",
+                             fetch_url=task.fetch_url, display_url=task.display_url, external_id=task.external_id)
+                self._inline_record(collected, child, task.title_hint or collected.document.title, collected.document.text)
+            return []
         if task.adapter == "ezpay_news_listing":
             self._collect_ezpay_news(collected)
             return []
@@ -1809,8 +1820,8 @@ class Crawler:
                 remaining=len(eligible) - len(selected), exclusion_reason="not_a_promotion_or_quota_notice")
         self._set_discovery_result(task, len(selected), total_count=len(eligible))
         return [Task(provider=task.provider, source_name=f"{task.source_name} → {title[:60]}",
-                     role="mixed_detail", fetch_url=url, display_url=url, external_id=identifier,
-                     title_hint=title) for identifier, url, title in selected]
+                     role="announcement_detail", fetch_url=url, display_url=url, external_id=identifier,
+                     title_hint=title, adapter="opay_detail") for identifier, url, title in selected]
 
     def _mark_parse_failure(self, collected, exc):
         task = collected.task

@@ -136,6 +136,16 @@ class OfficialCatalogueTests(unittest.TestCase):
             self.assertIsNone(self.crawler._attempt(task))
         self.assertIn('any new announcement IDs',self.crawler.attempts[-1].error)
 
+    def test_opay_historical_and_undated_notices_do_not_become_current_offers(self):
+        provider={'id':'opay','name':'OPay','official_domains':['opay.tw']}
+        for identifier,title,text in [('1','12月消費回饋','活動期間：2026/12/1至2026/12/31。消費享10%。'),
+                                       ('2','歷史公告','活動期間：2016/1/1至2016/1/31。'),
+                                       ('3','日期未明公告','活動額滿將另行公告。')]:
+            task=Task(provider,'opay → notice','announcement_detail','https://www.opay.tw/news','https://www.opay.tw/news?id='+identifier,adapter='opay_detail',external_id=identifier,title_hint=title)
+            self.crawler._discovered_tasks(CollectedDocument(task,Document(task.display_url,'網站通用標題',text,[],'fixture'),self.now.isoformat()))
+        self.assertEqual(len(self.crawler.activity_documents),1)
+        self.assertEqual(self.crawler.activity_documents[0].document.title,'12月消費回饋')
+
     def test_pluspay_inline_announcements_do_not_promote_expired_offers(self):
         provider={'id':'pluspay','name':'全盈','official_domains':['pluspay.com.tw']}
         task=Task(provider,'news','mixed_listing','https://www.pluspay.com.tw/api/Api/GetNewsList','https://www.pluspay.com.tw/News/activity',adapter='pluspay_news_listing',max_links=3000)

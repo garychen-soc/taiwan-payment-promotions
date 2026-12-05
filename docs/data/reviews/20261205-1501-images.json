@@ -1,0 +1,1039 @@
+{
+  "schema_version": 1,
+  "run_id": "993ed933-b10a-4818-87f6-fbd2003371d5",
+  "reviewed_at": "2026-12-05T15:13:12.785587+08:00",
+  "build_at": "2026-12-05T15:13:17.146045+08:00",
+  "baseline_run_id": "2504989e-c582-4228-8d51-b8be9bf42695",
+  "baseline_review_count": 19,
+  "outcomes": {
+    "pending": 7,
+    "resolved": 4,
+    "expired": 5,
+    "reference": 3
+  },
+  "current_review_count": 7,
+  "review_items": [
+    {
+      "verification_window": "final_monitor",
+      "provider_id": "ipassmoney",
+      "provider_name": "一卡通 MONEY",
+      "title": "【iPASS MONEY】指定銀行貸款開辦費 0 元起",
+      "url": "https://www.i-pass.com.tw/Preferential/Detail/GMYTGNAYHGIFI64RxCIu",
+      "source_url": "https://www.i-pass.com.tw/Preferential/Detail/GMYTGNAYHGIFI64RxCIu",
+      "outcome": "pending",
+      "reason": "本頁彙整多項銀行、通路或會員優惠，各有不同期間與資格；頁面單一日期不能代表全部子優惠有效，須逐項核對主辦辦法及名額。",
+      "start_date": "2025-05-29",
+      "end_date": null,
+      "quota_status": "not_marked_full",
+      "review_reasons": [
+        "本頁彙整多項銀行、通路或會員優惠，各有不同期間與資格；頁面單一日期不能代表全部子優惠有效，須逐項核對主辦辦法及名額。"
+      ],
+      "conditions_summary": "official_api_title: 【iPASS MONEY】指定銀行貸款開辦費 0 元起 【iPASS MONEY】指定銀行貸款開辦費 0 元起 - iPASS一卡通 【iPASS MONEY】指定銀行貸款開辦費 0 元起",
+      "fetched_at": "2026-12-05T15:01:31.065666+08:00",
+      "content_hash": "c0cde385216595da344f6536fa3b409cce979124d3ac1bbd4e10fcc1bc5d7a2d",
+      "evidence": []
+    },
+    {
+      "verification_window": "final_monitor",
+      "provider_id": "icashpay",
+      "provider_name": "icash Pay",
+      "title": "2026 icash Pay 會員專屬優惠",
+      "url": "https://www.icashpay.com.tw/event/memberbenefits/",
+      "source_url": "https://www.icashpay.com.tw/event/memberbenefits/",
+      "outcome": "pending",
+      "reason": "本頁彙整多項銀行、通路或會員優惠，各有不同期間與資格；頁面單一日期不能代表全部子優惠有效，須逐項核對主辦辦法及名額。",
+      "start_date": "2026-07-01",
+      "end_date": "2026-12-31",
+      "quota_status": "not_marked_full",
+      "review_reasons": [
+        "本頁彙整多項銀行、通路或會員優惠，各有不同期間與資格；頁面單一日期不能代表全部子優惠有效，須逐項核對主辦辦法及名額。"
+      ],
+      "conditions_summary": "點數回饋 使用 icash Pay 消費享 0.5% OPENPOINT 回饋 夢時代APP會員生日當月於指定店櫃消費發票金額累計滿1000元贈55點OPENPOINT 輸入指定優惠碼單筆支付滿 $199 享 95 折（最高折 $100）",
+      "fetched_at": "2026-12-05T15:01:31.065666+08:00",
+      "content_hash": "4e2ccdac7431a14f57ad1ccbb37a0947ca301f63eee28d98e0e6eecf56d67a71",
+      "evidence": []
+    },
+    {
+      "verification_window": "final_monitor",
+      "provider_id": "icashpay",
+      "provider_name": "icash Pay",
+      "title": "icash Pay 最新優惠",
+      "url": "https://www.icashpay.com.tw/advertMessage/view/id/2481",
+      "source_url": "https://www.icashpay.com.tw/advertMessage/view/id/2481",
+      "outcome": "pending",
+      "reason": "本頁彙整多項銀行、通路或會員優惠，各有不同期間與資格；頁面單一日期不能代表全部子優惠有效，須逐項核對主辦辦法及名額。",
+      "start_date": "2026-09-01",
+      "end_date": "2026-12-31",
+      "quota_status": "not_marked_full",
+      "review_reasons": [
+        "本頁彙整多項銀行、通路或會員優惠，各有不同期間與資格；頁面單一日期不能代表全部子優惠有效，須逐項核對主辦辦法及名額。"
+      ],
+      "conditions_summary": "icash Pay 綁定 uniopen 聯名卡，單筆消費滿 199 元享 4% OPENPOINT（每月每戶回饋上限 150 點）； 搭配聯名卡踩點任務優惠，合計最高回饋 11%。 icash Pay（限 icash Pay 帳戶直扣／連結銀行帳戶付款）週日於全通路單筆消費滿 200 元，享 7% OPENPOINT（每戶每月回饋上限 200 點）。 單筆消費滿 250 元贈 20 點 OPENPOINT（每戶回饋上限 80 點）。 筆筆回饋 單筆不限金額消費享 8% OPENPOINT（每戶回饋上限 150 點）。 icash Pay 綁定玉山銀行信用卡，單筆不限金額消費加碼 10% OPENPOINT（每戶回饋上限 150 點）。 單筆不限金額消費享 7% OPENPOINT（每月每戶回饋上限 150 點）。 週一、週四不限金額消費享 5% OPENPOINT（每月每戶回饋上限 100 點）。 週一不限金額消費享 5% OPENPOINT（每月每戶回饋上限 200 點）。 每月 11 日、22 日，單筆消費滿 1,111 元享 100 點 OPENPOINT（每日每戶回饋上限 200 點）。 週二單筆消費滿 500 元",
+      "fetched_at": "2026-12-05T15:01:31.065666+08:00",
+      "content_hash": "980e2c88783a4e88441d0cc1de54e8e7dadce1397d17117da9b329a69105a731",
+      "evidence": []
+    },
+    {
+      "verification_window": "final_monitor",
+      "provider_id": "pluspay",
+      "provider_name": "全盈+PAY",
+      "title": "回饋攻略",
+      "url": "https://www.pluspay.com.tw/Content/Event/PayPay.html",
+      "source_url": "https://www.pluspay.com.tw/Content/Event/PayPay.html",
+      "outcome": "pending",
+      "reason": "本頁彙整多項銀行、通路或會員優惠，各有不同期間與資格；頁面單一日期不能代表全部子優惠有效，須逐項核對主辦辦法及名額。",
+      "start_date": "2026-10-01",
+      "end_date": "2026-12-31",
+      "quota_status": "not_marked_full",
+      "review_reasons": [
+        "本頁彙整多項銀行、通路或會員優惠，各有不同期間與資格；頁面單一日期不能代表全部子優惠有效，須逐項核對主辦辦法及名額。"
+      ],
+      "conditions_summary": "回饋攻略 到日本使用全盈+PAY最高29%回饋 銀行再加碼最高15%回饋 富邦產險指定險種單筆滿額享5％全家Fa點 此頁面活動，限活動期間內於日本PayPay合作商店之實體門市結帳時，以全盈+PAY錢包或連結銀行帳戶方式，出示全盈+PAY日本版付款碼或掃描店家立牌QR Code完成付款，且無因取消訂單、辦理退貨、退款導致未達累積消費金額門檻，始得參加。 參加此頁面活動者，應於參加活動前完成全盈+PAY電支帳戶註冊及開通，並成功綁定全家會員，且於活動期間及贈獎發放前，均應持續維持綁定全家會員狀態。 如參加者於任一時間點未完成綁定或取消綁定全家會員，或申請結清全盈+PAY電支帳戶、遭強制停用、刪除全家會員帳號，或其他違反本活動注意事項之情形者，將視為自動放棄回饋資格，並不得要求折現或轉換其他商品。 參加本活動之時，即同意接受本活動之活動辦法注意事項，如有違反，全盈支付得取消其參加或回饋資格。 此等條款及細則如有更改，將會在全盈支付官網公告，如有任何如有疑義或爭議，全盈支付與合作夥伴保有最終解釋權及決定權，並保留對本活動之參加資格、回饋資格等最後審核權，且有權隨時變更／終止／取消本活動。",
+      "fetched_at": "2026-12-05T15:01:31.065666+08:00",
+      "content_hash": "b1ef5a203c3d154dad5e7e1d200c34e22420be6ce837f973f8fee1a65dac13eb",
+      "evidence": []
+    },
+    {
+      "verification_window": "final_monitor",
+      "provider_id": "jkopay",
+      "provider_name": "街口支付",
+      "title": "街口支付 -12月銀行優惠",
+      "url": "https://mkt.jkopay.com/zh-TW/campaign/finance",
+      "source_url": "https://mkt.jkopay.com/zh-TW/campaign/finance",
+      "outcome": "pending",
+      "reason": "本頁彙整多項銀行、通路或會員優惠，各有不同期間與資格；頁面單一日期不能代表全部子優惠有效，須逐項核對主辦辦法及名額。",
+      "start_date": "2026-07-01",
+      "end_date": "2027-03-31",
+      "quota_status": "not_marked_full",
+      "review_reasons": [
+        "本頁彙整多項銀行、通路或會員優惠，各有不同期間與資格；頁面單一日期不能代表全部子優惠有效，須逐項核對主辦辦法及名額。"
+      ],
+      "conditions_summary": "最新銀行優惠活動，使用街口支付，立即享回饋！ 新戶最高 13.5% 回饋 街口幣無上限 登記享 10% 回饋 新戶享繳費筆筆3%回饋 週六百貨日 筆筆再享5%回饋 華南銀行｜登記享 10% 回饋 每筆最高$30 每月最高$200 街口帳戶｜付款最高 1% 街口幣無上限 享免手續費+最高 100% 回饋 行動支付/百貨/機票/海外消費/旅遊平台 皆享回饋 綁定簽帳金融卡 週日採買日再享筆筆5%回饋 玉山 Unicard ｜新戶最高 12.5% 回饋 街口支付綁定玉山 Unicard 付款，最高享 12.5% epoints 回饋 兩大超商綁定街口支付享最高10%回饋 凱基魔BUY卡｜最高 4% 回饋 國內行動支付一般消費最高 4% 回饋 中國信託uniopen卡 | 統一集團最高 7% 回饋 國外消費最高回饋 11% 樂天信用卡Panda J 卡｜最高 3% 回饋 綁定街口享 3% 刷卡金，成功推薦好友再拿 $400 無上限! 開戶+交易雙重送，不限名額免登錄 超低交易手續費，無門檻無上限",
+      "fetched_at": "2026-12-05T15:01:31.065666+08:00",
+      "content_hash": "b3658446f5a3febba885d45162a83be89476a41a0aab5257c57d6328fbb7ebbf",
+      "evidence": []
+    },
+    {
+      "verification_window": "final_monitor",
+      "provider_id": "jkopay",
+      "provider_name": "街口支付",
+      "title": "Shopline 全通路滿 $1,500折 $100、滿 $2,500折 $200",
+      "url": "https://mkt.jkopay.com/zh-TW/event/shopline202612",
+      "source_url": "https://mkt.jkopay.com/zh-TW/event/shopline202612",
+      "outcome": "resolved",
+      "reason": "已由本輪官方靜態內容、分段引用或指定主辦辦法確認期間；保留資格、名額與子優惠限制。",
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-25",
+      "quota_status": "not_marked_full",
+      "review_reasons": [],
+      "conditions_summary": "12/1-12/25 最高享18%優惠，領券指定店家最高現折 $200！ ＊請於活動開始後再進入街口付款流程，並在活動期間完成付款 於街口支付 App 活動頁領取「Shopline 年末專屬街口券」，並在折抵期間至「指定電商品牌」使用街口支付，單筆消費達指定門檻，即可享 最低 92 折。 名額 指定通路 本活動若發現有交易異常行為 (包括但不限於單筆消費拆單付款、頻繁或不正常退款)，以致有影響店家正常交易流程或活動公正性之虞者，店家及街口支付有權拒絕拆單並取消回饋資格； 請於活動開始後再進入街口付款流程，並在活動期間完成付款。 如街口券名額尚未額滿，系統將自動套用街口券折抵。 現金回饋、街口幣回饋、街口券折扣、街口幣折抵可併用，系統將先折街口券、折抵後的金額再以街口幣折抵，最終依折抵後的「實際支付金額」計算現金回饋與街口幣回饋。 如商品為法規規定不可促銷項目，則該商品不可使用街口券或街口幣進行折抵及獲得回饋。 指定付款｜最高 10% 回饋 若選擇使用「華南銀行帳戶」 付款，於活動頁面進行登記，享全通路筆筆 10% 街口幣回饋！ 若選擇使用「台新街口豬富卡」付款，於精選通路消費最高享 3.5% 街口幣回饋！ 若選擇使用「街利存",
+      "fetched_at": "2026-12-05T15:01:31.065666+08:00",
+      "content_hash": "b36e27cb950c67d4e8533527627151d8af08d72a081a331b27c620f0f1dbd507",
+      "evidence": []
+    },
+    {
+      "verification_window": "final_monitor",
+      "provider_id": "piwallet",
+      "provider_name": "Pi 拍錢包",
+      "title": "Pi 拍享券",
+      "url": "https://web.piapp.com.tw/pi-tickets-event202510-1/",
+      "source_url": "https://web.piapp.com.tw/pi-tickets-event202510-1/",
+      "outcome": "expired",
+      "reason": "官方圖片或靜態辦法已明確確認截止2025-10-31，移出現行優惠；保留圖片指紋／來源證據。",
+      "start_date": "2025-10-01",
+      "end_date": "2025-10-31",
+      "quota_status": "not_marked_full",
+      "review_reasons": [],
+      "conditions_summary": "Pi 拍享券 | 10月百貨週年慶🎊最高加碼回饋350P幣 | PI 百貨周年慶用拍享券 現Pi現折最高再享加碼350P回饋❗️ 【拍享券】綁玉山 Pi 拍錢包信用卡買 最高加碼350P幣回饋❗️ P幣回饋活動內容： 買拍享券 用 Pi 拍錢包 綁玉山Pi拍錢包信用卡 享最高加碼回饋350P 活動期間內，持 Pi 拍錢包於Pi APP購買拍享券，筆筆享1％回饋無上限，每月再享加碼回饋最高350P幣 筆筆1％回饋=玉山 Pi 拍錢包信用卡基本回饋1%無上限 加碼回饋最高350P幣=指定通路4%回饋，每卡人每月上限350P幣 Pi 拍錢包限綁定玉山 Pi 拍錢包信用卡購買《拍享券》商品，可享最高5% P幣回饋，包含 1%一般消費 + 4%指定通路加碼 (指定通路加碼每月每一卡人回饋上限350 P幣)。 玉山 Pi 拍錢包信用卡加碼回饋獲取方式請參考 玉山 Pi 拍錢包信用卡-活動網頁公告。 《純 P幣購買之票券》不適用 玉山Pi 拍錢包 信用卡回饋，且恕無法取消或退貨票券。 P幣回饋以實際支付之新台幣金額計算，實際支付金額係指交易金額扣除 P幣或任何優惠折抵後之金額。 本活動回饋之 P幣若因任何原因取消該筆交易/退貨票券時，將扣",
+      "fetched_at": "2026-12-05T15:01:31.065666+08:00",
+      "content_hash": "c1dec88aa0b4fee8b16b8e9a791462177795bf0c703d90a5cec8ddeb35a11b7a",
+      "evidence": [
+        {
+          "content_hash": "5007902b3d0762ad7e9295d55cce36cafd6c5840ce2c2cc6c94285c89afedabe",
+          "excerpt": "官方主視覺：2025.10.1 - 10.31 百貨週年慶；綁定玉山Pi拍錢包信用卡最高加碼350P。",
+          "kind": "official_image_terms",
+          "observed_at": "2026-12-05T15:01:31.065666+08:00",
+          "source_url": "https://web.piapp.com.tw/wp-content/uploads/%E6%B4%BB%E5%8B%95%E9%A0%81%E5%85%A7-40.jpg"
+        }
+      ]
+    },
+    {
+      "verification_window": "same_task_confirmed_historical_expiry_timestamp_preserved",
+      "provider_id": "icashpay",
+      "provider_name": "icash Pay",
+      "title": "500甜市集Xicash Pay綁定uniopen 聯名卡大回饋",
+      "url": "https://www.icashpay.com.tw/advertMessage/view/id/2449",
+      "source_url": "https://www.icashpay.com.tw/advertMessage/view/id/2449",
+      "outcome": "expired",
+      "reason": "官方圖片或靜態辦法已明確確認截止2026-08-23，移出現行優惠；保留圖片指紋／來源證據。",
+      "start_date": "2026-08-21",
+      "end_date": "2026-08-23",
+      "quota_status": "not_marked_full",
+      "review_reasons": [],
+      "conditions_summary": "500甜市集Xicash Pay綁定uniopen 聯名卡大回饋 500甜市集 × icash Pay 綁定 uniopen 聯名卡大回饋 活動期間：2026/8/21-8/23 滿額回饋 活動期間於500甜市集現場以 (活動期間每戶每場回饋最高80點， 每場總活動回饋點數上限10萬點。 本活動之消費認定將依於指定商店支付實際交易金額、 發票為主，回饋之加碼 OPENPOINT 計算至小數點後第二位 該通路本身不提供基本回饋之指定商品 且須為單筆全額使用指定支付工具支付。 本活動適用之指定通路門市需具接受 活動如活動期間內已達活動總回饋上限， icash Pay 用戶於獲得本活動回饋前 及回饋當下仍應具有",
+      "fetched_at": "2026-12-05T14:46:38.898037+08:00",
+      "content_hash": "440413478c43ce8846741f7c3c41504988ac76d43dae3c62497bd972fb0a97db",
+      "evidence": []
+    },
+    {
+      "verification_window": "same_task_confirmed_historical_expiry_timestamp_preserved",
+      "provider_id": "icashpay",
+      "provider_name": "icash Pay",
+      "title": "TWQR全台好店尋寶趣! icash Pay最高贈80點",
+      "url": "https://www.icashpay.com.tw/advertMessage/view/id/2350",
+      "source_url": "https://www.icashpay.com.tw/advertMessage/view/id/2350",
+      "outcome": "expired",
+      "reason": "官方圖片或靜態辦法已明確確認截止2026-08-31，移出現行優惠；保留圖片指紋／來源證據。",
+      "start_date": "2026-07-01",
+      "end_date": "2026-08-31",
+      "quota_status": "unknown",
+      "review_reasons": [],
+      "conditions_summary": "活動期間：自 2026/7/1 起至 2026/8/31 活動期間於全台標示 TWQR 店家，以 icash Pay 掃描 TWQR 之 QR Code 付款， 單筆消費金額滿 50 元，該筆交易即可參與跨店累積回饋活動。 依據完成消費的不同店家數量，將回饋對應點數，每戶每月上限40點，每月回饋上限15萬點，活動總回饋上限30萬點。 完成交易後於 icash Pay App 之交易紀錄需顯示「TWQR購物」文字，該筆交易才會列入本活動回饋。 活動期間：2026/5/1~2026/8/31 活動期間每週一至週六於全台標示TWQR 店家，以icash Pay掃描TWQR之QR Code 付款，單筆消費滿100元贈5點OPENPOINT，每筆回饋上限5點，每戶每月回饋上限15點，每月活動總贈點上限12萬點，活動期間總點數上限48萬點。 如活動期間內已達活動總回饋上限，將依icash Pay交易之時間順序為準判定符合資格，不另行公告或通知，活動參與者不得以未獲知本活動回饋額滿訊息為理由要求補贈點，請視情況評估參與。 本活動回饋點數將於消費成功後最晚於次次月底前匯入icash Pay所綁定的uniopen會員帳戶中，回饋資格及入點時間",
+      "fetched_at": "2026-12-05T14:46:38.898037+08:00",
+      "content_hash": "10f9019ddfa3e9e83846edb230649672b716d216bc3298637c9af1a9993dd800",
+      "evidence": [
+        {
+          "content_hash": "10f9019ddfa3e9e83846edb230649672b716d216bc3298637c9af1a9993dd800",
+          "excerpt": "已達活動總回饋上限，將依icash Pay交易之時間順序為準判定符合資格，不另行公告",
+          "kind": "activity_page",
+          "observed_at": "2026-12-05T14:46:38.898037+08:00",
+          "source_url": "https://www.icashpay.com.tw/advertMessage/view/id/2350"
+        }
+      ]
+    },
+    {
+      "verification_window": "final_monitor",
+      "provider_id": "icashpay",
+      "provider_name": "icash Pay",
+      "title": "好評再延長! TWQR全台好店尋寶趣最高贈80點",
+      "url": "https://www.icashpay.com.tw/advertMessage/view/id/2582",
+      "source_url": "https://www.icashpay.com.tw/advertMessage/view/id/2582",
+      "outcome": "resolved",
+      "reason": "已由本輪官方靜態內容、分段引用或指定主辦辦法確認期間；保留資格、名額與子優惠限制。",
+      "start_date": "2026-11-01",
+      "end_date": "2026-12-31",
+      "quota_status": "unknown",
+      "review_reasons": [],
+      "conditions_summary": "活動期間：自2026/11/1 起至2026/12/31 活動期間於全台標示TWQR店家，以icash Pay掃描TWQR之QR Code付款，單筆消費金額滿50元，該筆交易即可參與跨店累積回饋活動。 依據完成消費的不同店家數量，將回饋對應點數，每戶每月上限40點，活動總回饋上限20萬點。 部份店家平台掃碼後，支付工具請先點選【TWQR】Logo後，再選擇使用【icash Pay】付款，完成交易後於icash Pay App之交易紀錄需顯示「TWQR購物」文字，該筆交易才會列入本活動回饋。 如活動期間內已達活動總回饋上限，將依icash Pay交易之時間順序為準判定符合資格，不另行公告或通知，活動參與者不得以未獲知本活動回饋額滿訊息為理由要求補贈點，請視情況評估參與。 本活動回饋點數將於消費成功後最晚於次次月底前匯入icash Pay所綁定的uniopen會員帳戶中，回饋資格及入點時間認定依icash Pay資訊系統紀錄認定為準，系統將以符合活動資格者之消費優先順序匯入該icash Pay綁定之uniopen會員帳戶。 本活動之消費認定將以透過TWQR掃碼支付，並以TWQR為收單商之實際交易金額為主(完成交易後於icash ",
+      "fetched_at": "2026-12-05T15:01:31.065666+08:00",
+      "content_hash": "457b6449f08cc094a72f61dd34ae2b3be7a276d2accd8739add96c39c20795a9",
+      "evidence": [
+        {
+          "content_hash": "457b6449f08cc094a72f61dd34ae2b3be7a276d2accd8739add96c39c20795a9",
+          "excerpt": "已達活動總回饋上限，將依icash Pay交易之時間順序為準判定符合資格，不另行公告",
+          "kind": "activity_page",
+          "observed_at": "2026-12-05T15:01:31.065666+08:00",
+          "source_url": "https://www.icashpay.com.tw/advertMessage/view/id/2582"
+        }
+      ]
+    },
+    {
+      "verification_window": "same_task_confirmed_historical_expiry_timestamp_preserved",
+      "provider_id": "icashpay",
+      "provider_name": "icash Pay",
+      "title": "好評加開! TWQR全台好店尋寶趣最高贈80點",
+      "url": "https://www.icashpay.com.tw/advertMessage/view/id/2460",
+      "source_url": "https://www.icashpay.com.tw/advertMessage/view/id/2460",
+      "outcome": "expired",
+      "reason": "官方圖片或靜態辦法已明確確認截止2026-10-31，移出現行優惠；保留圖片指紋／來源證據。",
+      "start_date": "2026-09-01",
+      "end_date": "2026-10-31",
+      "quota_status": "unknown",
+      "review_reasons": [],
+      "conditions_summary": "活動期間：自2026/9/1 起至2026/10/31 活動期間於全台標示TWQR店家，以icash Pay掃描TWQR之QR Code付款，單筆消費金額滿50元，該筆交易即可參與跨店累積回饋活動。 依據完成消費的不同店家數量，將回饋對應點數，每戶每月上限40點，每月回饋上限15萬點，活動總回饋上限30萬點。 部份店家平台掃碼後，支付工具請先點選【TWQR】Logo後，再選擇使用【icash Pay】付款，完成交易後於icash Pay App之交易紀錄需顯示「TWQR購物」文字，該筆交易才會列入本活動回饋。 如活動期間內已達活動總回饋上限，將依icash Pay交易之時間順序為準判定符合資格，不另行公告或通知，活動參與者不得以未獲知本活動回饋額滿訊息為理由要求補贈點，請視情況評估參與。 本活動回饋點數將於消費成功後最晚於次次月底前匯入icash Pay所綁定的uniopen會員帳戶中，回饋資格及入點時間認定依icash Pay資訊系統紀錄認定為準，系統將以符合活動資格者之消費優先順序匯入該icash Pay綁定之uniopen會員帳戶。 本活動之消費認定將以透過TWQR掃碼支付，並以TWQR為收單商之實際交易金額為主(完成",
+      "fetched_at": "2026-12-05T14:46:38.898037+08:00",
+      "content_hash": "de76faca89202aacc73cf311d8998afd4012e3f74a2df4f5392f4878d9d41491",
+      "evidence": [
+        {
+          "content_hash": "de76faca89202aacc73cf311d8998afd4012e3f74a2df4f5392f4878d9d41491",
+          "excerpt": "已達活動總回饋上限，將依icash Pay交易之時間順序為準判定符合資格，不另行公告",
+          "kind": "activity_page",
+          "observed_at": "2026-12-05T14:46:38.898037+08:00",
+          "source_url": "https://www.icashpay.com.tw/advertMessage/view/id/2460"
+        }
+      ]
+    },
+    {
+      "verification_window": "same_task_confirmed_historical_expiry_timestamp_preserved",
+      "provider_id": "icashpay",
+      "provider_name": "icash Pay",
+      "title": "行動隨時取 icash Pay專屬價最好PAY",
+      "url": "https://www.icashpay.com.tw/advertMessage/view/id/2410",
+      "source_url": "https://www.icashpay.com.tw/advertMessage/view/id/2410",
+      "outcome": "expired",
+      "reason": "官方圖片或靜態辦法已明確確認截止2026-07-28，移出現行優惠；保留圖片指紋／來源證據。",
+      "start_date": "2026-07-07",
+      "end_date": "2026-07-28",
+      "quota_status": "not_marked_full",
+      "review_reasons": [],
+      "conditions_summary": "活動期間：7/7、7/14、7/21、7/28 活動方式：7月每週二於OPENPOINT APP【行動隨時取】內即可享指定同品項商品買2送2優惠 活動期間：7/13-7/19 活動方式：於OPENPOINT APP【行動隨時取】內即可享指定同品項商品多品項優惠 活動商品：活動期間咖啡廣場/HIS CAFÉ指定商品最高享64折 活動期間：7/20-7/26 活動方式：於OPENPOINT APP【行動隨時取】內即可享指定同品項商品多品項優惠 活動商品：活動期間瑞穗調味乳指定商品最高享78折 活動期間內所有商品以OPENPOINT APP行動隨時取內實際販售資訊為準。 官方海報明載2026年7/07、7/14、7/21、7/28週二指定茶飲同品項買2送2；",
+      "fetched_at": "2026-12-05T14:46:38.898037+08:00",
+      "content_hash": "53ae108052eb502febeb3bb79dd28795adc14f940d478bf3cfb2cb0e9868507a",
+      "evidence": [
+        {
+          "content_hash": "c0ddcb0fce39aad316d0cf27206aa5e32c5f8d702e7dbeab432405c5a49fb076",
+          "excerpt": "官方海報明載2026年7/07、7/14、7/21、7/28週二指定茶飲同品項買2送2；每日限量5000組。其他子優惠7/13–7/19及7/20–7/26各依商品條件；最晚適用日2026/7/28，不代表期間每日皆適用。",
+          "kind": "official_image_terms",
+          "observed_at": "2026-12-05T14:46:38.898037+08:00",
+          "source_url": "https://www.icashpay.com.tw/images/backend/advertMessage/1dfe4db9f5b30dde1d653dc23213ca8e.jpg"
+        }
+      ]
+    },
+    {
+      "verification_window": "final_monitor",
+      "provider_id": "ipassmoney",
+      "provider_name": "一卡通 MONEY",
+      "title": "【iPASS MONEY】連結銀行帳戶／信用卡享優惠！",
+      "url": "https://www.i-pass.com.tw/Preferential/Detail/GI2TSNQHW7ZKA64RZbVj",
+      "source_url": "https://www.i-pass.com.tw/Preferential/Detail/GI2TSNQHW7ZKA64RZbVj",
+      "outcome": "pending",
+      "reason": "本頁彙整多項銀行、通路或會員優惠，各有不同期間與資格；頁面單一日期不能代表全部子優惠有效，須逐項核對主辦辦法及名額。",
+      "start_date": null,
+      "end_date": "2026-12-31",
+      "quota_status": "partial_sold_out",
+      "review_reasons": [
+        "本頁彙整多項銀行、通路或會員優惠，各有不同期間與資格；頁面單一日期不能代表全部子優惠有效，須逐項核對主辦辦法及名額。"
+      ],
+      "conditions_summary": "[ 12 月份回饋上限已於 2026/12/2 21:00 額滿 ] 綁定聯邦信用卡單筆消費滿 200 元，最高享 10% 回饋！ 指定連結開立 New New Bank 數位存款帳戶，完成指定任務最高享 150 元 指定連結開立 Richart 數位存款帳戶，完成指定任務享 250 元回饋 綁定王道Debit卡消費最高享 5% 回饋！ 指定連結開立王道帳戶，並符合條件享 600 元回饋 綁定玉山 Unicard 消費，最高享 4.5% 回饋 輸入指定代碼領元大信用卡專屬優惠券 50 元 連結土地銀行帳戶，完成指定任務享 50 元回饋 綁定 LINE Bank 快點卡消費，符合條件最高享 4% 回饋",
+      "fetched_at": "2026-12-05T15:01:31.065666+08:00",
+      "content_hash": "e6339ab0af556ebdbfc321a741205b19237c29c0cadc06102771ba9f6cef49fe",
+      "evidence": [
+        {
+          "content_hash": "2ee238dc412f84ec105b92f5886d67a6825d0f752bde1eadc9de997d91e637d4",
+          "excerpt": "[11月份回饋上限已於2026/11/3 17:00 額滿 ]綁定聯邦信用卡單筆消費滿 200 元，最高享 10% 回饋！",
+          "kind": "activity_page",
+          "observed_at": "2026-11-07T08:24:50.280446+08:00",
+          "source_url": "https://www.i-pass.com.tw/Preferential/Detail/GI2TSNQHW7ZKA64RZbVj"
+        },
+        {
+          "content_hash": "f4f7854428e5b0650c4f9a68c522706d87ec35dcb524ed0c711e5e665f960fa0",
+          "excerpt": "[10月份回饋上限已於2026/10/2 21:00 額滿 ]綁定聯邦信用卡單筆消費滿 200 元，最高享 10% 回饋！",
+          "kind": "activity_page",
+          "observed_at": "2026-11-02T08:07:23.590733+08:00",
+          "source_url": "https://www.i-pass.com.tw/Preferential/Detail/GI2TSNQHW7ZKA64RZbVj"
+        },
+        {
+          "content_hash": "d545cc7866ee1aad972abaf0d3ce702152541667b77fd3137f3a48f353c2588e",
+          "excerpt": "[ 7 月份回饋上限已於 2026/7/6 11:45 額滿]綁定聯邦信用卡單筆消費滿 200 元，最高享 10% 回饋！",
+          "kind": "activity_page",
+          "observed_at": "2026-08-03T08:50:43.984676+08:00",
+          "source_url": "https://www.i-pass.com.tw/Preferential/Detail/GI2TSNQHW7ZKA64RZbVj"
+        },
+        {
+          "content_hash": "8cb8dd66e8b083b019c1c1212f43298a9f19fa5cca0cdf53f05e5c37b7a016f0",
+          "excerpt": "[ 7 月份回饋上限已於 2026/7/6 11:45 額滿]綁定聯邦信用卡單筆消費滿 200 元，最高享 10% 回饋！",
+          "kind": "activity_page",
+          "observed_at": "2026-07-24T13:23:37.710177+08:00",
+          "source_url": "https://web.i-pass.com.tw/Preferential/Detail/GI2TSNQHW7ZKA64RZbVj"
+        },
+        {
+          "content_hash": "a845c199cfe1aa3c0dc06444564d5e58e342a1540bf26d2486d59100ec5e1151",
+          "excerpt": "[ 8 月份回饋上限已於 2026/8/3 16:30 額滿 ]綁定聯邦信用卡單筆消費滿 200 元，最高享 10% 回饋！",
+          "kind": "activity_page",
+          "observed_at": "2026-09-02T08:02:22.075747+08:00",
+          "source_url": "https://www.i-pass.com.tw/Preferential/Detail/GI2TSNQHW7ZKA64RZbVj"
+        },
+        {
+          "content_hash": "c63a8502a1fd8f3dc1afd06add014e520a0ea1dd6359e172cd29e301956c3cb1",
+          "excerpt": "[ 9 月份回饋上限已於 2026/9/3 12:00 額滿 ]綁定聯邦信用卡單筆消費滿 200 元，最高享 10% 回饋！",
+          "kind": "activity_page",
+          "observed_at": "2026-10-02T08:01:26.654742+08:00",
+          "source_url": "https://www.i-pass.com.tw/Preferential/Detail/GI2TSNQHW7ZKA64RZbVj"
+        },
+        {
+          "content_hash": "e6339ab0af556ebdbfc321a741205b19237c29c0cadc06102771ba9f6cef49fe",
+          "excerpt": "[ 12 月份回饋上限已於 2026/12/2 21:00 額滿 ] 綁定聯邦信用卡單筆消費滿 200 元，最高享 10% 回饋！",
+          "kind": "activity_page",
+          "observed_at": "2026-12-05T15:01:31.065666+08:00",
+          "source_url": "https://www.i-pass.com.tw/Preferential/Detail/GI2TSNQHW7ZKA64RZbVj"
+        }
+      ]
+    },
+    {
+      "verification_window": "final_monitor",
+      "provider_id": "gamapay",
+      "provider_name": "橘子支付",
+      "title": "【TWQR x 橘子支付】 逛越多，即可享不同回饋！",
+      "url": "https://www.gamapay.com.tw/news.html?id=4909",
+      "source_url": "https://www.gamapay.com.tw/news.html?id=4909",
+      "outcome": "pending",
+      "reason": "本頁為多項TWQR活動入口：37、41已依主辦條款另列子優惠；35原活動條款尚待確認，不推定不存在或已過期。",
+      "start_date": null,
+      "end_date": null,
+      "quota_status": "not_marked_full",
+      "review_reasons": [
+        "本頁為多項TWQR活動入口：37、41已依主辦條款另列子優惠；35原活動條款尚待確認，不推定不存在或已過期。"
+      ],
+      "conditions_summary": "【TWQR x 橘子支付】 逛越多，即可享不同回饋！",
+      "fetched_at": "2026-12-05T15:01:31.065666+08:00",
+      "content_hash": "69881a08fda4fd26404e063656642057444c6b494fdd6879a6a0c463da4fc976",
+      "evidence": []
+    },
+    {
+      "verification_window": "final_monitor",
+      "provider_id": "gamapay",
+      "provider_name": "橘子支付",
+      "title": "台中「AVI無紙化綁定自動扣繳」活動 ",
+      "url": "https://www.gamapay.com.tw/news.html?id=4936",
+      "source_url": "https://www.gamapay.com.tw/news.html?id=4936",
+      "outcome": "reference",
+      "reason": "官方圖片為2026/7/22智慧停車無紙化AVI路段地圖，並連至停管處繳費說明；路段上線公告不另算一筆限期優惠，6折政策另依4977與停管處正式辦法追蹤。",
+      "start_date": null,
+      "end_date": null,
+      "quota_status": "unknown",
+      "review_reasons": [
+        "官方內容已逐項核對為服務／路段參考，保留來源而不混入限期優惠。"
+      ],
+      "conditions_summary": "官方圖片為2026/7/22智慧停車無紙化AVI路段地圖，並連至停管處繳費說明；路段上線公告不另算一筆限期優惠，6折政策另依4977與停管處正式辦法追蹤。",
+      "fetched_at": "2026-12-05T15:01:31.065666+08:00",
+      "content_hash": "93467e5a9f1303bf0d3f0402339839d47d13d0d20ecffe12631b4946bac0cfe8",
+      "evidence": [
+        {
+          "content_hash": "93467e5a9f1303bf0d3f0402339839d47d13d0d20ecffe12631b4946bac0cfe8",
+          "excerpt": "智慧停車無紙化(AVI)路段地圖；115年7月22日實施。",
+          "kind": "official_reference_scope",
+          "observed_at": "2026-12-05T15:01:31.065666+08:00",
+          "source_url": "https://www.gamapay.com.tw/news.html?id=4936"
+        }
+      ]
+    },
+    {
+      "verification_window": "final_monitor",
+      "provider_id": "gamapay",
+      "provider_name": "橘子支付",
+      "title": "📢 台中市 | 智慧停車無紙化，綁定橘子支付繳費享6折優惠 🚗 ",
+      "url": "https://www.gamapay.com.tw/news.html?id=4977",
+      "source_url": "https://tcparking.taichung.gov.tw/ParkWeb/Pages/PublicService/AviTicketQA",
+      "outcome": "resolved",
+      "reason": "已由本輪官方靜態內容、分段引用或指定主辦辦法確認期間；保留資格、名額與子優惠限制。",
+      "start_date": "2025-09-08",
+      "end_date": "2026-12-31",
+      "quota_status": "not_marked_full",
+      "review_reasons": [],
+      "conditions_summary": "活動期間：2025/9/8 - 2026/12/31",
+      "fetched_at": "2026-12-05T15:01:31.065666+08:00",
+      "content_hash": "64ec61061f94520f98616a52a54d77cc383606de2aefe389171db90ae02135ef",
+      "evidence": [
+        {
+          "content_hash": "64ec61061f94520f98616a52a54d77cc383606de2aefe389171db90ae02135ef",
+          "excerpt": "Q9：智慧停車無紙化車格有什麼繳費優惠嗎？\n建議綁定行動支付APP並設定自動代扣款成功，可享最高6折優惠(優惠期間: 114年9月8日起至115年12月31日止)，更多優惠資訊請至臺中市停管處網站點選「便民服務」→「繳費管道」查詢。※代扣從生效日開始，請先完成綁定，生效日前的停車費請自行繳納。\n綁定行動支付教學影片如下：\n(1)橘子支行動支付股份有限公司\n(2)全支付電子支付股份有限公司\n(3)宏碁智通股份有限公司\n(4)一卡通票證股份有限公司\n(5)拍付國際資訊股份有限公司\n(6)愛金卡股份有限公司\n(7)麻吉行得通股份有限公司\n(8)街口電子支付股份有限公司\n(9)悠遊卡股份有限公司\n(10)歐付寶電子支付股份有限公司\n(11)繳費機繳費(位置查詢)\n",
+          "kind": "official_organizer_terms",
+          "observed_at": "2026-12-05T15:01:31.065666+08:00",
+          "source_url": "https://tcparking.taichung.gov.tw/ParkWeb/Pages/PublicService/AviTicketQA"
+        }
+      ]
+    },
+    {
+      "verification_window": "final_monitor",
+      "provider_id": "jkopay",
+      "provider_name": "街口支付",
+      "title": "用街口支付，Apple 服務輕鬆付！",
+      "url": "https://mkt.jkopay.com/zh-TW/campaign/appleservice",
+      "source_url": "https://mkt.jkopay.com/zh-TW/campaign/appleservice",
+      "outcome": "resolved",
+      "reason": "已由本輪官方靜態內容、分段引用或指定主辦辦法確認期間；保留資格、名額與子優惠限制。",
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-31",
+      "quota_status": "not_marked_full",
+      "review_reasons": [],
+      "conditions_summary": "完成首購再享當月筆筆 10% 街口幣回饋！ 單筆消費不限金額即可享有 10% 折抵，每人每券折抵上限 $150 元（可多次折抵，折完為止）。 如進行線上購物、繳費，請於活動開始後再進入街口付款流程，並在活動期間完成付款。 如街口券名額尚未額滿，系統將自動套用街口券折抵。 如欲退款請「全品項退款」，暫不接受部分退款，如退款導致未達任務條件，以致未達獎勵領取門檻時，將收回街口幣，若街口幣尚未回饋完畢，則可於活動期間再次消費並重新領取。 活動期間，須將街口支付綁定為 Apple 帳號的付款方式，並使用街口支付於 Apple 服務付款（含 App Store 遊戲儲值）。 每筆符合資格的交易限獲得 1 次抽獎機會，每人於活動期間最多可獲得 5 次。 抽獎資格以實際付款時間及街口支付交易紀錄為準，須於活動期間完成付款，且交易成立並符合上述條件，方可獲得抽獎機會。 指定付款最高 10% 若選擇使用「華南銀行帳戶」 付款，於活動頁面進行登記，享全通路筆筆 10% 街口幣回饋！ 若選擇使用「街利存帳戶」 付款，享最高 2.5% 街口幣回饋 (次月即時回饋)！ 若選擇使用「台新街口豬富卡」付款，筆筆享 1% 街口幣回饋無上限！ 若選擇使用「國",
+      "fetched_at": "2026-12-05T15:01:31.065666+08:00",
+      "content_hash": "fb04db1f04f724b967de623dd8cf7d2584d1368c058248b005c56c02cd0ba49c",
+      "evidence": []
+    },
+    {
+      "verification_window": "final_monitor",
+      "provider_id": "jkopay",
+      "provider_name": "街口支付",
+      "title": "線上點燈祈福保平安",
+      "url": "https://mkt.jkopay.com/zh-TW/event/temple",
+      "source_url": "https://mkt.jkopay.com/zh-TW/event/temple",
+      "outcome": "reference",
+      "reason": "線上點燈／宗教捐款服務目錄；頁內台新街口豬富卡1%屬指定付款工具條件，未提供點燈專屬固定活動期間，不當獨立限期優惠；卡片回饋須另依銀行辦法。",
+      "start_date": null,
+      "end_date": null,
+      "quota_status": "unknown",
+      "review_reasons": [
+        "官方內容已逐項核對為服務／路段參考，保留來源而不混入限期優惠。"
+      ],
+      "conditions_summary": "線上點燈／宗教捐款服務目錄；頁內台新街口豬富卡1%屬指定付款工具條件，未提供點燈專屬固定活動期間，不當獨立限期優惠；卡片回饋須另依銀行辦法。",
+      "fetched_at": "2026-12-05T15:01:31.065666+08:00",
+      "content_hash": "e4ee0ff9e3bae25746d6d210ce00de91627d9acac01dcaed1bad0e05c8aefc8f",
+      "evidence": [
+        {
+          "content_hash": "e4ee0ff9e3bae25746d6d210ce00de91627d9acac01dcaed1bad0e05c8aefc8f",
+          "excerpt": "使用街口支付，線上點燈，祈福添香油錢；指定付款工具最高1%。",
+          "kind": "official_reference_scope",
+          "observed_at": "2026-12-05T15:01:31.065666+08:00",
+          "source_url": "https://mkt.jkopay.com/zh-TW/event/temple"
+        }
+      ]
+    },
+    {
+      "verification_window": "final_monitor",
+      "provider_id": "jkopay",
+      "provider_name": "街口支付",
+      "title": "街口支付捐款專區",
+      "url": "https://mkt.jkopay.com/zh-TW/event/jkopay-donation",
+      "source_url": "https://mkt.jkopay.com/zh-TW/event/jkopay-donation",
+      "outcome": "reference",
+      "reason": "單次／定期公益捐款服務及公益團體介紹，未提供獨立限期回饋；不列入優惠或待複核活動數。",
+      "start_date": null,
+      "end_date": null,
+      "quota_status": "unknown",
+      "review_reasons": [
+        "官方內容已逐項核對為服務／路段參考，保留來源而不混入限期優惠。"
+      ],
+      "conditions_summary": "單次／定期公益捐款服務及公益團體介紹，未提供獨立限期回饋；不列入優惠或待複核活動數。",
+      "fetched_at": "2026-12-05T15:01:31.065666+08:00",
+      "content_hash": "8a38b6d9087d027e9c8ac7b92a510598cbb89a7393e8518b4d259e15562ab37e",
+      "evidence": [
+        {
+          "content_hash": "8a38b6d9087d027e9c8ac7b92a510598cbb89a7393e8518b4d259e15562ab37e",
+          "excerpt": "公益團體推薦、單次與定期捐款，以及帳戶／信用卡等多元捐款方式。",
+          "kind": "official_reference_scope",
+          "observed_at": "2026-12-05T15:01:31.065666+08:00",
+          "source_url": "https://mkt.jkopay.com/zh-TW/event/jkopay-donation"
+        }
+      ]
+    }
+  ],
+  "new_review_items": [],
+  "new_official_activities": [
+    {
+      "provider_id": "gamapay",
+      "provider_name": "橘子支付",
+      "title": "十大商圈TWQR：橘子支付掃碼享10%回饋",
+      "url": "https://www.twqr.com.tw/activity_37.html",
+      "source_url": "https://www.twqr.com.tw/activity_37.html",
+      "external_id": "twqr-37",
+      "start_date": "2026-04-15",
+      "end_date": "2026-12-31",
+      "lifecycle": "active",
+      "quota_status": "unknown_app_only",
+      "quota_evidence_complete": false,
+      "review_required": false,
+      "date_confidence": "high",
+      "conditions_summary": "十大商圈TWQR：橘子支付掃碼享10%回饋 10大指定商圈(西門町、永康商圈、淡水老街、士林夜市、逢甲夜市、基隆廟口、迪化街、一中街夜市、羅東夜市、九份老街)全支付標示TWQR之指定店家(參與本活動之店家據點詳全支付官網公告； 用戶於活動地點掃碼支付，除全支付可享單筆消費不限金額10%全點回饋外，其他參與機構支付採單筆消費不限金額10%回饋現金或等值點數(非即時回饋，小數點後四捨五入)，回饋形式與細節依各參與機構規定辦理，活動期間每月每帳戶合計最高回饋新臺幣(以下同)50元現金或等值點數。 本活動回饋總金額上限300萬元(4月：20萬、5-12月：每月各35萬)，額滿為止，並公告於全支付APP右上角「最新消息(小鈴鐺圖示)」。 本活動用戶消費金額，以活動指定店家計算金額為準，若付款失敗、交易取消、退貨或其他原因退還交易款項時，該筆交易金額將不列入回饋計算範圍。 本活動就符合活動條件之用戶將依交易時序核算回饋資格，回饋現金/點數以「單筆消費金額*10%」計算，小數點後四捨五入。 本活動每月總回饋金額如達上限，即停止當月回饋，並公告於全支付APP右上角「最新消息(小鈴鐺圖示)」，不另行通知(如遇本活動提前額滿，則用戶之消費金額僅",
+      "fetched_at": "2026-12-05T15:01:31.065666+08:00",
+      "content_hash": "a98ec1de79e85f945c5a6dd915297bdb805f3d16c20f6fab890d4436d7b82aa8",
+      "evidence": [
+        {
+          "source_url": "https://www.twqr.com.tw/activity_37.html",
+          "excerpt": "十大商圈TWQR：橘子支付掃碼享10%回饋\n| 活動時間 |\n2026/04/15 - 2026/12/31\n| 活動地點 |\n10大指定商圈(西門町、永康商圈、淡水老街、士林夜市、逢甲夜市、基隆廟口、迪化街、一中街夜市、羅東夜市、九份老街)全支付標示TWQR之指定店家(參與本活動之店家據點詳全支付官網公告；惟用戶於實際交易時，仍應以各店家得受理支付之方式或狀態為準，如有異動恕不另行通知)。\n| 活動對象 |\n使用參與機構，即已加入TWQR之「台灣 Pay」(行動銀行/台灣行動支付APP，限金融卡/帳戶)、全支付、全盈+PAY、悠遊付、一卡通iPASS MONEY、icash Pay、橘子支付、街口支付、歐付寶及簡單付之電子支付機構APP，於活動地點消費，並進行掃碼支付之用戶(以下簡稱用戶)。\n| 活動內容 |\n用戶於活動地點掃碼支付，除全支付可享單筆消費不限金額10%全點回饋外，其他參與機構支付採單筆消費不限金額10%回饋現金或等值點數(非即時回饋，小數點後四捨五入)，回饋形式與細節依各參與機構規定辦理，活動期間每月每帳戶合計最高回饋新臺幣(以下同)50元現金或等值點數。本活動回饋總金額上限300萬元(4月：20萬、5-12月：每月各35萬)，額滿為止，並公告於全支付APP右上角「最新消息(小鈴鐺圖示)」。\n活動辦法\n參與機構\n電子支付機構APP：\n「電子支付機構」APP之參與機構如下，如有更新則以「TWQR」網站（twqr.com.tw）為準，不另行通知：全支付、全盈+PAY、悠遊付、一卡通iPASS MONEY、icash Pay、橘子支付、街口支付、歐付寶及簡單付。\n「台灣Pay」(行動銀行/台灣行動支付APP)之機構，如有更新則以「台灣Pay」網站(taiwanpay.com.tw)為準，不另行通知。\n(一)「行動銀行」APP 之參與機構：\n臺灣銀行、土地銀行、合作金庫、第一銀行、華南銀行、彰化銀行、上海銀行、台北富邦(Fubon+)、高雄銀行、兆豐銀行、農業金庫、王道銀行、臺灣企銀、台中銀行、京城銀行、華泰銀行、陽信銀行、板信銀行、淡水一信、台中二信、三信銀行、農金資訊(農漁行動達人)、中華郵政、元大銀行、永豐銀行(大咖DACARD)、玉山銀行(玉山Wallet)、星展銀行(星展digibank)、台新銀行(Richart Life)、將來銀行，計29家金融機構。\n(二)「台灣行動支付」APP之參與機構：\n臺灣銀行、土地銀行、合作金庫、第一銀行、華南銀行、彰化銀行、上海銀行、兆豐銀行、臺灣企銀、基隆一信、基隆二信、淡水一信、新竹一信、新竹三信、彰化六信、高雄三信、花蓮一信、花蓮二信、農金資訊、中華郵政、南農中心、南資中心，計22家金融機構。\n活動限制及兌領方式\n本活動用戶消費金額，以活動指定店家計算金額為準，若付款失敗、交易取消、退貨或其他原因退",
+          "observed_at": "2026-12-05T15:01:31.065666+08:00",
+          "kind": "official_organizer_terms",
+          "content_hash": "a98ec1de79e85f945c5a6dd915297bdb805f3d16c20f6fab890d4436d7b82aa8"
+        },
+        {
+          "source_url": "https://www.twqr.com.tw/activity_37.html",
+          "excerpt": "本活動每月總回饋金額如達上限，即停止當月回饋，並公告於全支付APP右上角「最新消息(小鈴鐺圖示)」，不另行通知(如遇本活動提前額滿，則用戶之消費金額僅計算至實際額滿時間為止)。",
+          "observed_at": "2026-12-05T15:01:31.065666+08:00",
+          "kind": "activity_page",
+          "content_hash": "a98ec1de79e85f945c5a6dd915297bdb805f3d16c20f6fab890d4436d7b82aa8"
+        }
+      ],
+      "components": [],
+      "review_reasons": [],
+      "record_kind": "activity"
+    },
+    {
+      "provider_id": "gamapay",
+      "provider_name": "橘子支付",
+      "title": "高雄兩大夜市TWQR：橘子支付適用優惠一10%",
+      "url": "https://www.twqr.com.tw/activity_41.html",
+      "source_url": "https://www.twqr.com.tw/activity_41.html",
+      "external_id": "twqr-41",
+      "start_date": "2026-05-01",
+      "end_date": "2026-12-31",
+      "lifecycle": "active",
+      "quota_status": "not_marked_full",
+      "quota_evidence_complete": true,
+      "review_required": false,
+      "date_confidence": "high",
+      "conditions_summary": "活動期間：2026-05-01 - 2026-12-31 限高雄六合夜市與瑞豐夜市指定店家，使用橘子支付掃描一卡通TWQR立牌。 優惠一：掃「一卡通TWQR立牌」付款享10%回饋！ 活動期間於高雄六合夜市與瑞豐夜市指定TWQR店家消費，使用支援TWQR交易之金融機構支付工具，包含「台灣Pay」(行動銀行/台灣行動支付APP) (限金融卡/帳戶)、電子支付機構APP(下稱指定電支機構APP)掃描「一卡通TWQR立牌」付款，消費金額享10% 現金回饋。 (一)每人每帳戶每月回饋上限200元，優惠一115年5月至115年11月期間，每月總回饋上限16萬元，115年12月回饋上限23萬，每月贈完為止，並公告於一卡通官網活動頁，恕不另行通知。 (二)參與機構：指定電支機構APP，包含iPASS MONEY、歐付寶、橘子支付、全盈+Pay、全支付、icash Pay、街口支付、簡單付、悠遊付，如有更新則以一卡通官網活動頁公告為主，不再另行通知。 本活動就符合活動條件之用戶將依交易時序核算回饋資格，回饋金額以「消費累積金額x10%」計算，小數點後四捨五入。 如某用戶於當月在兩大夜市指定店家掃描「一卡通TWQR立牌」累積消費共800元，則回",
+      "fetched_at": "2026-12-05T15:01:31.065666+08:00",
+      "content_hash": "c03f7dc395bf03d899c75653c18319088511e8048c93d182401f10f48ad987c6",
+      "evidence": [
+        {
+          "source_url": "https://www.twqr.com.tw/activity_41.html",
+          "excerpt": "高雄兩大夜市TWQR：橘子支付適用優惠一10%\n活動期間：2026-05-01 - 2026-12-31\n限高雄六合夜市與瑞豐夜市指定店家，使用橘子支付掃描一卡通TWQR立牌。\n優惠一：掃「一卡通TWQR立牌」付款享10%回饋！\n活動期間於高雄六合夜市與瑞豐夜市指定TWQR店家消費，使用支援TWQR交易之金融機構支付工具，包含「台灣Pay」(行動銀行/台灣行動支付APP) (限金融卡/帳戶)、電子支付機構APP(下稱指定電支機構APP)掃描「一卡通TWQR立牌」付款，消費金額享10% 現金回饋。\n(一)每人每帳戶每月回饋上限200元，優惠一115年5月至115年11月期間，每月總回饋上限16萬元，115年12月回饋上限23萬，每月贈完為止，並公告於一卡通官網活動頁，恕不另行通知。\n(二)參與機構：指定電支機構APP，包含iPASS MONEY、歐付寶、橘子支付、全盈+Pay、全支付、icash Pay、街口支付、簡單付、悠遊付，如有更新則以一卡通官網活動頁公告為主，不再另行通知。\n\n(一)【優惠一】限制說明：\n本活動就符合活動條件之用戶將依交易時序核算回饋資格，回饋金額以「消費累積金額x10%」計算，小數點後四捨五入。如某用戶於當月在兩大夜市指定店家掃描「一卡通TWQR立牌」累積消費共800元，則回饋金額以800元X 10%計算，小數點後四捨五入。\n本活動回饋金將於核實金額後，由各參與金融機構依其作業時程5-8月份消費回饋金額，將於115年10月31日回饋；9-12月份消費回饋金額，將於116年2月28日前撥付至用戶之電支帳戶或扣款帳戶。\n現金回饋撥入用戶之金融卡/帳戶/電支帳戶，倘帳戶有結清銷戶、警示戶、凍結、取消綁定或其他無法匯入款項之情形，視同放棄其回饋資格。\n\n本付款工具僅適用優惠一10%；iPASS MONEY專屬加碼及其額滿公告不可套用至橘子支付。",
+          "observed_at": "2026-12-05T15:01:31.065666+08:00",
+          "kind": "official_organizer_terms",
+          "content_hash": "c03f7dc395bf03d899c75653c18319088511e8048c93d182401f10f48ad987c6"
+        },
+        {
+          "source_url": "https://www.i-pass.com.tw/Preferential/Detail/GMZDSNALO3OM764nIIXY",
+          "excerpt": "official_api_title: [優惠二活動回饋上限已於 2026/11/23 16:00 額滿 ] [優惠三活動回饋上限已於 2026/11/11 19:00 額滿 ] TWQR 今夜留給我，高雄兩大夜市消費最高享 25% 回饋",
+          "observed_at": "2026-12-05T15:01:31.065666+08:00",
+          "kind": "official_partner_component_scope",
+          "content_hash": "88f90164348dc33cedbce8052947591e39418037fdcd79d1289fd431576f3ffa"
+        }
+      ],
+      "components": [],
+      "review_reasons": [],
+      "record_kind": "activity"
+    }
+  ],
+  "scope_items": [
+    {
+      "provider_id": "linepaymoney",
+      "provider_name": "LINE Pay Money",
+      "source_name": "LINE Pay Money 官方入口",
+      "url": "https://pay.line.me/portal/tw-lpm",
+      "issue": "incomplete_public_campaign_catalogue",
+      "discovered_count": 0,
+      "reason": "已核對連加電子支付現行LINE Pay Money官方活動，補入乘車碼、TPASS及邀請好友三項；已截止的未成年開戶活動不列現行優惠。公開入口未提供可驗證完整性的Money專屬活動目錄，搜尋結果不能證明已涵蓋全部；個人任務進度、券況及App專屬活動仍無法公開確認，亦不以舊一卡通同名活動代替。",
+      "evidence": [
+        {
+          "label": "LINE Pay Money 官方入口",
+          "url": "https://pay.line.me/portal/tw-lpm"
+        },
+        {
+          "label": "現行連加Money官方活動：transit",
+          "url": "https://web-tw-pay.line.me/cms/event/template1.3/6e2f1143-fdd5-4a01-9583-611668f4e733"
+        },
+        {
+          "label": "現行連加Money官方活動：tpass",
+          "url": "https://web-tw-pay.line.me/cms/event/template1.3/a120d186-5e63-4e58-b654-4fbe02df9d8d"
+        },
+        {
+          "label": "現行連加Money官方活動：invite",
+          "url": "https://web-tw-pay.line.me/cms/event/template1.3/382a39bc-1649-4a86-944c-ac5161e1eba6"
+        }
+      ],
+      "reviewed_at": "2026-12-05T12:59:11.982764+08:00"
+    },
+    {
+      "provider_id": "fullpay",
+      "provider_name": "全支付／PX Pay Plus",
+      "source_name": "官方主題活動總覽與關聯圖",
+      "url": "https://marketing.pxpayplus.com/pxplus_marketing_page/100big_2026",
+      "issue": "partial_public_activity_discovery",
+      "discovered_count": 18,
+      "reason": "已讀取官方主題活動、最新消息與公開活動狀態；活動編號探索並不是官方完整目錄，因此無法證明尚未出現在公開入口或App通知的活動已全數納入。未公開的專屬活動與剩餘名額，須由業者提供完整清單或於App核對。",
+      "evidence": [
+        {
+          "label": "全支付百大品牌活動總覽",
+          "url": "https://marketing.pxpayplus.com/pxplus_marketing_page/100big_2026"
+        },
+        {
+          "label": "全支付夏日乾杯飲料季總覽",
+          "url": "https://marketing.pxpayplus.com/pxplus_marketing_page/2026Drink"
+        },
+        {
+          "label": "全支付官網最新消息",
+          "url": "https://www.pxpayplus.com/news/%E5%85%A8%E9%83%A8/1"
+        }
+      ],
+      "reviewed_at": "2026-12-05T12:59:11.982764+08:00"
+    },
+    {
+      "provider_id": "piwallet",
+      "provider_name": "Pi 拍錢包",
+      "source_name": "官方主題活動總覽與關聯圖",
+      "url": "https://web.piapp.com.tw/events/",
+      "issue": "partial_public_activity_discovery",
+      "discovered_count": 87,
+      "reason": "官方活動與公告文章清單已逐頁讀到終頁；能確認的是公開文章範圍，不能據此保證App限定券、個別會員優惠或未刊登文章的活動已全數涵蓋。未公開名額仍需查App。",
+      "evidence": [
+        {
+          "label": "Pi 拍錢包官方活動文章 API",
+          "url": "https://web.piapp.com.tw/events/"
+        },
+        {
+          "label": "Pi 拍錢包官方公告 API",
+          "url": "https://web.piapp.com.tw/"
+        }
+      ],
+      "reviewed_at": "2026-12-05T12:59:11.982764+08:00"
+    },
+    {
+      "provider_id": "pxpay",
+      "provider_name": "PX Pay",
+      "source_name": "官方主題活動總覽與關聯圖",
+      "url": "https://www.pxmart.com.tw/campaign/pxpay-card",
+      "issue": "partial_public_activity_discovery",
+      "discovered_count": 2,
+      "reason": "官方頁面混合PX Pay與信用卡活動，本網站僅納入明確標示PX Pay的卡片，另查官方銀行福利點名額。其他付款工具不混列；App專屬券及未出現在已驗證入口的合作活動，無法公開確認完整性。",
+      "evidence": [
+        {
+          "label": "全聯 PX Pay 官方活動卡",
+          "url": "https://www.pxmart.com.tw/campaign/pxpay-card"
+        },
+        {
+          "label": "PX Pay 指定銀行福利點即時名額",
+          "url": "https://cardpoint.pxmartevent.com.tw/"
+        }
+      ],
+      "reviewed_at": "2026-12-05T12:59:11.982764+08:00"
+    },
+    {
+      "provider_id": "famipay",
+      "provider_name": "My FamiPay",
+      "source_name": "官方主題活動總覽與關聯圖",
+      "url": "https://www.family.com.tw/Marketing/zh/Event",
+      "issue": "partial_public_activity_discovery",
+      "discovered_count": 1,
+      "reason": "全家公開卡片雖標示My FamiPay支付優惠，實際連結為Fami錢包服務條款，已改列服務參考，不當作限期優惠或待複核活動。此入口無法證明已涵蓋My FamiPay全部銀行活動、App專屬券與個人登記狀況；需取得明確活動辦法後才能納入。",
+      "evidence": [
+        {
+          "label": "全家官方 FamiPay 活動卡",
+          "url": "https://www.family.com.tw/Marketing/zh/Event"
+        },
+        {
+          "label": "卡片實際連結：Fami錢包服務條款",
+          "url": "https://nevent.family.com.tw/famiwallet/"
+        }
+      ],
+      "reviewed_at": "2026-12-05T13:38:01.420340+08:00"
+    },
+    {
+      "provider_id": "openwallet",
+      "provider_name": "OPEN錢包",
+      "source_name": "官方主題活動總覽與關聯圖",
+      "url": "https://www.7-11.com.tw/service/Pay.aspx/1000",
+      "issue": "partial_public_activity_discovery",
+      "discovered_count": 7,
+      "reason": "已按銀行與月份讀取7-ELEVEN官方OPEN錢包優惠表；此表代表7-ELEVEN通路，不是所有OPEN錢包場景或App優惠的完整目錄。未公告額滿的銀行，也不能據此保證仍有名額。",
+      "evidence": [
+        {
+          "label": "7-ELEVEN 官方支付服務入口",
+          "url": "https://www.7-11.com.tw/service/Pay.aspx/1000"
+        }
+      ],
+      "reviewed_at": "2026-12-05T12:59:11.982764+08:00"
+    },
+    {
+      "provider_id": "pluspay",
+      "provider_name": "全盈+PAY",
+      "source_name": "官方主題活動總覽與關聯圖",
+      "url": "https://www.pluspay.com.tw/News/activity",
+      "issue": "partial_public_activity_discovery",
+      "discovered_count": 2517,
+      "reason": "官方公告已完整讀取，贈獎派發或歷史公告不當成現行優惠。舊動態活動總覽目前只取得網頁應用程式外殼；本輪未找到可驗證的完整App活動及專屬券目錄，因此不宣稱活動全數涵蓋。",
+      "evidence": [
+        {
+          "label": "全盈+PAY 官方完整公告 API",
+          "url": "https://www.pluspay.com.tw/News/activity"
+        }
+      ],
+      "reviewed_at": "2026-12-05T12:59:11.982764+08:00"
+    },
+    {
+      "provider_id": "linepaymoney",
+      "provider_name": "LINE Pay Money",
+      "source_name": "官方主題活動總覽與關聯圖",
+      "url": "https://pay.line.me/portal/tw-lpm",
+      "issue": "partial_public_activity_discovery",
+      "discovered_count": 0,
+      "reason": "已核對連加電子支付現行LINE Pay Money官方活動，補入乘車碼、TPASS及邀請好友三項；已截止的未成年開戶活動不列現行優惠。公開入口未提供可驗證完整性的Money專屬活動目錄，搜尋結果不能證明已涵蓋全部；個人任務進度、券況及App專屬活動仍無法公開確認，亦不以舊一卡通同名活動代替。",
+      "evidence": [
+        {
+          "label": "LINE Pay Money 官方入口",
+          "url": "https://pay.line.me/portal/tw-lpm"
+        },
+        {
+          "label": "現行連加Money官方活動：transit",
+          "url": "https://web-tw-pay.line.me/cms/event/template1.3/6e2f1143-fdd5-4a01-9583-611668f4e733"
+        },
+        {
+          "label": "現行連加Money官方活動：tpass",
+          "url": "https://web-tw-pay.line.me/cms/event/template1.3/a120d186-5e63-4e58-b654-4fbe02df9d8d"
+        },
+        {
+          "label": "現行連加Money官方活動：invite",
+          "url": "https://web-tw-pay.line.me/cms/event/template1.3/382a39bc-1649-4a86-944c-ac5161e1eba6"
+        }
+      ],
+      "reviewed_at": "2026-12-05T12:59:11.982764+08:00"
+    }
+  ],
+  "external_terms": [
+    {
+      "name": "twqr35",
+      "url": "https://www.twqr.com.tw/activity_35.html",
+      "ok": true,
+      "hash": "a0bf39b74212a0f0882948c0ec8c764f2d8a4fa9e2587f64cb39d96a2db72b0c",
+      "text_chars": 10149,
+      "verified_at": "2026-12-05T14:17:51.878851+08:00"
+    },
+    {
+      "name": "twqr37",
+      "url": "https://www.twqr.com.tw/activity_37.html",
+      "ok": true,
+      "hash": "a98ec1de79e85f945c5a6dd915297bdb805f3d16c20f6fab890d4436d7b82aa8",
+      "text_chars": 3277,
+      "verified_at": "2026-12-05T14:17:51.562762+08:00"
+    },
+    {
+      "name": "twqr41",
+      "url": "https://www.twqr.com.tw/activity_41.html",
+      "ok": true,
+      "hash": "c03f7dc395bf03d899c75653c18319088511e8048c93d182401f10f48ad987c6",
+      "text_chars": 3394,
+      "verified_at": "2026-12-05T14:17:51.590109+08:00"
+    },
+    {
+      "name": "aviqa",
+      "url": "https://tcparking.taichung.gov.tw/ParkWeb/Pages/PublicService/AviTicketQA",
+      "ok": true,
+      "hash": "fc12bad240d41257454e9b0b6c3a2097fe07eae9e8fdf762fb5f1f1314cc496a",
+      "text_chars": 3610,
+      "verified_at": "2026-12-05T14:17:52.007099+08:00"
+    },
+    {
+      "name": "avipay",
+      "url": "https://tcparking.taichung.gov.tw/ParkWeb/Pages/PublicService/PaymentWay",
+      "ok": true,
+      "hash": "c06ccf462518971e43ed3962b4c2fffac10baa0da988d03e6ad89605a2910f27",
+      "text_chars": 6799,
+      "verified_at": "2026-12-05T14:17:51.926048+08:00"
+    },
+    {
+      "name": "bank1",
+      "url": "https://card.ubot.com.tw/eCard/activity/superloan/iPASS.aspx",
+      "final_url": "https://card.ubot.com.tw/eCard/activity/superloan/iPASS.aspx",
+      "ok": true,
+      "hash": "42e6bb8893d67ac8ba037b6300d54667c49babbd6a013db153168693c9fe14ed",
+      "text_chars": 5893,
+      "title": "聯邦銀行 | 個人信用貸款",
+      "verified_at": "2026-12-05T14:21:08.061723+08:00"
+    },
+    {
+      "name": "bank2",
+      "url": "https://event.esunbank.com.tw/credit/ipassloan/index.html",
+      "final_url": "https://event.esunbank.com.tw/credit/ipassloan/index.html",
+      "ok": true,
+      "hash": "6f22ce1e8e26ff93db59b8e2b279ac587178953d00acc41e8b2a6b173f75974b",
+      "text_chars": 2823,
+      "title": "【玉山e指信貸】iPASS MONEY專屬信貸",
+      "verified_at": "2026-12-05T14:21:08.110010+08:00"
+    },
+    {
+      "name": "bank3",
+      "url": "https://ebank.nextbank.com.tw/nextuseraccountloan?campaignId=891f3b62-5009-4c28-9796-9c74725189bb&channel=iPASS",
+      "final_url": "https://ebank.nextbank.com.tw/nextuseraccountloan?campaignId=891f3b62-5009-4c28-9796-9c74725189bb&channel=iPASS",
+      "ok": true,
+      "hash": "c212349c76368865f01cbb67e83ed69c173e14c3d6320bd887f7b68824c788e7",
+      "text_chars": 3118,
+      "title": "將來免等貸｜信貸速申辦｜將來銀行 NEXT BANK",
+      "verified_at": "2026-12-05T14:21:08.146760+08:00"
+    },
+    {
+      "name": "bank4",
+      "url": "https://bank.sinopac.com/sinopacBT/webevents/1910_PLdigital/index.html?LinkSource=2039&utm_source=ipassmoney&utm_medium=banner&utm_term=paid&utm_content=lending1&utm_campaign=PLMONEY20191001",
+      "final_url": "https://bank.sinopac.com/sinopacBT/webevents/1910_PLdigital/index.html?LinkSource=2039&utm_source=ipassmoney&utm_medium=banner&utm_term=paid&utm_content=lending1&utm_campaign=PLMONEY20191001",
+      "ok": true,
+      "hash": "d803ba0b6ba3bf1e5ad1f3d7a2ddf40c1f581c94438a5a67baafd56f71cba801",
+      "text_chars": 2124,
+      "title": "永豐數時貸｜數位信用貸款・首期年利率0.01%",
+      "verified_at": "2026-12-05T14:21:08.073634+08:00"
+    },
+    {
+      "name": "bank5",
+      "url": "https://lbtw.tw/89g5z5",
+      "final_url": "https://event.linebank.com.tw/marketing/installmentloan/?utm_source=ipass&utm_medium=linkpage&utm_campaign=ipass_evt_251028",
+      "ok": true,
+      "hash": "2900f24b2cf8878d568397f595c4d69e1233bf079c07565e553d2194aca6cff2",
+      "text_chars": 1070,
+      "title": "LINE Bank分期信貸(含轉貸)",
+      "verified_at": "2026-12-05T14:21:09.237701+08:00"
+    },
+    {
+      "name": "bank6",
+      "url": "https://www.kgibank.com.tw/webpages/ipassmoney/index.html?entry=IP8E00002",
+      "final_url": "https://www.kgibank.com.tw/webpages/ipassmoney/index.html?entry=IP8E00002",
+      "ok": true,
+      "hash": "9625782d2ab24f854d4e43ac6d5d81d571803e1cd4a97cd8d9cf1eced6c28cb3",
+      "text_chars": 951,
+      "title": "凱基10年期信貸 低月付圓夢專案 利率2.88%起| 凱基銀行",
+      "verified_at": "2026-12-05T14:21:08.391849+08:00"
+    },
+    {
+      "name": "ipass-night",
+      "url": "https://www.i-pass.com.tw/Preferential/Detail/GMZDSNALO3OM764nIIXY",
+      "final_url": "https://www.i-pass.com.tw/Preferential/Detail/GMZDSNALO3OM764nIIXY",
+      "ok": true,
+      "hash": "f78bf9f72ced320c7bf516b0f0059ba6bdc52d2070637f7c70c9566c90c65e9b",
+      "text_chars": 4633,
+      "title": "[優惠二活動回饋上限已於 2026/11/23 16:00 額滿 ] [優惠三活動回饋上限已於 2026/11/11 19:00 額滿 ] TWQR 今夜留給我，高雄兩大夜市消費最高享 25% 回饋 - iPASS一卡通",
+      "verified_at": "2026-12-05T14:21:08.533727+08:00"
+    }
+  ],
+  "bank_terms_review": [
+    {
+      "name": "聯邦",
+      "source": "bank1",
+      "finding": "0元開辦費須符合綁約60期等條件；申請與撥款期限不同，不能把0元起套用所有方案。",
+      "url": "https://card.ubot.com.tw/eCard/activity/superloan/iPASS.aspx",
+      "final_url": "https://card.ubot.com.tw/eCard/activity/superloan/iPASS.aspx",
+      "verified_at": "2026-12-05T14:21:08.061723+08:00",
+      "hash": "42e6bb8893d67ac8ba037b6300d54667c49babbd6a013db153168693c9fe14ed",
+      "title": "聯邦銀行 | 個人信用貸款"
+    },
+    {
+      "name": "玉山",
+      "source": "bank2",
+      "finding": "專案申請期至2026/12/31，另有2027/1/15前撥款條件；贈點另需符合指定通路及資格。",
+      "url": "https://event.esunbank.com.tw/credit/ipassloan/index.html",
+      "final_url": "https://event.esunbank.com.tw/credit/ipassloan/index.html",
+      "verified_at": "2026-12-05T14:21:08.110010+08:00",
+      "hash": "6f22ce1e8e26ff93db59b8e2b279ac587178953d00acc41e8b2a6b173f75974b",
+      "title": "【玉山e指信貸】iPASS MONEY專屬信貸"
+    },
+    {
+      "name": "將來",
+      "source": "bank3",
+      "finding": "銀行頁列開辦費及指定APP進件／撥款門檻；不能當所有會員免開辦費。",
+      "url": "https://ebank.nextbank.com.tw/nextuseraccountloan?campaignId=891f3b62-5009-4c28-9796-9c74725189bb&channel=iPASS",
+      "final_url": "https://ebank.nextbank.com.tw/nextuseraccountloan?campaignId=891f3b62-5009-4c28-9796-9c74725189bb&channel=iPASS",
+      "verified_at": "2026-12-05T14:21:08.146760+08:00",
+      "hash": "c212349c76368865f01cbb67e83ed69c173e14c3d6320bd887f7b68824c788e7",
+      "title": "將來免等貸｜信貸速申辦｜將來銀行 NEXT BANK"
+    },
+    {
+      "name": "永豐",
+      "source": "bank4",
+      "finding": "申請截止與撥款期限不同，實際費用依專案及核貸條件，不把首期利率當全期利率。",
+      "url": "https://bank.sinopac.com/sinopacBT/webevents/1910_PLdigital/index.html?LinkSource=2039&utm_source=ipassmoney&utm_medium=banner&utm_term=paid&utm_content=lending1&utm_campaign=PLMONEY20191001",
+      "final_url": "https://bank.sinopac.com/sinopacBT/webevents/1910_PLdigital/index.html?LinkSource=2039&utm_source=ipassmoney&utm_medium=banner&utm_term=paid&utm_content=lending1&utm_campaign=PLMONEY20191001",
+      "verified_at": "2026-12-05T14:21:08.073634+08:00",
+      "hash": "d803ba0b6ba3bf1e5ad1f3d7a2ddf40c1f581c94438a5a67baafd56f71cba801",
+      "title": "永豐數時貸｜數位信用貸款・首期年利率0.01%"
+    },
+    {
+      "name": "LINE Bank",
+      "source": "bank5",
+      "finding": "外連目前列一般分期信貸收費及綁約差異，不等於iPASS總覽所有方案皆0元。",
+      "url": "https://lbtw.tw/89g5z5",
+      "final_url": "https://event.linebank.com.tw/marketing/installmentloan/?utm_source=ipass&utm_medium=linkpage&utm_campaign=ipass_evt_251028",
+      "verified_at": "2026-12-05T14:21:09.237701+08:00",
+      "hash": "2900f24b2cf8878d568397f595c4d69e1233bf079c07565e553d2194aca6cff2",
+      "title": "LINE Bank分期信貸(含轉貸)"
+    },
+    {
+      "name": "凱基",
+      "source": "bank6",
+      "finding": "銀行公告活動起日及綁約減免條件須獨立採用；不直接沿用總覽的統一期限／費用說法。",
+      "url": "https://www.kgibank.com.tw/webpages/ipassmoney/index.html?entry=IP8E00002",
+      "final_url": "https://www.kgibank.com.tw/webpages/ipassmoney/index.html?entry=IP8E00002",
+      "verified_at": "2026-12-05T14:21:08.391849+08:00",
+      "hash": "9625782d2ab24f854d4e43ac6d5d81d571803e1cd4a97cd8d9cf1eced6c28cb3",
+      "title": "凱基10年期信貸 低月付圓夢專案 利率2.88%起| 凱基銀行"
+    }
+  ],
+  "image_assets": [
+    {
+      "provider_id": "gamapay",
+      "activity_url": "https://www.gamapay.com.tw/news.html?id=4909",
+      "source_url": "https://www.gamapay.com.tw/api/News/4909",
+      "asset_kind": "inline_base64",
+      "index": 0,
+      "sha256": "30a035d541ec4515266199fb5ed1dcc5aaa354054a5d4fbd128c8a5ded171195",
+      "ok": true
+    },
+    {
+      "provider_id": "gamapay",
+      "activity_url": "https://www.gamapay.com.tw/news.html?id=4936",
+      "source_url": "https://www.gamapay.com.tw/api/News/4936",
+      "asset_kind": "inline_base64",
+      "index": 0,
+      "sha256": "dae8bead9070009b67372e9eafb19e8d51366ade755a7fe97fc0faab068d5a04",
+      "ok": true
+    },
+    {
+      "provider_id": "gamapay",
+      "activity_url": "https://www.gamapay.com.tw/news.html?id=4977",
+      "source_url": "https://www.gamapay.com.tw/api/News/4977",
+      "asset_kind": "inline_base64",
+      "index": 0,
+      "sha256": "868f04d6bd8282b70739a5165a5b4e2c0fd342e0ef396cc5a744812e220a9fe2",
+      "ok": true
+    },
+    {
+      "provider_id": "gamapay",
+      "activity_url": "https://www.gamapay.com.tw/news.html?id=4977",
+      "source_url": "https://www.gamapay.com.tw/api/News/4977",
+      "asset_kind": "inline_base64",
+      "index": 1,
+      "sha256": "151e69137358fb48ac4b15208f3cbb3eaf2bc082b5386e7b833031111aafd895",
+      "ok": true
+    },
+    {
+      "provider_id": "gamapay",
+      "activity_url": "https://www.gamapay.com.tw/news.html?id=4977",
+      "source_url": "https://www.gamapay.com.tw/api/News/4977",
+      "asset_kind": "inline_base64",
+      "index": 2,
+      "sha256": "6722b05607262fa1376e027bf14dd1a1a2eb5ab455b56fffc5fd4afbc8a8354e",
+      "ok": true
+    },
+    {
+      "activity_url": "https://web.piapp.com.tw/pi-tickets-event202510-1/",
+      "asset_url": "https://web.piapp.com.tw/wp-content/uploads/%E6%B4%BB%E5%8B%95%E9%A0%81%E5%85%A7-40.jpg",
+      "ok": true,
+      "sha256": "b4165d178bfdf94b347ce75fe4d87f6b032e37f82e1343a2c0b1c2a1d4abdcaa",
+      "asset_kind": "official_embedded_image",
+      "provider_id": "piwallet"
+    },
+    {
+      "provider_id": "icashpay",
+      "activity_url": "https://www.icashpay.com.tw/advertMessage/view/id/2449",
+      "source_url": "https://www.icashpay.com.tw/advertMessage/view/id/2449",
+      "asset_url": "https://www.icashpay.com.tw/images/backend/advertMessage/da6ecfb206c1ea1ae8a7e6fba021fec9.jpg",
+      "asset_kind": "official_embedded_image",
+      "sha256": "ca2976bd086e51defb5c7241b41058534a9f8e5ba6fd253e2861dea7b87f8d41",
+      "ok": true
+    },
+    {
+      "provider_id": "icashpay",
+      "activity_url": "https://www.icashpay.com.tw/advertMessage/view/id/2350",
+      "source_url": "https://www.icashpay.com.tw/advertMessage/view/id/2350",
+      "asset_url": "https://www.icashpay.com.tw/images/backend/advertMessage/74b50ae4fb6586cdbf99d2a8c6544356.png",
+      "asset_kind": "official_embedded_image",
+      "sha256": "7d796f60b7ebf2116d85cdc5f00a269235455fd3abffcd0ab01113b669092513",
+      "ok": true
+    },
+    {
+      "provider_id": "icashpay",
+      "activity_url": "https://www.icashpay.com.tw/advertMessage/view/id/2582",
+      "source_url": "https://www.icashpay.com.tw/advertMessage/view/id/2582",
+      "asset_url": "https://www.icashpay.com.tw/images/backend/advertMessage/fffe10de924199512b70925754b74696.jpg",
+      "asset_kind": "official_embedded_image",
+      "sha256": "74bce0b284831ae4004749b83b45e2186535d440a0de9c8ebe9310fc26719d6f",
+      "ok": true
+    },
+    {
+      "provider_id": "icashpay",
+      "activity_url": "https://www.icashpay.com.tw/advertMessage/view/id/2460",
+      "source_url": "https://www.icashpay.com.tw/advertMessage/view/id/2460",
+      "asset_url": "https://www.icashpay.com.tw/images/backend/advertMessage/12a41cb02bce989ac8d91ea40403de43.jpg",
+      "asset_kind": "official_embedded_image",
+      "sha256": "2c64643de60b60f6ea3dca7def70b559f870df6d5560322d96cd59190797d687",
+      "ok": true
+    },
+    {
+      "provider_id": "icashpay",
+      "activity_url": "https://www.icashpay.com.tw/advertMessage/view/id/2410",
+      "source_url": "https://www.icashpay.com.tw/advertMessage/view/id/2410",
+      "asset_url": "https://www.icashpay.com.tw/images/backend/advertMessage/1dfe4db9f5b30dde1d653dc23213ca8e.jpg",
+      "asset_kind": "official_embedded_image",
+      "sha256": "c0ddcb0fce39aad316d0cf27206aa5e32c5f8d702e7dbeab432405c5a49fb076",
+      "ok": true
+    },
+    {
+      "activity_url": "https://web.piapp.com.tw/pi-tickets-event202510-1/",
+      "asset_url": "https://web.piapp.com.tw/wp-content/uploads/%E6%B4%BB%E5%8B%95%E9%A0%81%E5%85%A7-40.jpg",
+      "ok": true,
+      "sha256": "5007902b3d0762ad7e9295d55cce36cafd6c5840ce2c2cc6c94285c89afedabe",
+      "asset_kind": "official_embedded_image_reviewed_encoding_variant",
+      "provider_id": "piwallet"
+    }
+  ],
+  "new_official_page_budget": {
+    "used": 12,
+    "limit": 12
+  },
+  "source_note": "圖片日期只在本輪圖片指紋一致且仍由官方頁面引用時使用；官方外連依各子優惠條件及月份判定。未核對完整的總覽／舊連結仍保留。"
+}

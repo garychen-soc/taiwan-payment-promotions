@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-05T14:00:40.052017+08:00",
-  "headline": "已逐項覆核34項：14項過期、2項修正、1項服務入口；其餘待複核與公開範圍限制均附原因。",
+  "generated_at": "2026-12-05T15:13:12.785587+08:00",
+  "headline": "官方圖片與外連辦法已補證：5項過期、4項修正、3項改列參考；其餘待複核與公開範圍限制均附原因。",
   "highlights": [
     {
       "kind": "official_activity",
@@ -34,6 +34,22 @@
       "title": "LINE Pay Money乘車碼：前10趟10%，達任務再20%",
       "summary": "10/1–12/31限指定台北／新北捷運與公車，11/1起含基隆市公車；每月前10趟10%，單月累計30筆且各筆實付大於0元再20%，點數與券折抵不計入實付。須先同意行銷資訊提供政策；不含貓空、三鶯、淡水及安坑輕軌。個人任務進度與券況需查App，公開無法確認。",
       "url": "https://web-tw-pay.line.me/cms/event/template1.3/6e2f1143-fdd5-4a01-9583-611668f4e733"
+    },
+    {
+      "kind": "official_activity",
+      "provider_id": "icashpay",
+      "provider_name": "icash Pay",
+      "title": "icash Pay跨店累點：12月最高40點",
+      "summary": "11/1–12/31以icash Pay掃描TWQR立牌，單筆滿50元可計入跨店累積；當月3家20點／5家40點，每戶每月上限40點，兩月合計上限80點。App交易紀錄須顯示「TWQR購物」，非營利交易不計。活動總上限20萬點，額滿不另公告，公開剩餘名額無法確認。",
+      "url": "https://www.icashpay.com.tw/advertMessage/view/id/2582"
+    },
+    {
+      "kind": "official_activity",
+      "provider_id": "gamapay",
+      "provider_name": "橘子支付",
+      "title": "台中指定AVI車格：橘子支付自動代扣最高6折",
+      "summary": "停管處正式辦法確認優惠期間2025/9/8–2026/12/31；限臺中智慧停車無紙化AVI車格，先綁定橘子支付並自動代扣成功，代扣生效日前停車費不適用。最高6折並非所有停車場通用，也不能混成一般路邊停車代扣8折方案；以官方適用路段及生效狀態為準。",
+      "url": "https://www.gamapay.com.tw/news.html?id=4977"
     }
   ],
   "supplemental_activities": []

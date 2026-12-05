@@ -4,12 +4,16 @@ import unittest
 from datetime import datetime
 from unittest.mock import patch
 from zoneinfo import ZoneInfo
-from payment_promotions_monitor.catalogues import jko_announcements, openwallet_rows, query_page
+from payment_promotions_monitor.catalogues import jko_announcements, openwallet_rows, query_page, is_award_notice
 from payment_promotions_monitor.discovery import Crawler, Task, CollectedDocument
 from payment_promotions_monitor.adapters import Document
 from payment_promotions_monitor.fetch import FetchResult
 
 class OfficialCatalogueTests(unittest.TestCase):
+    def test_award_notices_are_distinct_from_open_draw_campaigns(self):
+        for title in ['活動中獎公告','活動得獎公告','中獎名單','抽獎結果','【活動贈獎公告】10月派發']:
+            self.assertTrue(is_award_notice(title), title)
+        self.assertFalse(is_award_notice('12月消費滿額抽獎活動'))
     def setUp(self):
         self.now = datetime(2026, 12, 5, tzinfo=ZoneInfo('Asia/Taipei'))
         self.provider = {'id':'piwallet', 'name':'Pi', 'official_domains':['piapp.com.tw']}
@@ -83,12 +87,12 @@ class OfficialCatalogueTests(unittest.TestCase):
         t=Task(provider,'news','mixed_listing','https://www.gamapay.com.tw/api/NewsList','https://www.gamapay.com.tw/news_list.html',adapter='gamapay_listing',max_links=100)
         data={'ResultCode':'0000','Data':{'News':[{'Id':1,'Type':3,'Title':'【得獎名單公告】抽獎得獎名單'},
               {'Id':2,'Type':2,'Title':'系統維護'}, {'Id':3,'Type':1,'Title':'額滿公告'},
-              {'Id':4,'Type':3,'Title':'12月消費享回饋'}]}}
+              {'Id':4,'Type':3,'Title':'12月消費享回饋'}, {'Id':5,'Type':3,'Title':'優惠活動中獎公告'}]}}
         tasks=self.crawler._discovered_tasks(CollectedDocument(t,Document(t.display_url,'news','',[],'fixture',data),self.now.isoformat()))
         self.assertEqual([x.external_id for x in tasks],['3','4'])
         self.assertEqual([x.role for x in tasks],['announcement_detail','activity_detail'])
         a=self.crawler._catalogue_accounting['news']
-        self.assertEqual((a['records_total'],a['selected'],a['excluded'],a['remaining']),(4,2,2,0))
+        self.assertEqual((a['records_total'],a['selected'],a['excluded'],a['remaining']),(5,2,3,0))
 
     def test_ezpay_reads_and_reconciles_public_ajax_pages(self):
         provider={'id':'ezpay','name':'ezPay','official_domains':['ezpay.com.tw']}
@@ -114,14 +118,14 @@ class OfficialCatalogueTests(unittest.TestCase):
         provider={'id':'opay','name':'OPay','official_domains':['opay.tw']}
         task=Task(provider,'opay','mixed_listing','https://www.opay.tw/announcement/moreannouncement','https://www.opay.tw/announcement/moreannouncement',adapter='opay_announcement_listing',max_links=200)
         htmls=['<select id="selectList"><option value="1">1</option><option value="2">2</option></select><a href="/announcement/DetailAnnouncement?nID=1">優惠活動</a>',
-               '<a href="/announcement/DetailAnnouncement?nID=1">優惠活動</a><a href="/announcement/DetailAnnouncement?nID=2">銀行系統維護</a>']
+               '<a href="/announcement/DetailAnnouncement?nID=1">優惠活動</a><a href="/announcement/DetailAnnouncement?nID=2">銀行系統維護</a><a href="/announcement/DetailAnnouncement?nID=3">優惠活動中獎公告</a>']
         results=[FetchResult(task.fetch_url,task.fetch_url,200,h.encode(),h,'text/html','fixture') for h in htmls]
         with patch('payment_promotions_monitor.discovery.fetch_url',side_effect=results):
             document=self.crawler._attempt(task)
         tasks=self.crawler._discovered_tasks(document)
         self.assertEqual([t.external_id for t in tasks],['1'])
         accounting=self.crawler._catalogue_accounting['opay']
-        self.assertEqual((accounting['pages'],accounting['records_total'],accounting['selected'],accounting['excluded']),(2,2,1,1))
+        self.assertEqual((accounting['pages'],accounting['records_total'],accounting['selected'],accounting['excluded']),(2,3,1,2))
 
     def test_opay_archive_does_not_accept_a_repeated_page(self):
         provider={'id':'opay','name':'OPay','official_domains':['opay.tw']}

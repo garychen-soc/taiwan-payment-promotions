@@ -18,7 +18,7 @@ from .fetch import FetchResult, canonical_url, fetch_url, is_allowed_url, post_j
 from .html_extract import parse_html
 from .models import Activity, Evidence, RunResult, SourceAttempt
 from .status import analyze_quota, match_announcement
-from .catalogues import query_page, jko_announcements, openwallet_rows
+from .catalogues import query_page, jko_announcements, openwallet_rows, is_award_notice
 
 
 @dataclass(slots=True)
@@ -934,6 +934,8 @@ class Crawler:
             seen.add(normalized)
             title = self._wordpress_rendered(record.get("title"))
             summary = self._wordpress_rendered(record.get("excerpt"))
+            if next_role == "activity_detail" and is_award_notice(title):
+                continue
             if (next_role == "announcement_detail"
                     and re.search(r"系統升級|系統維護|服務維護|付款恢復", title)
                     and not re.search(r"額滿|活動終止|停止回饋", title)):
@@ -1027,7 +1029,7 @@ class Crawler:
             raise ValueError("Gama Pay official news list is missing")
         # System-maintenance notices are not promotions or quota announcements.
         eligible = [r for r in records if r.get("Type") in {1, 3}
-                    and not re.search(r"得獎名單|得獎公告|抽獎結果|贈獎公告", str(r.get("Title", "")))
+                    and not is_award_notice(str(r.get("Title", "")))
                     and (r.get("Type") == 3 or re.search(r"額滿|回饋|名額|活動|優惠|贈|加碼", str(r.get("Title", ""))))]
         selected = eligible[:task.max_links]
         self._catalogue_accounting[task.source_name] = {
@@ -1064,7 +1066,7 @@ class Crawler:
                          fetch_url=task.fetch_url, display_url=url, external_id=external_id)
             self._inline_record(collected, child, title, text + "\nofficial_publication_date: " + str(record.get("NewsDate", "")))
             dates = parse_date_range(parse_html(text, url).text)
-            announcement_only = any(word in title for word in ("額滿公告", "贈獎公告", "得獎公告", "派發"))
+            announcement_only = is_award_notice(title) or "額滿公告" in title or "派發" in title
             if dates.start and dates.end and dates.end >= self.now.date() and not announcement_only:
                 child = Task(provider=task.provider, source_name=task.source_name, role="activity_detail",
                              fetch_url=task.fetch_url, display_url=url, external_id=external_id)
@@ -1783,7 +1785,7 @@ class Crawler:
             text = title + "\n" + content
             self._inline_record(collected, child, title, text + "\nofficial_publication_date: " + str(record.get("AM_RELEASE_DT") or ""))
             dates = parse_date_range(parse_html(text, url).text)
-            if (re.search(r"優惠|回饋|促銷|加碼", title) and not re.search(r"得獎|贈獎|額滿公告|派發", title)
+            if (re.search(r"優惠|回饋|促銷|加碼", title) and not is_award_notice(title) and not re.search(r"額滿公告|派發", title)
                     and dates.start and dates.end and dates.end >= self.now.date()):
                 child = Task(provider=task.provider, source_name=task.source_name, role="activity_detail",
                              fetch_url=task.fetch_url, display_url=url, external_id=external_id)
@@ -1799,7 +1801,7 @@ class Crawler:
                 candidates.setdefault(match[1], (url, title))
         eligible = [(identifier, url, title) for identifier, (url, title) in candidates.items()
                     if re.search(r"額滿|回饋|優惠|活動|贈|加碼", title)
-                    and not re.search(r"得獎名單|系統維護|服務維護|付款恢復", title)]
+                    and not is_award_notice(title) and not re.search(r"系統維護|服務維護|付款恢復", title)]
         selected = eligible[:task.max_links]
         if task.source_name in self._catalogue_accounting:
             self._catalogue_accounting[task.source_name].update(

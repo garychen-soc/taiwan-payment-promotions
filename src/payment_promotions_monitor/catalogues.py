@@ -8,6 +8,10 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from .html_extract import parse_html
 
 
+def is_award_notice(title: str) -> bool:
+    return bool(re.search(r"得獎(?:名單|公告)|中獎(?:名單|公告)|抽獎結果|贈獎公告|贈獎派發|派發公告", title))
+
+
 def query_page(url: str, key: str, page: int) -> str:
     parts = urlsplit(url)
     query = dict(parse_qsl(parts.query))

@@ -50,3 +50,28 @@ class ReviewResolutionTests(unittest.TestCase):
         d=parse_date_range('活動日期：2026/7/1-12/31')
         reason=review_reason('ipassmoney','https://www.i-pass.com.tw/Preferential/Detail/GI2TSNQHW7ZKA64RZbVj','',d)
         self.assertTrue(reason.startswith('本頁彙整'));self.assertIn('子優惠',reason)
+
+class ReviewSafetyTests(unittest.TestCase):
+    def test_primary_public_month_range_overrides_hidden_old_period(self):
+        raw='<title>會員任務</title><meta name="description" content="2026 10-12 月，每月完成精選任務"><p>舊子活動2024/1/1-2024/12/31</p>'
+        d=jko_public_document(FetchResult('https://example.com','https://example.com',200,raw.encode(),raw,'text/html','proof'))
+        self.assertEqual(d.raw_json['official_primary_period'],['2026-10-01','2026-12-31'])
+    def test_unverified_historical_child_period_does_not_expire_current_page(self):
+        p={'id':'jkopay','name':'街口','official_domains':['jkopay.com'],'sources':[]};now=datetime(2026,12,5,tzinfo=ZoneInfo('Asia/Taipei'));c=Crawler({'providers':[p]},now)
+        t=Task(p,'test','activity_detail','https://mkt.jkopay.com/zh-TW/campaign/apple','https://mkt.jkopay.com/zh-TW/campaign/apple',adapter='jkopay_detail')
+        a=c._activity_from_document(CollectedDocument(t,Document(t.fetch_url,'目前服務','目前服務介紹；舊子內容2025/1/1-2025/12/31',[],'proof'),now.isoformat()))
+        self.assertNotEqual(a.lifecycle,'ended');self.assertTrue(a.review_required);self.assertIsNone(a.end_date)
+    def test_short_route_null_id_merges_to_freshest_canonical_payload(self):
+        import tempfile
+        from pathlib import Path
+        from payment_promotions_monitor.storage import Store
+        from payment_promotions_monitor.models import Activity
+        with tempfile.TemporaryDirectory() as d:
+            db=Path(d)/'monitor.sqlite3';url='https://mkt.jkopay.com/zh-TW/event/temple'
+            with Store(db) as store:
+                store.upsert_activity(Activity('jkopay','街口','舊資料',url,url,external_id='temple',fetched_at='2026-08-31T08:00:00+08:00'))
+                store.upsert_activity(Activity('jkopay','街口','新資料',url,url,fetched_at='2026-12-05T13:38:00+08:00',review_required=True))
+                store.connection.commit()
+            with Store(db) as store:
+                rows=store.connection.execute("SELECT external_id,title,payload_json FROM activities WHERE provider_id='jkopay'").fetchall()
+                self.assertEqual(len(rows),1);self.assertEqual(rows[0]['external_id'],'temple');self.assertEqual(rows[0]['title'],'新資料');self.assertEqual(json.loads(rows[0]['payload_json'])['external_id'],'temple')

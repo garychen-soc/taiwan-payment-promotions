@@ -3,6 +3,7 @@ from __future__ import annotations
 import html
 import json
 import re
+import calendar
 from .adapters import Document
 from .html_extract import parse_html
 from .dates import DateRange, parse_date_range, _single_date
@@ -53,6 +54,11 @@ def jko_public_document(result):
     period = None
     if re.match(r"^20\d{2}[/.-]\d{1,2}[/.-]\d{1,2}\s*[-–~～]", description) and primary.start and primary.end:
         period = [primary.start.isoformat(), primary.end.isoformat()]
+    months = re.match(r"^(20\d{2})\s+(\d{1,2})\s*[-–~～]\s*(\d{1,2})\s*月", description)
+    if not period and months:
+        year, first, last = map(int, months.groups())
+        if 1 <= first <= last <= 12:
+            period = [f"{year:04d}-{first:02d}-01",f"{year:04d}-{last:02d}-{calendar.monthrange(year,last)[1]:02d}"]
     text = "\n".join(x for x in [description, *texts, parsed_source.text] if x)
     return Document(result.final_url, parsed_source.title or parsed_source.heading or "街口支付", text, list(dict.fromkeys(links)), result.content_hash, {"official_primary_period": period})
 

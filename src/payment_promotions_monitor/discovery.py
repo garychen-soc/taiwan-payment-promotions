@@ -1995,6 +1995,11 @@ class Crawler:
         date_range = drop_implausible_dates(date_range, self.now.date())
         if date_range.start and date_range.end and date_range.start > date_range.end:
             date_range = DateRange(date_range.start, date_range.end, "none", date_range.excerpt)
+        if (task.adapter == "jkopay_detail" and date_range.confidence == "low"
+                and date_range.end and date_range.end < self.now.date()):
+            # Unlabeled dates in the CMS can belong to archived/hidden child
+            # content. They cannot prove that the current landing page ended.
+            date_range = DateRange(None, None, "none", "unverified historical child-content period")
         lifecycle = lifecycle_for(date_range.start, date_range.end, self.now)
         quota = analyze_quota(document.text, event_start=date_range.start)
         public_quota_status = (

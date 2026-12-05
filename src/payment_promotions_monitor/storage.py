@@ -4,9 +4,10 @@ import hashlib
 import json
 import re
 import sqlite3
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 from .fetch import canonical_url
 from .models import Activity, RunResult
@@ -177,15 +178,19 @@ class Store:
         """
         rows = self.connection.execute(
             """
-            SELECT activity_id, external_id, payload_json
+            SELECT activity_id, external_id, payload_json, url, fetched_at
             FROM activities
             WHERE provider_id = 'jkopay'
-              AND (external_id LIKE 'campaign-%' OR external_id LIKE 'event-%')
+              AND (external_id LIKE 'campaign-%' OR external_id LIKE 'event-%' OR external_id IS NULL)
             """
         ).fetchall()
         for row in rows:
             external_id = str(row["external_id"] or "")
             normalized = re.sub(r"^(?:campaign|event)-", "", external_id, flags=re.I)
+            if not external_id:
+                url = urlsplit(row["url"])
+                match = re.fullmatch(r"/(?:zh-TW/)?(?:event|campaign)/([A-Za-z0-9_-]+)", url.path)
+                normalized = match[1] if url.hostname == "mkt.jkopay.com" and match else ""
             if not normalized or normalized == external_id:
                 continue
             target_id = self.activity_id(
@@ -199,15 +204,21 @@ class Store:
                 )
             )
             collision = self.connection.execute(
-                "SELECT 1 FROM activities WHERE activity_id = ?",
+                "SELECT fetched_at FROM activities WHERE activity_id = ?",
                 (target_id,),
             ).fetchone()
             if collision:
-                self.connection.execute(
-                    "DELETE FROM activities WHERE activity_id = ?",
-                    (row["activity_id"],),
-                )
-                continue
+                def observed(value):
+                    try:
+                        return datetime.fromisoformat(value).timestamp()
+                    except (TypeError, ValueError):
+                        return float("-inf")
+                # Same official identity: retain the newer verified payload,
+                # rather than always retaining the historical canonical row.
+                if observed(row["fetched_at"]) <= observed(collision["fetched_at"]):
+                    self.connection.execute("DELETE FROM activities WHERE activity_id = ?", (row["activity_id"],))
+                    continue
+                self.connection.execute("DELETE FROM activities WHERE activity_id = ?", (target_id,))
             payload = json.loads(str(row["payload_json"]))
             payload["external_id"] = normalized
             self.connection.execute(

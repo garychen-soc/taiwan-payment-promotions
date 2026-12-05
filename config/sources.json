@@ -517,7 +517,8 @@
         {
           "name": "歷史待複核頁重新確認",
           "url": "https://mkt.jkopay.com/zh-TW/event/temple",
-          "adapter": "jkopay_detail"
+          "adapter": "jkopay_detail",
+          "external_id": "temple"
         }
       ]
     },

@@ -1,0 +1,835 @@
+{
+  "schema_version": 1,
+  "run_id": "2504989e-c582-4228-8d51-b8be9bf42695",
+  "reviewed_at": "2026-12-05T14:00:40.052017+08:00",
+  "build_at": "2026-12-05T14:00:44.840921+08:00",
+  "baseline_run_id": "219f49a1-bca6-4813-a042-698a65e024dc",
+  "baseline_review_count": 34,
+  "outcomes": {
+    "expired_verified": 14,
+    "review_required": 17,
+    "resolved": 2,
+    "service_reference": 1
+  },
+  "current_review_count": 19,
+  "review_items": [
+    {
+      "date_evidence_excerpt": "即日起-2025/03/31",
+      "provider_id": "gamapay",
+      "title_before": "【新會員限定優惠】2025/03/31前新註冊即可領零用金，登入新楓之谷再抽限量周邊🤩",
+      "title": "【新會員限定優惠】2025/03/31前新註冊即可領零用金，登入新楓之谷再抽限量周邊🤩",
+      "url": "https://www.gamapay.com.tw/news.html?id=2643",
+      "source_url": "https://www.gamapay.com.tw/news.html?id=2643",
+      "outcome": "expired_verified",
+      "reason": "官方明確截止文字：2025-03-31；截止日不再誤作開始日，不推定缺少的開始日。",
+      "start_date": null,
+      "end_date": "2025-03-31",
+      "quota_status": "not_marked_full",
+      "fetched_at": "2026-12-05T13:51:32.534214+08:00",
+      "content_hash": "700c19f81a6b86a572300eebc5692c679fc2079d7676393bc2225d15362c8a91",
+      "evidence": []
+    },
+    {
+      "date_evidence_excerpt": "即日起-2025/03/31",
+      "provider_id": "gamapay",
+      "title_before": "【新會員限定優惠】2025/03/31前註冊會員拿零用金，登入遊戲再抽限量遊戲周邊🤩",
+      "title": "【新會員限定優惠】2025/03/31前註冊會員拿零用金，登入遊戲再抽限量遊戲周邊🤩",
+      "url": "https://www.gamapay.com.tw/news.html?id=2665",
+      "source_url": "https://www.gamapay.com.tw/news.html?id=2665",
+      "outcome": "expired_verified",
+      "reason": "官方明確截止文字：2025-03-31；截止日不再誤作開始日，不推定缺少的開始日。",
+      "start_date": null,
+      "end_date": "2025-03-31",
+      "quota_status": "not_marked_full",
+      "fetched_at": "2026-12-05T13:51:32.534214+08:00",
+      "content_hash": "b94235d6fb972db7c10c8933a8c337a17773138e9089b0b3c46e1e5ea8bb2bdf",
+      "evidence": []
+    },
+    {
+      "date_evidence_excerpt": "即日起-2025/03/31",
+      "provider_id": "gamapay",
+      "title_before": "【星城Online】即日起至03/31前，使用橘子支付儲值享 8% 回饋 🎲",
+      "title": "【星城Online】即日起至03/31前，使用橘子支付儲值享 8% 回饋 🎲",
+      "url": "https://www.gamapay.com.tw/news.html?id=2645",
+      "source_url": "https://www.gamapay.com.tw/news.html?id=2645",
+      "outcome": "expired_verified",
+      "reason": "官方明確截止文字：2025-03-31；截止日不再誤作開始日，不推定缺少的開始日。",
+      "start_date": null,
+      "end_date": "2025-03-31",
+      "quota_status": "not_marked_full",
+      "fetched_at": "2026-12-05T13:51:32.534214+08:00",
+      "content_hash": "a32668b5e2ca6482097705b99097f2eddc6b63a59ed8111dc6fe1c452604c2de",
+      "evidence": []
+    },
+    {
+      "date_evidence_excerpt": "即日起-2025/03/31",
+      "provider_id": "gamapay",
+      "title_before": "【星城Online】橘子支付限定活動，即日起至03/31前，使用橘子支付儲值享 8% 回饋 🎲",
+      "title": "【星城Online】橘子支付限定活動，即日起至03/31前，使用橘子支付儲值享 8% 回饋 🎲",
+      "url": "https://www.gamapay.com.tw/news.html?id=2668",
+      "source_url": "https://www.gamapay.com.tw/news.html?id=2668",
+      "outcome": "expired_verified",
+      "reason": "官方明確截止文字：2025-03-31；截止日不再誤作開始日，不推定缺少的開始日。",
+      "start_date": null,
+      "end_date": "2025-03-31",
+      "quota_status": "not_marked_full",
+      "fetched_at": "2026-12-05T13:51:32.534214+08:00",
+      "content_hash": "1ed34ed236d5fd9dbc3a94b4f46c6efe971967ad5be5c0138f4c9ad186dfe908",
+      "evidence": []
+    },
+    {
+      "date_evidence_excerpt": "",
+      "provider_id": "ipassmoney",
+      "title_before": "【iPASS MONEY】指定銀行貸款開辦費 0 元起",
+      "title": "【iPASS MONEY】指定銀行貸款開辦費 0 元起",
+      "url": "https://www.i-pass.com.tw/Preferential/Detail/GMYTGNAYHGIFI64RxCIu",
+      "source_url": "https://www.i-pass.com.tw/Preferential/Detail/GMYTGNAYHGIFI64RxCIu",
+      "outcome": "review_required",
+      "reason": "本頁彙整多項銀行、通路或會員優惠，各有不同期間與資格；頁面單一日期不能代表全部子優惠有效，須逐項核對主辦辦法及名額。",
+      "start_date": "2025-05-29",
+      "end_date": null,
+      "quota_status": "not_marked_full",
+      "fetched_at": "2026-12-05T13:51:32.534214+08:00",
+      "content_hash": "c0cde385216595da344f6536fa3b409cce979124d3ac1bbd4e10fcc1bc5d7a2d",
+      "evidence": []
+    },
+    {
+      "date_evidence_excerpt": "即日起~2025/06/30",
+      "provider_id": "gamapay",
+      "title_before": "【玩樂大聯盟】即日起至06/30前，六大指定玩樂通路消費享１０％ 回饋 🎉",
+      "title": "【玩樂大聯盟】即日起至06/30前，六大指定玩樂通路消費享１０％ 回饋 🎉",
+      "url": "https://www.gamapay.com.tw/news.html?id=2647",
+      "source_url": "https://www.gamapay.com.tw/news.html?id=2647",
+      "outcome": "expired_verified",
+      "reason": "官方明確截止文字：2025-06-30；截止日不再誤作開始日，不推定缺少的開始日。",
+      "start_date": null,
+      "end_date": "2025-06-30",
+      "quota_status": "not_marked_full",
+      "fetched_at": "2026-12-05T13:51:32.534214+08:00",
+      "content_hash": "8b9b26efffbc9e04dac5c25162aa93bbd4edf7d8cd4bd675d39954ab4c14475d",
+      "evidence": []
+    },
+    {
+      "date_evidence_excerpt": "即日起~2025/06/30",
+      "provider_id": "gamapay",
+      "title_before": "【玩樂大聯盟】即日起至06/30前，六大指定玩樂通路消費享１０％ 回饋 💗",
+      "title": "【玩樂大聯盟】即日起至06/30前，六大指定玩樂通路消費享１０％ 回饋 💗",
+      "url": "https://www.gamapay.com.tw/news.html?id=3691",
+      "source_url": "https://www.gamapay.com.tw/news.html?id=3691",
+      "outcome": "expired_verified",
+      "reason": "官方明確截止文字：2025-06-30；截止日不再誤作開始日，不推定缺少的開始日。",
+      "start_date": null,
+      "end_date": "2025-06-30",
+      "quota_status": "not_marked_full",
+      "fetched_at": "2026-12-05T13:51:32.534214+08:00",
+      "content_hash": "22309d35f85c23fd96475be81b66092683eefcbc3a3c1323ee65aaddaa1321c8",
+      "evidence": []
+    },
+    {
+      "date_evidence_excerpt": "即日起~2025/06/30",
+      "provider_id": "gamapay",
+      "title_before": "【玩樂大聯盟】即日起至06/30前，六大指定玩樂通路消費享１０％ 回饋 😍",
+      "title": "【玩樂大聯盟】即日起至06/30前，六大指定玩樂通路消費享１０％ 回饋 😍",
+      "url": "https://www.gamapay.com.tw/news.html?id=3711",
+      "source_url": "https://www.gamapay.com.tw/news.html?id=3711",
+      "outcome": "expired_verified",
+      "reason": "官方明確截止文字：2025-06-30；截止日不再誤作開始日，不推定缺少的開始日。",
+      "start_date": null,
+      "end_date": "2025-06-30",
+      "quota_status": "not_marked_full",
+      "fetched_at": "2026-12-05T13:51:32.534214+08:00",
+      "content_hash": "a1a2da583a4f2ce2a3b81717f0dce2e7b7e1e8b3210f353853dd1031f73f6ca8",
+      "evidence": []
+    },
+    {
+      "date_evidence_excerpt": "即日起~2025/06/30",
+      "provider_id": "gamapay",
+      "title_before": "【玩樂大聯盟】即日起至06/30前，六大指定玩樂通路消費享１０％ 回饋 🥰",
+      "title": "【玩樂大聯盟】即日起至06/30前，六大指定玩樂通路消費享１０％ 回饋 🥰",
+      "url": "https://www.gamapay.com.tw/news.html?id=3735",
+      "source_url": "https://www.gamapay.com.tw/news.html?id=3735",
+      "outcome": "expired_verified",
+      "reason": "官方明確截止文字：2025-06-30；截止日不再誤作開始日，不推定缺少的開始日。",
+      "start_date": null,
+      "end_date": "2025-06-30",
+      "quota_status": "not_marked_full",
+      "fetched_at": "2026-12-05T13:51:32.534214+08:00",
+      "content_hash": "3b49c45c9ef7fc66e1340991d93629e01550760153657a69f9ff8184e2c7b47c",
+      "evidence": []
+    },
+    {
+      "date_evidence_excerpt": "即日起~2025/06/30",
+      "provider_id": "gamapay",
+      "title_before": "【玩樂大聯盟】即日起至06/30前，餘六大指定通路消費享１０％ 回饋 💗",
+      "title": "【玩樂大聯盟】即日起至06/30前，餘六大指定通路消費享１０％ 回饋 💗",
+      "url": "https://www.gamapay.com.tw/news.html?id=2666",
+      "source_url": "https://www.gamapay.com.tw/news.html?id=2666",
+      "outcome": "expired_verified",
+      "reason": "官方明確截止文字：2025-06-30；截止日不再誤作開始日，不推定缺少的開始日。",
+      "start_date": null,
+      "end_date": "2025-06-30",
+      "quota_status": "not_marked_full",
+      "fetched_at": "2026-12-05T13:51:32.534214+08:00",
+      "content_hash": "acff5435f3dceb9deb71eae38890ee129a2056b2fb0b2debeb2762cd3bfb3ef2",
+      "evidence": []
+    },
+    {
+      "date_evidence_excerpt": "即日起~2025/07/31",
+      "provider_id": "gamapay",
+      "title_before": "【玩樂大聯盟】即日起至07/31前，六大指定玩樂通路消費享１０％ 回饋 🥰",
+      "title": "【玩樂大聯盟】即日起至07/31前，六大指定玩樂通路消費享１０％ 回饋 🥰",
+      "url": "https://www.gamapay.com.tw/news.html?id=4765",
+      "source_url": "https://www.gamapay.com.tw/news.html?id=4765",
+      "outcome": "expired_verified",
+      "reason": "官方明確截止文字：2025-07-31；截止日不再誤作開始日，不推定缺少的開始日。",
+      "start_date": null,
+      "end_date": "2025-07-31",
+      "quota_status": "not_marked_full",
+      "fetched_at": "2026-12-05T13:51:32.534214+08:00",
+      "content_hash": "df33f78b8be24cb19d1ceec9f95ab83d39316abab379393fe5cf6df950277e9c",
+      "evidence": []
+    },
+    {
+      "date_evidence_excerpt": "即日起 – 2025/9/14 (日) 23:59",
+      "provider_id": "piwallet",
+      "title_before": "中元普渡👻呷霸派對🍬 指定超市超商💰 Pi 拍錢包消費最高贈5%❗️",
+      "title": "中元普渡👻呷霸派對🍬 指定超市超商💰 Pi 拍錢包消費最高贈5%❗️",
+      "url": "https://web.piapp.com.tw/ghostmonth-202508/",
+      "source_url": "https://web.piapp.com.tw/ghostmonth-202508/",
+      "outcome": "expired_verified",
+      "reason": "官方明確截止文字：2025-09-14；截止日不再誤作開始日，不推定缺少的開始日。",
+      "start_date": null,
+      "end_date": "2025-09-14",
+      "quota_status": "not_marked_full",
+      "fetched_at": "2026-12-05T13:51:32.534214+08:00",
+      "content_hash": "876af95013cfe0dfda682162d11a9e1cbced862e51822848799cc18e941a1dd9",
+      "evidence": []
+    },
+    {
+      "date_evidence_excerpt": "即日起~2025/09/30",
+      "provider_id": "gamapay",
+      "title_before": " 【玩樂大聯盟】即日起至09/30前，六大指定玩樂通路消費享１０％ 回饋！想去哪就去哪！😎",
+      "title": " 【玩樂大聯盟】即日起至09/30前，六大指定玩樂通路消費享１０％ 回饋！想去哪就去哪！😎",
+      "url": "https://www.gamapay.com.tw/news.html?id=4810",
+      "source_url": "https://www.gamapay.com.tw/news.html?id=4810",
+      "outcome": "expired_verified",
+      "reason": "官方明確截止文字：2025-09-30；截止日不再誤作開始日，不推定缺少的開始日。",
+      "start_date": null,
+      "end_date": "2025-09-30",
+      "quota_status": "not_marked_full",
+      "fetched_at": "2026-12-05T13:51:32.534214+08:00",
+      "content_hash": "3bab650c41c0aa52877fc23204ce2c6590950f7ff3a475cdae9169e06f751c9a",
+      "evidence": []
+    },
+    {
+      "date_evidence_excerpt": "即日起~2025/09/30",
+      "provider_id": "gamapay",
+      "title_before": "【玩樂大聯盟】即日起至09/30前，六大指定玩樂通路消費享１０％ 回饋！開心又划算🥰",
+      "title": "【玩樂大聯盟】即日起至09/30前，六大指定玩樂通路消費享１０％ 回饋！開心又划算🥰",
+      "url": "https://www.gamapay.com.tw/news.html?id=4786",
+      "source_url": "https://www.gamapay.com.tw/news.html?id=4786",
+      "outcome": "expired_verified",
+      "reason": "官方明確截止文字：2025-09-30；截止日不再誤作開始日，不推定缺少的開始日。",
+      "start_date": null,
+      "end_date": "2025-09-30",
+      "quota_status": "not_marked_full",
+      "fetched_at": "2026-12-05T13:51:32.534214+08:00",
+      "content_hash": "312396f37779c2c78bee1636f45787b25e9d7f17b9d496ef12455a90e870603f",
+      "evidence": []
+    },
+    {
+      "date_evidence_excerpt": "",
+      "provider_id": "icashpay",
+      "title_before": "2026 icash Pay 會員專屬優惠",
+      "title": "2026 icash Pay 會員專屬優惠",
+      "url": "https://www.icashpay.com.tw/event/memberbenefits/",
+      "source_url": "https://www.icashpay.com.tw/event/memberbenefits/",
+      "outcome": "review_required",
+      "reason": "本頁彙整多項銀行、通路或會員優惠，各有不同期間與資格；頁面單一日期不能代表全部子優惠有效，須逐項核對主辦辦法及名額。",
+      "start_date": "2026-07-01",
+      "end_date": "2026-12-31",
+      "quota_status": "not_marked_full",
+      "fetched_at": "2026-12-05T13:51:32.534214+08:00",
+      "content_hash": "3be41a470d1023bbcd3f964645f8a00ce8723797e90c8d0953e40c9572e0fe09",
+      "evidence": []
+    },
+    {
+      "date_evidence_excerpt": "",
+      "provider_id": "icashpay",
+      "title_before": "icash Pay 最新優惠",
+      "title": "icash Pay 最新優惠",
+      "url": "https://www.icashpay.com.tw/advertMessage/view/id/2481",
+      "source_url": "https://www.icashpay.com.tw/advertMessage/view/id/2481",
+      "outcome": "review_required",
+      "reason": "本頁彙整多項銀行、通路或會員優惠，各有不同期間與資格；頁面單一日期不能代表全部子優惠有效，須逐項核對主辦辦法及名額。",
+      "start_date": "2026-09-01",
+      "end_date": "2026-12-31",
+      "quota_status": "not_marked_full",
+      "fetched_at": "2026-12-05T13:51:32.534214+08:00",
+      "content_hash": "99f58d14562f4fd9222ba644e50523d74c4f63fdfb830c9ad1d27d54feb8814b",
+      "evidence": []
+    },
+    {
+      "date_evidence_excerpt": "",
+      "provider_id": "pluspay",
+      "title_before": "回饋攻略",
+      "title": "回饋攻略",
+      "url": "https://www.pluspay.com.tw/Content/Event/PayPay.html",
+      "source_url": "https://www.pluspay.com.tw/Content/Event/PayPay.html",
+      "outcome": "review_required",
+      "reason": "本頁彙整多項銀行、通路或會員優惠，各有不同期間與資格；頁面單一日期不能代表全部子優惠有效，須逐項核對主辦辦法及名額。",
+      "start_date": "2026-10-01",
+      "end_date": "2026-12-31",
+      "quota_status": "not_marked_full",
+      "fetched_at": "2026-12-05T13:51:32.534214+08:00",
+      "content_hash": "b1ef5a203c3d154dad5e7e1d200c34e22420be6ce837f973f8fee1a65dac13eb",
+      "evidence": []
+    },
+    {
+      "date_evidence_excerpt": "",
+      "provider_id": "jkopay",
+      "title_before": "週四街口電商日 最高享18%回饋",
+      "title": "週四街口電商日 最高享18%回饋",
+      "url": "https://mkt.jkopay.com/zh-TW/campaign/jkoecommerce",
+      "source_url": "https://mkt.jkopay.com/zh-TW/campaign/jkoecommerce",
+      "outcome": "resolved",
+      "reason": "已從官方公開主活動說明確認完整期間並重新擷取條件；App個人資格及剩餘名額仍另看狀態。",
+      "start_date": "2026-10-01",
+      "end_date": "2026-12-31",
+      "quota_status": "unknown_app_only",
+      "fetched_at": "2026-12-05T13:51:32.534214+08:00",
+      "content_hash": "338e512648aa6fa5929a00ee397e3222c3ea6cbd4c4c981769d2ade5b0d01fdd",
+      "evidence": [
+        {
+          "content_hash": "338e512648aa6fa5929a00ee397e3222c3ea6cbd4c4c981769d2ade5b0d01fdd",
+          "excerpt": "(額滿時間不等於公告時間，依系統判定為主，請且需開啟街口 App 以利查看回饋滿額通知)",
+          "kind": "activity_page",
+          "observed_at": "2026-12-05T13:51:32.534214+08:00",
+          "source_url": "https://mkt.jkopay.com/zh-TW/campaign/jkoecommerce"
+        }
+      ]
+    },
+    {
+      "date_evidence_excerpt": "",
+      "provider_id": "jkopay",
+      "title_before": "2026/10/6",
+      "title": "2026/10/6 - 12/31 街口支付繳費享最高 12% 回饋",
+      "url": "https://mkt.jkopay.com/zh-TW/campaign/jkopayebill",
+      "source_url": "https://mkt.jkopay.com/zh-TW/campaign/jkopayebill",
+      "outcome": "resolved",
+      "reason": "已從官方公開主活動說明確認完整期間並重新擷取條件；App個人資格及剩餘名額仍另看狀態。",
+      "start_date": "2026-10-06",
+      "end_date": "2026-12-31",
+      "quota_status": "not_marked_full",
+      "fetched_at": "2026-12-05T13:51:32.534214+08:00",
+      "content_hash": "d3dfef19731ae1a9f913e8a00d7e18092aa90219ff43791859b3f7200bd37a0b",
+      "evidence": []
+    },
+    {
+      "date_evidence_excerpt": "",
+      "provider_id": "jkopay",
+      "title_before": "街口支付 -12月銀行優惠",
+      "title": "街口支付 -12月銀行優惠",
+      "url": "https://mkt.jkopay.com/zh-TW/campaign/finance",
+      "source_url": "https://mkt.jkopay.com/zh-TW/campaign/finance",
+      "outcome": "review_required",
+      "reason": "本頁彙整多項銀行、通路或會員優惠，各有不同期間與資格；頁面單一日期不能代表全部子優惠有效，須逐項核對主辦辦法及名額。",
+      "start_date": "2026-10-16",
+      "end_date": "2026-12-31",
+      "quota_status": "not_marked_full",
+      "fetched_at": "2026-12-05T13:51:32.534214+08:00",
+      "content_hash": "b3658446f5a3febba885d45162a83be89476a41a0aab5257c57d6328fbb7ebbf",
+      "evidence": []
+    },
+    {
+      "date_evidence_excerpt": "",
+      "provider_id": "famipay",
+      "title_before": "My FamiPay支付優惠",
+      "title": "My FamiPay支付優惠（卡片連向Fami錢包服務條款）",
+      "url": "https://www.family.com.tw/Marketing/zh/Event?monitor_card=aa84d5086da468f7#04",
+      "source_url": "https://nevent.family.com.tw/famiwallet/",
+      "outcome": "service_reference",
+      "reason": "原官方活動卡片連到Fami錢包服務條款，並非My FamiPay限期回饋活動；不列入優惠及待複核數。",
+      "start_date": null,
+      "end_date": null,
+      "quota_status": "unknown",
+      "fetched_at": "2026-12-05T13:51:32.534214+08:00",
+      "content_hash": "23ea52d539cf79e10e7f977b427a58ca5b612e1fbb247baf66a7d369038daa7c",
+      "evidence": [
+        {
+          "content_hash": "23ea52d539cf79e10e7f977b427a58ca5b612e1fbb247baf66a7d369038daa7c",
+          "excerpt": "Fami錢包告知事項；儲值、退儲與使用規則",
+          "kind": "official_service_reference",
+          "observed_at": "2026-12-05T13:51:32.534214+08:00",
+          "source_url": "https://nevent.family.com.tw/famiwallet/"
+        }
+      ]
+    },
+    {
+      "date_evidence_excerpt": "",
+      "provider_id": "piwallet",
+      "title_before": "Pi 拍享券",
+      "title": "Pi 拍享券",
+      "url": "https://web.piapp.com.tw/pi-tickets-event202510-1/",
+      "source_url": "https://web.piapp.com.tw/pi-tickets-event202510-1/",
+      "outcome": "review_required",
+      "reason": "官方文章明載2025百貨周年慶，但未提供可驗證的完整起訖；不以網址月份推定截止，亦不當作2026年已驗證優惠。",
+      "start_date": null,
+      "end_date": null,
+      "quota_status": "not_marked_full",
+      "fetched_at": "2026-12-05T13:51:32.534214+08:00",
+      "content_hash": "c1dec88aa0b4fee8b16b8e9a791462177795bf0c703d90a5cec8ddeb35a11b7a",
+      "evidence": []
+    },
+    {
+      "date_evidence_excerpt": "",
+      "provider_id": "icashpay",
+      "title_before": "500甜市集Xicash Pay綁定uniopen 聯名卡大回饋",
+      "title": "500甜市集Xicash Pay綁定uniopen 聯名卡大回饋",
+      "url": "https://www.icashpay.com.tw/advertMessage/view/id/2449",
+      "source_url": "https://www.icashpay.com.tw/advertMessage/view/id/2449",
+      "outcome": "review_required",
+      "reason": "公開文字未提供可驗證的完整活動起訖；圖片與外連辦法尚未完成證據核對，不推定沒有活動或已過期。",
+      "start_date": null,
+      "end_date": null,
+      "quota_status": "not_marked_full",
+      "fetched_at": "2026-12-05T13:51:32.534214+08:00",
+      "content_hash": "2c7be405f8bef83562a1ae8b80e74a0eea8c57ffa61137c60dade9822efe90b8",
+      "evidence": []
+    },
+    {
+      "date_evidence_excerpt": "",
+      "provider_id": "icashpay",
+      "title_before": "TWQR全台好店尋寶趣! icash Pay最高贈80點",
+      "title": "TWQR全台好店尋寶趣! icash Pay最高贈80點",
+      "url": "https://www.icashpay.com.tw/advertMessage/view/id/2350",
+      "source_url": "https://www.icashpay.com.tw/advertMessage/view/id/2350",
+      "outcome": "review_required",
+      "reason": "公開文字未提供可驗證的完整活動起訖；圖片與外連辦法尚未完成證據核對，不推定沒有活動或已過期。",
+      "start_date": null,
+      "end_date": null,
+      "quota_status": "not_marked_full",
+      "fetched_at": "2026-12-05T13:51:32.534214+08:00",
+      "content_hash": "f8b721290e50d65415a2a6dd2a2f2ec807f821876494653e7589e42c8f192141",
+      "evidence": []
+    },
+    {
+      "date_evidence_excerpt": "",
+      "provider_id": "icashpay",
+      "title_before": "好評再延長! TWQR全台好店尋寶趣最高贈80點",
+      "title": "好評再延長! TWQR全台好店尋寶趣最高贈80點",
+      "url": "https://www.icashpay.com.tw/advertMessage/view/id/2582",
+      "source_url": "https://www.icashpay.com.tw/advertMessage/view/id/2582",
+      "outcome": "review_required",
+      "reason": "公開文字未提供可驗證的完整活動起訖；圖片與外連辦法尚未完成證據核對，不推定沒有活動或已過期。",
+      "start_date": null,
+      "end_date": null,
+      "quota_status": "not_marked_full",
+      "fetched_at": "2026-12-05T13:51:32.534214+08:00",
+      "content_hash": "05df0f5632494233cfa7dfa5ea15f85ea6c63dc067ac6b74450b80380231a1f9",
+      "evidence": []
+    },
+    {
+      "date_evidence_excerpt": "",
+      "provider_id": "icashpay",
+      "title_before": "好評加開! TWQR全台好店尋寶趣最高贈80點",
+      "title": "好評加開! TWQR全台好店尋寶趣最高贈80點",
+      "url": "https://www.icashpay.com.tw/advertMessage/view/id/2460",
+      "source_url": "https://www.icashpay.com.tw/advertMessage/view/id/2460",
+      "outcome": "review_required",
+      "reason": "公開文字未提供可驗證的完整活動起訖；圖片與外連辦法尚未完成證據核對，不推定沒有活動或已過期。",
+      "start_date": null,
+      "end_date": null,
+      "quota_status": "not_marked_full",
+      "fetched_at": "2026-12-05T13:51:32.534214+08:00",
+      "content_hash": "a75e0709df6206244056165a53ba0af0ef3f551a3745c65dea268159699cc350",
+      "evidence": []
+    },
+    {
+      "date_evidence_excerpt": "",
+      "provider_id": "icashpay",
+      "title_before": "行動隨時取 icash Pay專屬價最好PAY",
+      "title": "行動隨時取 icash Pay專屬價最好PAY",
+      "url": "https://www.icashpay.com.tw/advertMessage/view/id/2410",
+      "source_url": "https://www.icashpay.com.tw/advertMessage/view/id/2410",
+      "outcome": "review_required",
+      "reason": "公開文字未提供可驗證的完整活動起訖；圖片與外連辦法尚未完成證據核對，不推定沒有活動或已過期。",
+      "start_date": null,
+      "end_date": null,
+      "quota_status": "not_marked_full",
+      "fetched_at": "2026-12-05T13:51:32.534214+08:00",
+      "content_hash": "8196de6b6538cedc975ce120c5129157ad8911816e26af55a7f9ce9785ccac48",
+      "evidence": []
+    },
+    {
+      "date_evidence_excerpt": "",
+      "provider_id": "ipassmoney",
+      "title_before": "【iPASS MONEY】連結銀行帳戶／信用卡享優惠！",
+      "title": "【iPASS MONEY】連結銀行帳戶／信用卡享優惠！",
+      "url": "https://www.i-pass.com.tw/Preferential/Detail/GI2TSNQHW7ZKA64RZbVj",
+      "source_url": "https://www.i-pass.com.tw/Preferential/Detail/GI2TSNQHW7ZKA64RZbVj",
+      "outcome": "review_required",
+      "reason": "本頁彙整多項銀行、通路或會員優惠，各有不同期間與資格；頁面單一日期不能代表全部子優惠有效，須逐項核對主辦辦法及名額。",
+      "start_date": null,
+      "end_date": "2026-12-31",
+      "quota_status": "partial_sold_out",
+      "fetched_at": "2026-12-05T13:51:32.534214+08:00",
+      "content_hash": "e6339ab0af556ebdbfc321a741205b19237c29c0cadc06102771ba9f6cef49fe",
+      "evidence": [
+        {
+          "content_hash": "2ee238dc412f84ec105b92f5886d67a6825d0f752bde1eadc9de997d91e637d4",
+          "excerpt": "[11月份回饋上限已於2026/11/3 17:00 額滿 ]綁定聯邦信用卡單筆消費滿 200 元，最高享 10% 回饋！",
+          "kind": "activity_page",
+          "observed_at": "2026-11-07T08:24:50.280446+08:00",
+          "source_url": "https://www.i-pass.com.tw/Preferential/Detail/GI2TSNQHW7ZKA64RZbVj"
+        },
+        {
+          "content_hash": "f4f7854428e5b0650c4f9a68c522706d87ec35dcb524ed0c711e5e665f960fa0",
+          "excerpt": "[10月份回饋上限已於2026/10/2 21:00 額滿 ]綁定聯邦信用卡單筆消費滿 200 元，最高享 10% 回饋！",
+          "kind": "activity_page",
+          "observed_at": "2026-11-02T08:07:23.590733+08:00",
+          "source_url": "https://www.i-pass.com.tw/Preferential/Detail/GI2TSNQHW7ZKA64RZbVj"
+        },
+        {
+          "content_hash": "d545cc7866ee1aad972abaf0d3ce702152541667b77fd3137f3a48f353c2588e",
+          "excerpt": "[ 7 月份回饋上限已於 2026/7/6 11:45 額滿]綁定聯邦信用卡單筆消費滿 200 元，最高享 10% 回饋！",
+          "kind": "activity_page",
+          "observed_at": "2026-08-03T08:50:43.984676+08:00",
+          "source_url": "https://www.i-pass.com.tw/Preferential/Detail/GI2TSNQHW7ZKA64RZbVj"
+        },
+        {
+          "content_hash": "8cb8dd66e8b083b019c1c1212f43298a9f19fa5cca0cdf53f05e5c37b7a016f0",
+          "excerpt": "[ 7 月份回饋上限已於 2026/7/6 11:45 額滿]綁定聯邦信用卡單筆消費滿 200 元，最高享 10% 回饋！",
+          "kind": "activity_page",
+          "observed_at": "2026-07-24T13:23:37.710177+08:00",
+          "source_url": "https://web.i-pass.com.tw/Preferential/Detail/GI2TSNQHW7ZKA64RZbVj"
+        },
+        {
+          "content_hash": "a845c199cfe1aa3c0dc06444564d5e58e342a1540bf26d2486d59100ec5e1151",
+          "excerpt": "[ 8 月份回饋上限已於 2026/8/3 16:30 額滿 ]綁定聯邦信用卡單筆消費滿 200 元，最高享 10% 回饋！",
+          "kind": "activity_page",
+          "observed_at": "2026-09-02T08:02:22.075747+08:00",
+          "source_url": "https://www.i-pass.com.tw/Preferential/Detail/GI2TSNQHW7ZKA64RZbVj"
+        },
+        {
+          "content_hash": "c63a8502a1fd8f3dc1afd06add014e520a0ea1dd6359e172cd29e301956c3cb1",
+          "excerpt": "[ 9 月份回饋上限已於 2026/9/3 12:00 額滿 ]綁定聯邦信用卡單筆消費滿 200 元，最高享 10% 回饋！",
+          "kind": "activity_page",
+          "observed_at": "2026-10-02T08:01:26.654742+08:00",
+          "source_url": "https://www.i-pass.com.tw/Preferential/Detail/GI2TSNQHW7ZKA64RZbVj"
+        },
+        {
+          "content_hash": "e6339ab0af556ebdbfc321a741205b19237c29c0cadc06102771ba9f6cef49fe",
+          "excerpt": "[ 12 月份回饋上限已於 2026/12/2 21:00 額滿 ] 綁定聯邦信用卡單筆消費滿 200 元，最高享 10% 回饋！",
+          "kind": "activity_page",
+          "observed_at": "2026-12-05T13:51:32.534214+08:00",
+          "source_url": "https://www.i-pass.com.tw/Preferential/Detail/GI2TSNQHW7ZKA64RZbVj"
+        }
+      ]
+    },
+    {
+      "date_evidence_excerpt": "",
+      "provider_id": "gamapay",
+      "title_before": "【TWQR x 橘子支付】 逛越多，即可享不同回饋！",
+      "title": "【TWQR x 橘子支付】 逛越多，即可享不同回饋！",
+      "url": "https://www.gamapay.com.tw/news.html?id=4909",
+      "source_url": "https://www.gamapay.com.tw/news.html?id=4909",
+      "outcome": "review_required",
+      "reason": "公開文字未提供可驗證的完整活動起訖；圖片與外連辦法尚未完成證據核對，不推定沒有活動或已過期。",
+      "start_date": null,
+      "end_date": null,
+      "quota_status": "not_marked_full",
+      "fetched_at": "2026-12-05T13:51:32.534214+08:00",
+      "content_hash": "69881a08fda4fd26404e063656642057444c6b494fdd6879a6a0c463da4fc976",
+      "evidence": []
+    },
+    {
+      "date_evidence_excerpt": "即日起～ 2025/1/31",
+      "provider_id": "gamapay",
+      "title_before": "【永豐金證券】2025/1/31前，永豐金開戶獨家好禮一次給🎁 最高價值$2288",
+      "title": "【永豐金證券】2025/1/31前，永豐金開戶獨家好禮一次給🎁 最高價值$2288",
+      "url": "https://www.gamapay.com.tw/news.html?id=1639",
+      "source_url": "https://www.gamapay.com.tw/news.html?id=1639",
+      "outcome": "expired_verified",
+      "reason": "官方明確截止文字：2025-01-31；截止日不再誤作開始日，不推定缺少的開始日。",
+      "start_date": null,
+      "end_date": "2025-01-31",
+      "quota_status": "not_marked_full",
+      "fetched_at": "2026-12-05T13:51:32.534214+08:00",
+      "content_hash": "52306d5c648202469a954dc72ee49c93b20959e4b8dc4c19cf6df7e1d1a9e2a8",
+      "evidence": []
+    },
+    {
+      "date_evidence_excerpt": "",
+      "provider_id": "gamapay",
+      "title_before": "台中「AVI無紙化綁定自動扣繳」活動 ",
+      "title": "台中「AVI無紙化綁定自動扣繳」活動 ",
+      "url": "https://www.gamapay.com.tw/news.html?id=4936",
+      "source_url": "https://www.gamapay.com.tw/news.html?id=4936",
+      "outcome": "review_required",
+      "reason": "公開文字未提供可驗證的完整活動起訖；圖片與外連辦法尚未完成證據核對，不推定沒有活動或已過期。",
+      "start_date": null,
+      "end_date": null,
+      "quota_status": "not_marked_full",
+      "fetched_at": "2026-12-05T13:51:32.534214+08:00",
+      "content_hash": "93467e5a9f1303bf0d3f0402339839d47d13d0d20ecffe12631b4946bac0cfe8",
+      "evidence": []
+    },
+    {
+      "date_evidence_excerpt": "",
+      "provider_id": "gamapay",
+      "title_before": "📢 台中市 | 智慧停車無紙化，綁定橘子支付繳費享6折優惠 🚗 ",
+      "title": "📢 台中市 | 智慧停車無紙化，綁定橘子支付繳費享6折優惠 🚗 ",
+      "url": "https://www.gamapay.com.tw/news.html?id=4977",
+      "source_url": "https://www.gamapay.com.tw/news.html?id=4977",
+      "outcome": "review_required",
+      "reason": "公開文字未提供可驗證的完整活動起訖；圖片與外連辦法尚未完成證據核對，不推定沒有活動或已過期。",
+      "start_date": null,
+      "end_date": null,
+      "quota_status": "not_marked_full",
+      "fetched_at": "2026-12-05T13:51:32.534214+08:00",
+      "content_hash": "3bd20042c27293736eae575dd61223ca1a6bb8c15e3764021b2a7344beb15fce",
+      "evidence": []
+    },
+    {
+      "date_evidence_excerpt": "",
+      "provider_id": "jkopay",
+      "title_before": "線上點燈祈福保平安",
+      "title": "線上點燈祈福保平安",
+      "url": "https://mkt.jkopay.com/zh-TW/event/temple",
+      "source_url": "https://mkt.jkopay.com/zh-TW/event/temple",
+      "outcome": "review_required",
+      "reason": "公開文字未提供可驗證的完整活動起訖；圖片與外連辦法尚未完成證據核對，不推定沒有活動或已過期。",
+      "start_date": null,
+      "end_date": null,
+      "quota_status": "not_marked_full",
+      "fetched_at": "2026-12-05T13:51:32.534214+08:00",
+      "content_hash": "e4ee0ff9e3bae25746d6d210ce00de91627d9acac01dcaed1bad0e05c8aefc8f",
+      "evidence": []
+    },
+    {
+      "date_evidence_excerpt": "",
+      "provider_id": "jkopay",
+      "title_before": "街口支付捐款專區",
+      "title": "街口支付捐款專區",
+      "url": "https://mkt.jkopay.com/zh-TW/event/jkopay-donation",
+      "source_url": "https://mkt.jkopay.com/zh-TW/event/jkopay-donation",
+      "outcome": "review_required",
+      "reason": "公開文字未提供可驗證的完整活動起訖；圖片與外連辦法尚未完成證據核對，不推定沒有活動或已過期。",
+      "start_date": null,
+      "end_date": null,
+      "quota_status": "not_marked_full",
+      "fetched_at": "2026-12-05T13:51:32.534214+08:00",
+      "content_hash": "8a38b6d9087d027e9c8ac7b92a510598cbb89a7393e8518b4d259e15562ab37e",
+      "evidence": []
+    }
+  ],
+  "new_review_items": [
+    {
+      "provider_id": "jkopay",
+      "provider_name": "街口支付",
+      "title": "Shopline 全通路滿 $1,500折 $100、滿 $2,500折 $200",
+      "url": "https://mkt.jkopay.com/zh-TW/event/shopline202612",
+      "source_url": "https://mkt.jkopay.com/zh-TW/event/shopline202612",
+      "review_reasons": [
+        "活動期間只出現在一般文字，尚未確認是否為本活動或個別子優惠期間；保留待複核，未當作已驗證推薦。"
+      ],
+      "fetched_at": "2026-12-05T13:51:32.534214+08:00",
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-25"
+    },
+    {
+      "provider_id": "jkopay",
+      "provider_name": "街口支付",
+      "title": "用街口支付，Apple 服務輕鬆付！",
+      "url": "https://mkt.jkopay.com/zh-TW/campaign/appleservice",
+      "source_url": "https://mkt.jkopay.com/zh-TW/campaign/appleservice",
+      "review_reasons": [
+        "公開文字未提供可驗證的完整活動起訖；圖片與外連辦法尚未完成證據核對，不推定沒有活動或已過期。"
+      ],
+      "fetched_at": "2026-12-05T13:51:32.534214+08:00",
+      "start_date": null,
+      "end_date": null
+    }
+  ],
+  "scope_items": [
+    {
+      "provider_id": "linepaymoney",
+      "provider_name": "LINE Pay Money",
+      "source_name": "LINE Pay Money 官方入口",
+      "url": "https://pay.line.me/portal/tw-lpm",
+      "issue": "incomplete_public_campaign_catalogue",
+      "discovered_count": 0,
+      "reason": "已核對連加電子支付現行LINE Pay Money官方活動，補入乘車碼、TPASS及邀請好友三項；已截止的未成年開戶活動不列現行優惠。公開入口未提供可驗證完整性的Money專屬活動目錄，搜尋結果不能證明已涵蓋全部；個人任務進度、券況及App專屬活動仍無法公開確認，亦不以舊一卡通同名活動代替。",
+      "evidence": [
+        {
+          "label": "LINE Pay Money 官方入口",
+          "url": "https://pay.line.me/portal/tw-lpm"
+        },
+        {
+          "label": "現行連加Money官方活動：transit",
+          "url": "https://web-tw-pay.line.me/cms/event/template1.3/6e2f1143-fdd5-4a01-9583-611668f4e733"
+        },
+        {
+          "label": "現行連加Money官方活動：tpass",
+          "url": "https://web-tw-pay.line.me/cms/event/template1.3/a120d186-5e63-4e58-b654-4fbe02df9d8d"
+        },
+        {
+          "label": "現行連加Money官方活動：invite",
+          "url": "https://web-tw-pay.line.me/cms/event/template1.3/382a39bc-1649-4a86-944c-ac5161e1eba6"
+        }
+      ],
+      "reviewed_at": "2026-12-05T12:59:11.982764+08:00"
+    },
+    {
+      "provider_id": "fullpay",
+      "provider_name": "全支付／PX Pay Plus",
+      "source_name": "官方主題活動總覽與關聯圖",
+      "url": "https://marketing.pxpayplus.com/pxplus_marketing_page/100big_2026",
+      "issue": "partial_public_activity_discovery",
+      "discovered_count": 18,
+      "reason": "已讀取官方主題活動、最新消息與公開活動狀態；活動編號探索並不是官方完整目錄，因此無法證明尚未出現在公開入口或App通知的活動已全數納入。未公開的專屬活動與剩餘名額，須由業者提供完整清單或於App核對。",
+      "evidence": [
+        {
+          "label": "全支付百大品牌活動總覽",
+          "url": "https://marketing.pxpayplus.com/pxplus_marketing_page/100big_2026"
+        },
+        {
+          "label": "全支付夏日乾杯飲料季總覽",
+          "url": "https://marketing.pxpayplus.com/pxplus_marketing_page/2026Drink"
+        },
+        {
+          "label": "全支付官網最新消息",
+          "url": "https://www.pxpayplus.com/news/%E5%85%A8%E9%83%A8/1"
+        }
+      ],
+      "reviewed_at": "2026-12-05T12:59:11.982764+08:00"
+    },
+    {
+      "provider_id": "piwallet",
+      "provider_name": "Pi 拍錢包",
+      "source_name": "官方主題活動總覽與關聯圖",
+      "url": "https://web.piapp.com.tw/events/",
+      "issue": "partial_public_activity_discovery",
+      "discovered_count": 87,
+      "reason": "官方活動與公告文章清單已逐頁讀到終頁；能確認的是公開文章範圍，不能據此保證App限定券、個別會員優惠或未刊登文章的活動已全數涵蓋。未公開名額仍需查App。",
+      "evidence": [
+        {
+          "label": "Pi 拍錢包官方活動文章 API",
+          "url": "https://web.piapp.com.tw/events/"
+        },
+        {
+          "label": "Pi 拍錢包官方公告 API",
+          "url": "https://web.piapp.com.tw/"
+        }
+      ],
+      "reviewed_at": "2026-12-05T12:59:11.982764+08:00"
+    },
+    {
+      "provider_id": "pxpay",
+      "provider_name": "PX Pay",
+      "source_name": "官方主題活動總覽與關聯圖",
+      "url": "https://www.pxmart.com.tw/campaign/pxpay-card",
+      "issue": "partial_public_activity_discovery",
+      "discovered_count": 2,
+      "reason": "官方頁面混合PX Pay與信用卡活動，本網站僅納入明確標示PX Pay的卡片，另查官方銀行福利點名額。其他付款工具不混列；App專屬券及未出現在已驗證入口的合作活動，無法公開確認完整性。",
+      "evidence": [
+        {
+          "label": "全聯 PX Pay 官方活動卡",
+          "url": "https://www.pxmart.com.tw/campaign/pxpay-card"
+        },
+        {
+          "label": "PX Pay 指定銀行福利點即時名額",
+          "url": "https://cardpoint.pxmartevent.com.tw/"
+        }
+      ],
+      "reviewed_at": "2026-12-05T12:59:11.982764+08:00"
+    },
+    {
+      "provider_id": "famipay",
+      "provider_name": "My FamiPay",
+      "source_name": "官方主題活動總覽與關聯圖",
+      "url": "https://www.family.com.tw/Marketing/zh/Event",
+      "issue": "partial_public_activity_discovery",
+      "discovered_count": 1,
+      "reason": "全家公開卡片雖標示My FamiPay支付優惠，實際連結為Fami錢包服務條款，已改列服務參考，不當作限期優惠或待複核活動。此入口無法證明已涵蓋My FamiPay全部銀行活動、App專屬券與個人登記狀況；需取得明確活動辦法後才能納入。",
+      "evidence": [
+        {
+          "label": "全家官方 FamiPay 活動卡",
+          "url": "https://www.family.com.tw/Marketing/zh/Event"
+        },
+        {
+          "label": "卡片實際連結：Fami錢包服務條款",
+          "url": "https://nevent.family.com.tw/famiwallet/"
+        }
+      ],
+      "reviewed_at": "2026-12-05T13:38:01.420340+08:00"
+    },
+    {
+      "provider_id": "openwallet",
+      "provider_name": "OPEN錢包",
+      "source_name": "官方主題活動總覽與關聯圖",
+      "url": "https://www.7-11.com.tw/service/Pay.aspx/1000",
+      "issue": "partial_public_activity_discovery",
+      "discovered_count": 7,
+      "reason": "已按銀行與月份讀取7-ELEVEN官方OPEN錢包優惠表；此表代表7-ELEVEN通路，不是所有OPEN錢包場景或App優惠的完整目錄。未公告額滿的銀行，也不能據此保證仍有名額。",
+      "evidence": [
+        {
+          "label": "7-ELEVEN 官方支付服務入口",
+          "url": "https://www.7-11.com.tw/service/Pay.aspx/1000"
+        }
+      ],
+      "reviewed_at": "2026-12-05T12:59:11.982764+08:00"
+    },
+    {
+      "provider_id": "pluspay",
+      "provider_name": "全盈+PAY",
+      "source_name": "官方主題活動總覽與關聯圖",
+      "url": "https://www.pluspay.com.tw/News/activity",
+      "issue": "partial_public_activity_discovery",
+      "discovered_count": 2517,
+      "reason": "官方公告已完整讀取，贈獎派發或歷史公告不當成現行優惠。舊動態活動總覽目前只取得網頁應用程式外殼；本輪未找到可驗證的完整App活動及專屬券目錄，因此不宣稱活動全數涵蓋。",
+      "evidence": [
+        {
+          "label": "全盈+PAY 官方完整公告 API",
+          "url": "https://www.pluspay.com.tw/News/activity"
+        }
+      ],
+      "reviewed_at": "2026-12-05T12:59:11.982764+08:00"
+    },
+    {
+      "provider_id": "linepaymoney",
+      "provider_name": "LINE Pay Money",
+      "source_name": "官方主題活動總覽與關聯圖",
+      "url": "https://pay.line.me/portal/tw-lpm",
+      "issue": "partial_public_activity_discovery",
+      "discovered_count": 0,
+      "reason": "已核對連加電子支付現行LINE Pay Money官方活動，補入乘車碼、TPASS及邀請好友三項；已截止的未成年開戶活動不列現行優惠。公開入口未提供可驗證完整性的Money專屬活動目錄，搜尋結果不能證明已涵蓋全部；個人任務進度、券況及App專屬活動仍無法公開確認，亦不以舊一卡通同名活動代替。",
+      "evidence": [
+        {
+          "label": "LINE Pay Money 官方入口",
+          "url": "https://pay.line.me/portal/tw-lpm"
+        },
+        {
+          "label": "現行連加Money官方活動：transit",
+          "url": "https://web-tw-pay.line.me/cms/event/template1.3/6e2f1143-fdd5-4a01-9583-611668f4e733"
+        },
+        {
+          "label": "現行連加Money官方活動：tpass",
+          "url": "https://web-tw-pay.line.me/cms/event/template1.3/a120d186-5e63-4e58-b654-4fbe02df9d8d"
+        },
+        {
+          "label": "現行連加Money官方活動：invite",
+          "url": "https://web-tw-pay.line.me/cms/event/template1.3/382a39bc-1649-4a86-944c-ac5161e1eba6"
+        }
+      ],
+      "reviewed_at": "2026-12-05T12:59:11.982764+08:00"
+    }
+  ],
+  "new_official_page_budget": {
+    "used": 12,
+    "limit": 12,
+    "note": "新增補查頁面額度；既有監測來源與34項定向重讀另行計數。"
+  },
+  "scope_note": "仍待公開圖片、外連與個人App資訊補證；不把擷取未確認當成沒有活動。"
+}

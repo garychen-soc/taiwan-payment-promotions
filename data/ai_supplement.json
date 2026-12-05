@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-05T13:17:47.200588+08:00",
-  "headline": "已確認台灣Pay舊活動下架、補齊歐付寶短連結並新增三項LINE Pay Money活動；公開與App範圍限制仍明列。",
+  "generated_at": "2026-12-05T14:00:40.052017+08:00",
+  "headline": "已逐項覆核34項：14項過期、2項修正、1項服務入口；其餘待複核與公開範圍限制均附原因。",
   "highlights": [
     {
       "kind": "official_activity",
@@ -26,22 +26,6 @@
       "title": "街口康是美：12/7起滿666折66",
       "summary": "領券至12/13，用券限12/7–12/13康是美適用實體門市；先領街口券，單筆滿666元折66元，每人限用1次、先折先贏。另有需登記的7%街口幣及指定付款加碼，須分別符合規則；抽OPENPOINT為抽獎，不是保證回饋。",
       "url": "https://mkt.jkopay.com/zh-TW/event/cosmed202612"
-    },
-    {
-      "kind": "official_activity",
-      "provider_id": "easywallet",
-      "provider_name": "悠遊付",
-      "title": "捷安特試乘：12/7起領200元悠遊付券",
-      "summary": "12/7–12/31至活動指定門市預約並完成試乘，由門市協助掃碼領200元券；每會員限1張、總限量500張。限券載指定門市悠遊付單筆滿1,500元使用，付款後D+7回饋；領券不保證有額度，剩餘名額及券況公開無法確認，請查領券頁與App。",
-      "url": "https://easywallet.easycard.com.tw/benefit/content?id=1795415019"
-    },
-    {
-      "kind": "official_activity",
-      "provider_id": "easywallet",
-      "provider_name": "悠遊付",
-      "title": "悠遊付電商：先領券，12/11滿5000回饋500",
-      "summary": "12/1–12/11領取500元券，每會員限1張；僅12/11指定電商悠遊付單筆滿5,000元可用。依用券交易排序限200份，領券不保證回饋，付款前查領券頁及App券況；官方尚無明確額滿公告，不把限量規則當成已額滿。",
-      "url": "https://easywallet.easycard.com.tw/benefit/content?id=1794211341"
     },
     {
       "kind": "official_activity",

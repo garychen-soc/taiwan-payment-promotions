@@ -10,6 +10,7 @@ DATE_LABELS = (
     "活動期間",
     "活動時間",
     "活動日期",
+    "活動期限",
     "優惠期間",
     "優惠時間",
     "適用期間",
@@ -147,6 +148,14 @@ def parse_date_range(text: str) -> DateRange:
     # deadline mentioned earlier. Official pages often put a completion date
     # before the actual campaign range in the same paragraph.
     for confidence, window in windows:
+        # Main labeled campaign ranges outrank a child offer's deadline. The
+        # unlabeled fallback may use an explicit from-now-until deadline.
+        if confidence == "low":
+            deadline = re.search(r"即日起\s*(?:起至|至|到|[-–—~～])\s*(20\d{2}[./年-]\s*\d{1,2}[./月-]\s*\d{1,2}日?)", text)
+            if deadline:
+                end = _single_date(deadline[1])
+                if end:
+                    return DateRange(None, end, "high", deadline[0])
         parsed = _western_range(window) or _roc_range(window)
         if parsed and parsed[0] and parsed[1]:
             return DateRange(parsed[0], parsed[1], confidence if parsed[0] <= parsed[1] else "none", window[:260])

@@ -576,6 +576,7 @@ def build(report_path: Path, output_dir: Path, supplement_path: Path) -> Path:
                 "public_status_coverage": public_status_state,
                 "coverage_note": coverage_note,
                 "coverage_review": coverage_item.get("coverage_review", provider.get("coverage_review", {})),
+                "reference_pages": [a for a in report.get("reference_pages", []) if a["provider_id"] == provider_id],
             }
         )
     providers = sorted(
@@ -590,6 +591,7 @@ def build(report_path: Path, output_dir: Path, supplement_path: Path) -> Path:
         "headline": str(supplement.get("headline") or "今天值得留意的支付優惠"),
         "summary": report.get("summary", {}),
         "withdrawn_activities": report.get("withdrawn_activities", []),
+        "reference_pages": report.get("reference_pages", []),
         "source_health": source_health,
         "providers": providers,
         "provider_coverage": provider_coverage,

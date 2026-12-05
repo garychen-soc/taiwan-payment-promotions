@@ -17,6 +17,7 @@ from .dates import DateRange, drop_implausible_dates, lifecycle_for, parse_date_
 from .fetch import FetchResult, canonical_url, fetch_url, is_allowed_url, post_json_url, post_form_url, resolve_official_redirect
 from .html_extract import parse_html
 from .models import Activity, Evidence, RunResult, SourceAttempt
+from .official_review import jko_public_document, title_deadline, review_reason
 from .status import analyze_quota, match_announcement
 from .catalogues import query_page, jko_announcements, openwallet_rows, is_award_notice, is_payment_service_notice, linepaymoney_document
 
@@ -465,49 +466,7 @@ class Crawler:
 
     @staticmethod
     def _jkopay_document(result: FetchResult) -> Document:
-        document = parse_document(result)
-        source_html = parse_html(result.text, result.final_url)
-        decoded_chunks: list[str] = []
-        for match in re.finditer(
-            r'self\.__next_f\.push\(\[1,("(?:\\.|[^"\\])*")\]\)',
-            result.text,
-        ):
-            try:
-                decoded = json.loads(match.group(1))
-            except (TypeError, ValueError):
-                continue
-            if isinstance(decoded, str):
-                decoded_chunks.append(decoded)
-        decoded_html = "\n".join(decoded_chunks)
-        parsed = parse_html(decoded_html, result.final_url) if decoded_html else None
-        description_match = re.search(
-            r'<meta\s+name=["\']description["\']\s+content=["\']([^"\']*)["\']',
-            result.text,
-            re.I,
-        )
-        description = html.unescape(description_match.group(1)).strip() if description_match else ""
-        text = "\n".join(
-            value
-            for value in (
-                description,
-                parsed.text if parsed else "",
-                document.text,
-            )
-            if value
-        )
-        links = list(document.links)
-        if parsed:
-            links.extend(parsed.links)
-        return Document(
-            url=result.final_url,
-            # JkoPay commonly starts promotion titles with a date range such as
-            # "2026/7/1 - 9/30 ...". The generic title cleanup treats " - "
-            # as a site-name separator, so preserve the official metadata.
-            title=source_html.title or document.title,
-            text=text,
-            links=links,
-            content_hash=result.content_hash,
-        )
+        return jko_public_document(result)
 
     @staticmethod
     def _official_metadata_document(document: Document, task: Task) -> Document:
@@ -1989,7 +1948,25 @@ class Crawler:
                 content_hash=document.content_hash, evidence=[Evidence(document.url,
                     "TF0200：該優惠活動已下架", collected.fetched_at, kind="official_availability",
                     content_hash=document.content_hash)])
+        if task.adapter == "famipay_service_reference":
+            if "Fami錢包告知事項" not in document.text:
+                raise ValueError("Official Fami wallet service terms are missing")
+            return Activity(task.provider["id"], task.provider["name"], task.title_hint or document.title,
+                task.display_url, task.fetch_url, external_id=task.external_id, lifecycle="reference",
+                quota_status="unknown", quota_evidence_complete=False, record_kind="service_reference",
+                conditions_summary="原官方活動卡片連到Fami錢包服務條款，並非My FamiPay限期回饋活動；不列入優惠及待複核數。",
+                review_reasons=["服務入口已公開確認，沒有可據以列為限期優惠的活動辦法。"],
+                fetched_at=collected.fetched_at, content_hash=document.content_hash,
+                evidence=[Evidence(task.fetch_url, "Fami錢包告知事項；儲值、退儲與使用規則", collected.fetched_at,
+                    kind="official_service_reference", content_hash=document.content_hash)])
         date_range = parse_date_range(document.text)
+        deadline = title_deadline(task.title_hint or document.title)
+        if deadline and (not date_range.end):
+            date_range = deadline
+        if task.adapter == "jkopay_detail" and isinstance(document.raw_json, dict):
+            primary = document.raw_json.get("official_primary_period")
+            if primary:
+                date_range = DateRange(date.fromisoformat(primary[0]),date.fromisoformat(primary[1]),"high","official public description")
         title_date_range = parse_date_range(f"活動期間：{task.title_hint or document.title}")
         if (
             task.adapter == "jkopay_detail"
@@ -2145,8 +2122,11 @@ class Crawler:
                 conditions_summary += " 須先同意行銷資訊提供政策；資格、邀請操作及券使用限制以官方辦法為準。"
             if "任務進度" in document.text:
                 conditions_summary += " 個人任務進度與券況請查App，公開無法確認。"
+        directory_reason = review_reason(task.provider["id"], task.display_url, document.text, date_range)
+        is_directory = directory_reason.startswith("本頁彙整")
         review_required = (
-            date_range.confidence in {"none", "low"}
+            is_directory
+            or date_range.confidence in {"none", "low"}
             or lifecycle == "unknown"
             or "monitor_review_required: true" in document.text
             or quota_status == "unknown_source_failure"
@@ -2171,6 +2151,7 @@ class Crawler:
             content_hash=document.content_hash,
             evidence=evidence,
             components=quota_components,
+            review_reasons=[review_reason(task.provider["id"], task.display_url, document.text, date_range)] if review_required else [],
         )
 
     @staticmethod

@@ -47,7 +47,7 @@ EXTENDED_CHECK_ROLES = {
 
 
 def _refresh_lifecycle(activity: Activity, now: datetime) -> None:
-    if activity.lifecycle == "withdrawn":
+    if activity.lifecycle == "withdrawn" or activity.record_kind == "service_reference":
         return
     try:
         start = date.fromisoformat(activity.start_date) if activity.start_date else None
@@ -192,8 +192,12 @@ def build_payload(
     included: list[Activity] = []
     expired_count = 0
     withdrawn = []
+    references = []
     for activity in activities:
         _refresh_lifecycle(activity, now)
+        if activity.record_kind == "service_reference":
+            references.append(activity.to_dict())
+            continue
         if activity.lifecycle == "withdrawn":
             withdrawn.append(activity.to_dict())
             continue
@@ -307,6 +311,7 @@ def build_payload(
             "included_non_expired": len(included),
             "expired_excluded": expired_count,
             "official_withdrawn_excluded": len(withdrawn),
+            "service_references_excluded": len(references),
             "active_public": len(sections["active_public"]),
             "sold_out_or_partial": len(sections["sold_out"]),
             "upcoming": len(sections["upcoming"]),
@@ -318,6 +323,7 @@ def build_payload(
         "changes": changes or [],
         "source_failures": failed,
         "withdrawn_activities": withdrawn,
+        "reference_pages": references,
         "catalogue_accounting": run.catalogue_accounting,
         "coverage_gaps": coverage_gaps,
     }

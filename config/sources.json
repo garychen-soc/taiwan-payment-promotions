@@ -184,7 +184,7 @@
         "family.com.tw"
       ],
       "public_status_scope": "partial",
-      "public_status_coverage": "已讀取全家官網中明確標示FamiPay的活動。官網也連往銀行或其他付款工具，不能一律當成FamiPay活動；銀行完整辦法、App內專屬券與登記狀況仍須分別核對，公開頁面不能保證全收。",
+      "public_status_coverage": "全家公開卡片雖標示My FamiPay支付優惠，實際連結為Fami錢包服務條款，已改列服務參考，不當作限期優惠或待複核活動。此入口無法證明已涵蓋My FamiPay全部銀行活動、App專屬券與個人登記狀況；需取得明確活動辦法後才能納入。",
       "sources": [
         {
           "name": "全家官方 FamiPay 活動卡",
@@ -195,14 +195,27 @@
           "max_links": 12
         }
       ],
-      "seeds": [],
+      "seeds": [
+        {
+          "name": "官方活動卡片實際服務用途確認",
+          "url": "https://www.family.com.tw/Marketing/zh/Event?monitor_card=aa84d5086da468f7#04",
+          "fetch_url": "https://nevent.family.com.tw/famiwallet/",
+          "external_id": "famipay-card-aa84d5086da468f7",
+          "adapter": "famipay_service_reference",
+          "title": "My FamiPay支付優惠（卡片連向Fami錢包服務條款）"
+        }
+      ],
       "coverage_review": {
-        "checked_at": "2026-12-05T12:59:11.982764+08:00",
-        "reason": "已讀取全家官網中明確標示FamiPay的活動。官網也連往銀行或其他付款工具，不能一律當成FamiPay活動；銀行完整辦法、App內專屬券與登記狀況仍須分別核對，公開頁面不能保證全收。",
+        "checked_at": "2026-12-05T13:38:01.420340+08:00",
+        "reason": "全家公開卡片雖標示My FamiPay支付優惠，實際連結為Fami錢包服務條款，已改列服務參考，不當作限期優惠或待複核活動。此入口無法證明已涵蓋My FamiPay全部銀行活動、App專屬券與個人登記狀況；需取得明確活動辦法後才能納入。",
         "evidence": [
           {
             "label": "全家官方 FamiPay 活動卡",
             "url": "https://www.family.com.tw/Marketing/zh/Event"
+          },
+          {
+            "label": "卡片實際連結：Fami錢包服務條款",
+            "url": "https://nevent.family.com.tw/famiwallet/"
           }
         ],
         "verification_kind": "official_public_entry_review",
@@ -498,7 +511,13 @@
       "seeds": [
         {
           "name": "街口支付活動頁樣本",
-          "url": "https://mkt.jkopay.com/zh-TW/campaign/jkopayebill"
+          "url": "https://mkt.jkopay.com/zh-TW/campaign/jkopayebill",
+          "adapter": "jkopay_detail"
+        },
+        {
+          "name": "歷史待複核頁重新確認",
+          "url": "https://mkt.jkopay.com/zh-TW/event/temple",
+          "adapter": "jkopay_detail"
         }
       ]
     },

@@ -548,6 +548,12 @@
       insightDetail.hidden = true;
     }
 
+    if (Array.isArray(activity.review_reasons) && activity.review_reasons.length) {
+      const note = document.createElement("p");
+      note.className = "coverage-note";
+      note.textContent = "待複核原因：" + activity.review_reasons.join("；");
+      card.append(note);
+    }
     if (conditions.length) {
       appendTextParagraphs(conditionText, conditions);
     } else {
@@ -745,6 +751,21 @@
           references.append(link, document.createTextNode("　"));
         });
         statuses.append(references);
+      }
+      if (Array.isArray(provider.reference_pages)) {
+        provider.reference_pages.forEach((reference) => {
+          const note = document.createElement("p");
+          note.className = "coverage-note";
+          note.textContent = "服務參考（不計入優惠）：" + stringValue(reference.conditions_summary) + " ";
+          const href = safeExternalUrl(reference.source_url);
+          if (href) {
+            const link = document.createElement("a");
+            link.href = href; link.textContent = "官方服務條款";
+            link.target = "_blank"; link.rel = "noopener noreferrer";
+            note.append(link);
+          }
+          statuses.append(note);
+        });
       }
       item.append(heading, statuses);
       fragment.append(item);

@@ -45,6 +45,8 @@ class Activity:
     content_hash: str = ""
     evidence: list[Evidence] = field(default_factory=list)
     components: list[dict[str, Any]] = field(default_factory=list)
+    review_reasons: list[str] = field(default_factory=list)
+    record_kind: str = "activity"
 
     def to_dict(self) -> dict[str, Any]:
         result = asdict(self)

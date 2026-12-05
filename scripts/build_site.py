@@ -575,6 +575,7 @@ def build(report_path: Path, output_dir: Path, supplement_path: Path) -> Path:
                 "extended_checks": extended_checks if isinstance(extended_checks, dict) else {},
                 "public_status_coverage": public_status_state,
                 "coverage_note": coverage_note,
+                "coverage_review": coverage_item.get("coverage_review", provider.get("coverage_review", {})),
             }
         )
     providers = sorted(
@@ -588,6 +589,7 @@ def build(report_path: Path, output_dir: Path, supplement_path: Path) -> Path:
         "timezone": str(report.get("timezone", "Asia/Taipei")),
         "headline": str(supplement.get("headline") or "今天值得留意的支付優惠"),
         "summary": report.get("summary", {}),
+        "withdrawn_activities": report.get("withdrawn_activities", []),
         "source_health": source_health,
         "providers": providers,
         "provider_coverage": provider_coverage,

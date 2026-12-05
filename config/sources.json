@@ -13,7 +13,7 @@
         "service.pxpayplus.com"
       ],
       "public_status_scope": "partial",
-      "public_status_coverage": "官網主題總覽、官方活動編號探索、活動頁公開狀態 API 與官網最新消息可擷取；編號探索仍非官方完整清單，App 小鈴鐺活動通知無公開列表，無公開額滿證據時維持 App-only 未知",
+      "public_status_coverage": "已讀取官方主題活動、最新消息與公開活動狀態；活動編號探索並不是官方完整目錄，因此無法證明尚未出現在公開入口或App通知的活動已全數納入。未公開的專屬活動與剩餘名額，須由業者提供完整清單或於App核對。",
       "sources": [
         {
           "name": "全支付百大品牌活動總覽",
@@ -63,7 +63,27 @@
           "adapter": "fullpay_detail",
           "external_id": "89"
         }
-      ]
+      ],
+      "coverage_review": {
+        "checked_at": "2026-12-05T12:59:11.982764+08:00",
+        "reason": "已讀取官方主題活動、最新消息與公開活動狀態；活動編號探索並不是官方完整目錄，因此無法證明尚未出現在公開入口或App通知的活動已全數納入。未公開的專屬活動與剩餘名額，須由業者提供完整清單或於App核對。",
+        "evidence": [
+          {
+            "label": "全支付百大品牌活動總覽",
+            "url": "https://marketing.pxpayplus.com/pxplus_marketing_page/100big_2026"
+          },
+          {
+            "label": "全支付夏日乾杯飲料季總覽",
+            "url": "https://marketing.pxpayplus.com/pxplus_marketing_page/2026Drink"
+          },
+          {
+            "label": "全支付官網最新消息",
+            "url": "https://www.pxpayplus.com/news/%E5%85%A8%E9%83%A8/1"
+          }
+        ],
+        "verification_kind": "official_public_entry_review",
+        "scope_conclusion": "public_entry_verified_not_a_guarantee_of_all_app_offers"
+      }
     },
     {
       "id": "piwallet",
@@ -72,7 +92,7 @@
         "piapp.com.tw"
       ],
       "public_status_scope": "partial",
-      "public_status_coverage": "Pi 拍錢包官方活動與公告文章；WordPress 官方 API 僅代表公開文章，非 App 內完整活動清單，維持部分覆蓋",
+      "public_status_coverage": "官方活動與公告文章清單已逐頁讀到終頁；能確認的是公開文章範圍，不能據此保證App限定券、個別會員優惠或未刊登文章的活動已全數涵蓋。未公開名額仍需查App。",
       "sources": [
         {
           "name": "Pi 拍錢包官方活動文章 API",
@@ -93,7 +113,23 @@
           "max_links": 600
         }
       ],
-      "seeds": []
+      "seeds": [],
+      "coverage_review": {
+        "checked_at": "2026-12-05T12:59:11.982764+08:00",
+        "reason": "官方活動與公告文章清單已逐頁讀到終頁；能確認的是公開文章範圍，不能據此保證App限定券、個別會員優惠或未刊登文章的活動已全數涵蓋。未公開名額仍需查App。",
+        "evidence": [
+          {
+            "label": "Pi 拍錢包官方活動文章 API",
+            "url": "https://web.piapp.com.tw/events/"
+          },
+          {
+            "label": "Pi 拍錢包官方公告 API",
+            "url": "https://web.piapp.com.tw/"
+          }
+        ],
+        "verification_kind": "official_public_entry_review",
+        "scope_conclusion": "public_entry_verified_not_a_guarantee_of_all_app_offers"
+      }
     },
     {
       "id": "pxpay",
@@ -103,7 +139,7 @@
         "pxmartevent.com.tw"
       ],
       "public_status_scope": "partial",
-      "public_status_coverage": "全聯官網僅納入明確標示「PX Pay」的活動卡，並查詢全聯官方福利點即時名額 API；其他信用卡、悠遊卡或全支付標籤不歸入 PX Pay，維持部分覆蓋",
+      "public_status_coverage": "官方頁面混合PX Pay與信用卡活動，本網站僅納入明確標示PX Pay的卡片，另查官方銀行福利點名額。其他付款工具不混列；App專屬券及未出現在已驗證入口的合作活動，無法公開確認完整性。",
       "sources": [
         {
           "name": "全聯 PX Pay 官方活動卡",
@@ -123,7 +159,23 @@
           "max_links": 4
         }
       ],
-      "seeds": []
+      "seeds": [],
+      "coverage_review": {
+        "checked_at": "2026-12-05T12:59:11.982764+08:00",
+        "reason": "官方頁面混合PX Pay與信用卡活動，本網站僅納入明確標示PX Pay的卡片，另查官方銀行福利點名額。其他付款工具不混列；App專屬券及未出現在已驗證入口的合作活動，無法公開確認完整性。",
+        "evidence": [
+          {
+            "label": "全聯 PX Pay 官方活動卡",
+            "url": "https://www.pxmart.com.tw/campaign/pxpay-card"
+          },
+          {
+            "label": "PX Pay 指定銀行福利點即時名額",
+            "url": "https://cardpoint.pxmartevent.com.tw/"
+          }
+        ],
+        "verification_kind": "official_public_entry_review",
+        "scope_conclusion": "public_entry_verified_not_a_guarantee_of_all_app_offers"
+      }
     },
     {
       "id": "famipay",
@@ -132,7 +184,7 @@
         "family.com.tw"
       ],
       "public_status_scope": "partial",
-      "public_status_coverage": "只採全家便利商店官網活動列表中標題明確含 FamiPay 的卡片；列表連往銀行或其他合作方的外部詳情不當成全家官方證據，維持部分覆蓋",
+      "public_status_coverage": "已讀取全家官網中明確標示FamiPay的活動。官網也連往銀行或其他付款工具，不能一律當成FamiPay活動；銀行完整辦法、App內專屬券與登記狀況仍須分別核對，公開頁面不能保證全收。",
       "sources": [
         {
           "name": "全家官方 FamiPay 活動卡",
@@ -143,7 +195,19 @@
           "max_links": 12
         }
       ],
-      "seeds": []
+      "seeds": [],
+      "coverage_review": {
+        "checked_at": "2026-12-05T12:59:11.982764+08:00",
+        "reason": "已讀取全家官網中明確標示FamiPay的活動。官網也連往銀行或其他付款工具，不能一律當成FamiPay活動；銀行完整辦法、App內專屬券與登記狀況仍須分別核對，公開頁面不能保證全收。",
+        "evidence": [
+          {
+            "label": "全家官方 FamiPay 活動卡",
+            "url": "https://www.family.com.tw/Marketing/zh/Event"
+          }
+        ],
+        "verification_kind": "official_public_entry_review",
+        "scope_conclusion": "public_entry_verified_not_a_guarantee_of_all_app_offers"
+      }
     },
     {
       "id": "openwallet",
@@ -152,7 +216,7 @@
         "7-11.com.tw"
       ],
       "public_status_scope": "partial",
-      "public_status_coverage": "7-ELEVEN 官方支付入口與 OPEN錢包固定活動頁；尚無已驗證的完整公開活動 API，維持部分覆蓋",
+      "public_status_coverage": "已按銀行與月份讀取7-ELEVEN官方OPEN錢包優惠表；此表代表7-ELEVEN通路，不是所有OPEN錢包場景或App優惠的完整目錄。未公告額滿的銀行，也不能據此保證仍有名額。",
       "sources": [
         {
           "name": "7-ELEVEN 官方支付服務入口",
@@ -173,7 +237,19 @@
           "url": "https://www.7-11.com.tw/openpoint_event1/19event/card.aspx",
           "title": "OPEN錢包指定銀行回饋活動"
         }
-      ]
+      ],
+      "coverage_review": {
+        "checked_at": "2026-12-05T12:59:11.982764+08:00",
+        "reason": "已按銀行與月份讀取7-ELEVEN官方OPEN錢包優惠表；此表代表7-ELEVEN通路，不是所有OPEN錢包場景或App優惠的完整目錄。未公告額滿的銀行，也不能據此保證仍有名額。",
+        "evidence": [
+          {
+            "label": "7-ELEVEN 官方支付服務入口",
+            "url": "https://www.7-11.com.tw/service/Pay.aspx/1000"
+          }
+        ],
+        "verification_kind": "official_public_entry_review",
+        "scope_conclusion": "public_entry_verified_not_a_guarantee_of_all_app_offers"
+      }
     },
     {
       "id": "easywallet",
@@ -221,7 +297,7 @@
         "taiwanpay.com.tw"
       ],
       "public_status_scope": "partial",
-      "public_status_coverage": "活動頁；依各活動規則加查主辦銀行及合作通路官方公告",
+      "public_status_coverage": "官方活動清單與詳情逐項核對；2026-12-05官方明確回覆一筆舊活動頁「已下架」，已保留證據並移出現行列表。頁面下架不代表活動到期、取消或額滿；其他活動仍依主辦銀行與合作通路辦法。",
       "sources": [
         {
           "name": "台灣 Pay 官方活動 API",
@@ -240,7 +316,19 @@
           "external_id": "01KXFV9GFDCS1EGK6MNEPD06FN",
           "title": "台灣Pay揪OK 筆筆10%回饋"
         }
-      ]
+      ],
+      "coverage_review": {
+        "checked_at": "2026-12-05T12:59:11.982764+08:00",
+        "reason": "官方活動清單與詳情逐項核對；2026-12-05官方明確回覆一筆舊活動頁「已下架」，已保留證據並移出現行列表。頁面下架不代表活動到期、取消或額滿；其他活動仍依主辦銀行與合作通路辦法。",
+        "evidence": [
+          {
+            "label": "台灣 Pay 官方活動 API",
+            "url": "https://www.taiwanpay.com.tw/tpay/v1.0.0/950/taiwanpayfapi/TF02/TF020109"
+          }
+        ],
+        "verification_kind": "official_public_entry_review",
+        "scope_conclusion": "official_resolution_verified"
+      }
     },
     {
       "id": "ipassmoney",
@@ -318,7 +406,7 @@
         "event2023.pluspay.com.tw"
       ],
       "public_status_scope": "partial",
-      "public_status_coverage": "官方公告API完整讀取活動公告，日期明確且未過期的辦法納入；舊動態活動總覽無法公開解析，App名額與未刊登公告的活動仍未確認",
+      "public_status_coverage": "官方公告已完整讀取，贈獎派發或歷史公告不當成現行優惠。舊動態活動總覽目前只取得網頁應用程式外殼；本輪未找到可驗證的完整App活動及專屬券目錄，因此不宣稱活動全數涵蓋。",
       "sources": [
         {
           "name": "全盈+PAY 官方完整公告 API",
@@ -335,7 +423,19 @@
           "name": "全盈+PAY 活動頁樣本",
           "url": "https://www.pluspay.com.tw/Content/Event/PayPay.html"
         }
-      ]
+      ],
+      "coverage_review": {
+        "checked_at": "2026-12-05T12:59:11.982764+08:00",
+        "reason": "官方公告已完整讀取，贈獎派發或歷史公告不當成現行優惠。舊動態活動總覽目前只取得網頁應用程式外殼；本輪未找到可驗證的完整App活動及專屬券目錄，因此不宣稱活動全數涵蓋。",
+        "evidence": [
+          {
+            "label": "全盈+PAY 官方完整公告 API",
+            "url": "https://www.pluspay.com.tw/News/activity"
+          }
+        ],
+        "verification_kind": "official_public_entry_review",
+        "scope_conclusion": "public_entry_verified_not_a_guarantee_of_all_app_offers"
+      }
     },
     {
       "id": "gamapay",
@@ -409,7 +509,7 @@
         "opay.tw"
       ],
       "public_status_scope": "public",
-      "public_status_coverage": "官方公告頁；活動與額滿通知採混合掃描",
+      "public_status_coverage": "官方活動短連結已逐項解析，官方活動公告會與完整歷史清單及詳情交叉核對；社群首頁另列為非活動連結，不當成缺失的活動條款。只有能確認尚未過期的辦法才列入現行優惠。",
       "sources": [
         {
           "name": "歐付寶活動入口",
@@ -433,12 +533,23 @@
           "adapter": "opay_announcement_listing"
         }
       ],
-      "seeds": [
-        {
-          "name": "歐付寶公告樣本",
-          "url": "https://www.opay.tw/announcement/DetailAnnouncement?nID=4379"
-        }
-      ]
+      "seeds": [],
+      "coverage_review": {
+        "checked_at": "2026-12-05T12:59:11.982764+08:00",
+        "reason": "官方活動短連結已逐項解析，官方活動公告會與完整歷史清單及詳情交叉核對；社群首頁另列為非活動連結，不當成缺失的活動條款。只有能確認尚未過期的辦法才列入現行優惠。",
+        "evidence": [
+          {
+            "label": "歐付寶活動入口",
+            "url": "https://www.opay.tw/Banner/Event"
+          },
+          {
+            "label": "歐付寶完整公告",
+            "url": "https://www.opay.tw/announcement/moreannouncement"
+          }
+        ],
+        "verification_kind": "official_public_entry_review",
+        "scope_conclusion": "official_resolution_verified"
+      }
     },
     {
       "id": "ezpay",
@@ -469,10 +580,11 @@
       "id": "linepaymoney",
       "name": "LINE Pay Money",
       "official_domains": [
-        "pay.line.me"
+        "pay.line.me",
+        "web-tw-pay.line.me"
       ],
       "public_status_scope": "partial",
-      "public_status_coverage": "已核對LINE Pay Money專屬官方入口；尚無可驗證的公開活動清單，不能以LINE Pay活動代替，維持公開活動與App名額未知",
+      "public_status_coverage": "已核對連加電子支付現行LINE Pay Money官方活動，補入乘車碼、TPASS及邀請好友三項；已截止的未成年開戶活動不列現行優惠。公開入口未提供可驗證完整性的Money專屬活動目錄，搜尋結果不能證明已涵蓋全部；個人任務進度、券況及App專屬活動仍無法公開確認，亦不以舊一卡通同名活動代替。",
       "sources": [
         {
           "name": "LINE Pay Money 官方入口",
@@ -488,7 +600,44 @@
           "coverage_scope": "partial"
         }
       ],
-      "seeds": []
+      "seeds": [
+        {
+          "url": "https://web-tw-pay.line.me/cms/event/template1.3/6e2f1143-fdd5-4a01-9583-611668f4e733",
+          "adapter": "linepaymoney_detail"
+        },
+        {
+          "url": "https://web-tw-pay.line.me/cms/event/template1.3/a120d186-5e63-4e58-b654-4fbe02df9d8d",
+          "adapter": "linepaymoney_detail"
+        },
+        {
+          "url": "https://web-tw-pay.line.me/cms/event/template1.3/382a39bc-1649-4a86-944c-ac5161e1eba6",
+          "adapter": "linepaymoney_detail"
+        }
+      ],
+      "coverage_review": {
+        "checked_at": "2026-12-05T12:59:11.982764+08:00",
+        "reason": "已核對連加電子支付現行LINE Pay Money官方活動，補入乘車碼、TPASS及邀請好友三項；已截止的未成年開戶活動不列現行優惠。公開入口未提供可驗證完整性的Money專屬活動目錄，搜尋結果不能證明已涵蓋全部；個人任務進度、券況及App專屬活動仍無法公開確認，亦不以舊一卡通同名活動代替。",
+        "evidence": [
+          {
+            "label": "LINE Pay Money 官方入口",
+            "url": "https://pay.line.me/portal/tw-lpm"
+          },
+          {
+            "label": "現行連加Money官方活動：transit",
+            "url": "https://web-tw-pay.line.me/cms/event/template1.3/6e2f1143-fdd5-4a01-9583-611668f4e733"
+          },
+          {
+            "label": "現行連加Money官方活動：tpass",
+            "url": "https://web-tw-pay.line.me/cms/event/template1.3/a120d186-5e63-4e58-b654-4fbe02df9d8d"
+          },
+          {
+            "label": "現行連加Money官方活動：invite",
+            "url": "https://web-tw-pay.line.me/cms/event/template1.3/382a39bc-1649-4a86-944c-ac5161e1eba6"
+          }
+        ],
+        "verification_kind": "official_public_entry_review",
+        "scope_conclusion": "public_entry_verified_not_a_guarantee_of_all_app_offers"
+      }
     }
   ]
 }

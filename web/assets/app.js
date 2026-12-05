@@ -680,7 +680,7 @@
       const providerName = document.createElement("strong");
       providerName.textContent = name;
       const providerCount = document.createElement("span");
-      providerCount.textContent = `${count} 項有效活動`;
+      providerCount.textContent = `${count} 項收錄項目`;
       heading.append(providerName, providerCount);
 
       const statuses = document.createElement("div");
@@ -730,6 +730,22 @@
         note.textContent = coverageNote;
         statuses.append(note);
       }
+      const review = provider.coverage_review;
+      if (review && Array.isArray(review.evidence)) {
+        const references = document.createElement("p");
+        references.className = "coverage-note";
+        review.evidence.forEach((source) => {
+          const href = safeExternalUrl(source.url);
+          if (!href) return;
+          const link = document.createElement("a");
+          link.href = href;
+          link.textContent = stringValue(source.label) || "官方來源";
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          references.append(link, document.createTextNode("　"));
+        });
+        statuses.append(references);
+      }
       item.append(heading, statuses);
       fragment.append(item);
     });
@@ -742,7 +758,7 @@
   function renderSummary() {
     const activeActivities = state.activities.filter((activity) => currentLifecycle(activity) !== "ended");
     const values = [
-      ["有效活動", activeActivities.length],
+      ["收錄項目", activeActivities.length],
       ["高回饋", activeActivities.filter(isHighReturn).length],
       ["即將開始", activeActivities.filter(isUpcoming).length],
       ["額滿提醒", activeActivities.filter(isSoldOut).length]

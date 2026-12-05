@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 import tempfile
 import unittest
 from datetime import date, datetime
@@ -148,21 +149,23 @@ class SiteBuildTests(unittest.TestCase):
             self.assertNotIn("__ASSET_VERSION__", built_html)
             self.assertIn("./assets/app.js?v=", built_html)
             repository_root = Path(__file__).resolve().parents[1]
+            version = re.search(r"\./assets/app\.js\?v=([a-f0-9]{12})", built_html)
+            self.assertIsNotNone(version)
             self.assertEqual(
                 built_html,
-                (repository_root / "docs" / "index.html").read_text(encoding="utf-8"),
+                (repository_root / "web" / "index.html").read_text(encoding="utf-8").replace("__ASSET_VERSION__", version.group(1)),
             )
             built_assets = {
                 path.name: path.read_bytes()
                 for path in (output_dir / "assets").iterdir()
                 if path.is_file()
             }
-            committed_assets = {
+            expected_assets = {
                 path.name: path.read_bytes()
-                for path in (repository_root / "docs" / "assets").iterdir()
+                for path in (repository_root / "web" / "assets").iterdir()
                 if path.is_file()
             }
-            self.assertEqual(built_assets, committed_assets)
+            self.assertEqual(built_assets, expected_assets)
             self.assertEqual(payload["headline"], "今天的 AI 重點")
             self.assertEqual(payload["analysis_method"], "local_rules_and_codex_review")
             self.assertEqual(len(payload["activities"]), 1)

@@ -59,6 +59,22 @@ class _AllowListRedirectHandler(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, target_url)
 
 
+def resolve_official_redirect(url: str, allowed_domains: list[str], *, timeout: float = 20.0) -> tuple[str, int]:
+    """Inspect a public short link without requesting its external destination."""
+    if not is_allowed_url(url, allowed_domains):
+        raise ValueError("Short link is outside the official allow-list")
+    class NoRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, *args, **kwargs):
+            return None
+    opener = urllib.request.build_opener(urllib.request.HTTPSHandler(context=ssl.create_default_context()), NoRedirect())
+    try:
+        with opener.open(urllib.request.Request(url, headers={"User-Agent": USER_AGENT}), timeout=timeout) as response:
+            return response.geturl(), response.status
+    except urllib.error.HTTPError as exc:
+        if exc.code in _REDIRECT_STATUS_CODES and exc.headers.get("Location"):
+            return urllib.parse.urljoin(url, exc.headers["Location"]), exc.code
+        raise
+
 def _open_with_safe_redirects(
     request: urllib.request.Request,
     allowed_domains: list[str],

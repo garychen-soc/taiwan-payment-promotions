@@ -14,11 +14,11 @@ from urllib.parse import parse_qs, quote, urlencode, urlsplit
 
 from .adapters import Document, external_id_from_url, parse_document, summarize_conditions
 from .dates import DateRange, drop_implausible_dates, lifecycle_for, parse_date_range
-from .fetch import FetchResult, canonical_url, fetch_url, is_allowed_url, post_json_url, post_form_url
+from .fetch import FetchResult, canonical_url, fetch_url, is_allowed_url, post_json_url, post_form_url, resolve_official_redirect
 from .html_extract import parse_html
 from .models import Activity, Evidence, RunResult, SourceAttempt
 from .status import analyze_quota, match_announcement
-from .catalogues import query_page, jko_announcements, openwallet_rows, is_award_notice
+from .catalogues import query_page, jko_announcements, openwallet_rows, is_award_notice, is_payment_service_notice, linepaymoney_document
 
 
 @dataclass(slots=True)
@@ -64,6 +64,8 @@ class Crawler:
         self._seen_fetches: set[tuple[str, str]] = set()
         self._fullpay_scan_plans: dict[str, dict[str, Any]] = {}
         self._catalogue_accounting: dict[str, dict[str, Any]] = {}
+        self._opay_banner_reviews: list[dict[str, Any]] = []
+        self._opay_banner_source: Task | None = None
 
     @staticmethod
     def _task_identity(task: Task) -> tuple[str, str]:
@@ -164,6 +166,8 @@ class Crawler:
                     adapter = "ipass_detail"
                 elif target["provider_id"] == "jkopay":
                     adapter = "jkopay_detail"
+                elif target["provider_id"] == "linepaymoney" and "web-tw-pay.line.me/cms/event/" in source_url:
+                    adapter = "linepaymoney_detail"
                 elif target["provider_id"] == "gamapay":
                     adapter = "gamapay_detail"
                     news_id = target.get("external_id") or external_id_from_url(target["url"])
@@ -609,6 +613,16 @@ class Crawler:
                         continue
                     parsed_response = json.loads(candidate.text)
                     return_code = parsed_response.get("header", {}).get("returnCode")
+                    return_message = str(parsed_response.get("header", {}).get("returnMsg", ""))
+                    if (task.adapter == "taiwanpay_detail" and return_code == "TF0200"
+                            and return_message == "該優惠活動已下架"):
+                        unavailable = {"monitor_source_state": "withdrawn", "header": parsed_response["header"],
+                            "body": {"campaignDetail": {"systemSeq": task.external_id,
+                            "title": task.title_hint or "官方已下架的活動", "description": "官方回覆：該優惠活動已下架"}}}
+                        raw = json.dumps(unavailable, ensure_ascii=False).encode()
+                        result = FetchResult(candidate.requested_url, candidate.final_url, candidate.status_code,
+                                             raw, raw.decode(), "application/json", hashlib.sha256(raw).hexdigest())
+                        break
                     if return_code != "TF0000":
                         api_error = f"returnCode={return_code}"
                         continue
@@ -670,6 +684,8 @@ class Crawler:
                 document = self._html_listing_document(result, task.source_name)
             elif task.adapter == "jkopay_detail":
                 document = self._jkopay_document(result)
+            elif task.adapter == "linepaymoney_detail":
+                document = linepaymoney_document(result.text, task.display_url, result.content_hash)
             elif task.adapter == "gamapay_detail":
                 data = json.loads(result.text)
                 if data.get("ResultCode") != "0000" or not isinstance(data.get("Data"), dict):
@@ -1627,9 +1643,13 @@ class Crawler:
 
     def _discovered_tasks(self, collected: CollectedDocument) -> list[Task]:
         task = collected.task
+        if task.adapter == "opay_partner_listing":
+            self._review_opay_banner_links(collected)
+            return []
         if task.adapter == "opay_detail":
             dates = drop_implausible_dates(parse_date_range(collected.document.text), self.now.date())
-            if dates.end and dates.end >= self.now.date() and not is_award_notice(task.title_hint):
+            if (dates.end and dates.end >= self.now.date() and not is_award_notice(task.title_hint)
+                    and not is_payment_service_notice(task.title_hint)):
                 child = Task(provider=task.provider, source_name=task.source_name, role="activity_detail",
                              fetch_url=task.fetch_url, display_url=task.display_url, external_id=task.external_id)
                 self._inline_record(collected, child, task.title_hint or collected.document.title, collected.document.text)
@@ -1642,11 +1662,10 @@ class Crawler:
         if task.adapter == "pluspay_news_listing":
             self._collect_pluspay_news(collected)
             return []
-        if task.adapter in {"opay_partner_listing", "linepaymoney_entry"}:
-            links = collected.document.links
-            matching = [url for url, _ in links if url.startswith("https://p.opay.tw/")]
-            self._set_discovery_result(task, len(matching))
-            issue = "official_partner_terms_unverified" if task.adapter == "opay_partner_listing" else "no_public_campaign_catalogue"
+        if task.adapter == "linepaymoney_entry":
+            # The service entry does not enumerate a complete Money catalogue.
+            self._set_discovery_result(task, 0)
+            issue = "incomplete_public_campaign_catalogue"
             for attempt in reversed(self.attempts):
                 if attempt.url == task.fetch_url:
                     attempt.coverage_issue = issue
@@ -1783,6 +1802,59 @@ class Crawler:
                 break
         return discovered
 
+    def _review_opay_banner_links(self, collected: CollectedDocument) -> None:
+        task = collected.task
+        self._opay_banner_source = task
+        for url in dict.fromkeys(u for u, _ in collected.document.links if u.startswith("https://p.opay.tw/")):
+            try:
+                target, status = resolve_official_redirect(url, task.provider["official_domains"], timeout=self.timeout)
+                parsed = urlsplit(target)
+                match = re.search(r"/announcement/DetailAnnouncement\?nID=(\d+)", target, re.I)
+                if match and is_allowed_url(target, task.provider["official_domains"]):
+                    review = {"source_url": url, "target_url": canonical_url(target), "external_id": match[1],
+                              "disposition": "awaiting_official_detail"}
+                elif parsed.hostname == "www.instagram.com" and parsed.path.rstrip("/") == "/opay_tw":
+                    review = {"source_url": url, "target_url": canonical_url(target), "disposition": "social_profile_not_a_campaign"}
+                else:
+                    review = {"source_url": url, "target_url": canonical_url(target), "disposition": "unverified_destination"}
+                self.attempts.append(SourceAttempt(task.provider["id"], task.provider["name"],
+                    task.source_name + " → short link", "listing_redirect", url, True, collected.fetched_at,
+                    status_code=status, final_url=url))
+            except Exception as exc:
+                review = {"source_url": url, "disposition": "redirect_unavailable", "error_type": type(exc).__name__}
+                self.attempts.append(SourceAttempt(task.provider["id"], task.provider["name"],
+                    task.source_name + " → short link", "listing_redirect", url, False, collected.fetched_at,
+                    error=type(exc).__name__))
+            self._opay_banner_reviews.append(review)
+
+    def _finalize_opay_banner_links(self) -> None:
+        task = self._opay_banner_source
+        if task is None:
+            return
+        available = {str(d.task.external_id): d.document for d in self.announcement_documents
+                     if d.task.provider["id"] == "opay" and d.document.text.strip()}
+        selected = excluded = 0
+        for review in self._opay_banner_reviews:
+            if review.get("external_id") in available:
+                doc = available[review["external_id"]]
+                if is_payment_service_notice(doc.title):
+                    review["disposition"] = "payment_service_notice_not_a_campaign"
+                    excluded += 1
+                else:
+                    review["disposition"] = "official_terms_read"
+                    selected += 1
+            elif review["disposition"] == "social_profile_not_a_campaign":
+                excluded += 1
+        remaining = len(self._opay_banner_reviews) - selected - excluded
+        self._set_discovery_result(task, selected, total_count=selected)
+        for attempt in self.attempts:
+            if attempt.source_name == task.source_name and attempt.url == task.fetch_url:
+                attempt.coverage_issue = "official_partner_terms_unverified" if remaining else None
+        self._catalogue_accounting[task.source_name] = {"provider_id": "opay", "source_name": task.source_name,
+            "url": task.fetch_url, "pages": 1, "records_total": len(self._opay_banner_reviews),
+            "pagination_complete": True, "selected": selected, "excluded": excluded, "remaining": remaining,
+            "link_reviews": self._opay_banner_reviews}
+
     def _collect_ezpay_news(self, collected: CollectedDocument) -> None:
         task = collected.task
         records = collected.document.raw_json["records"]
@@ -1811,7 +1883,8 @@ class Crawler:
             if match and is_allowed_url(url, task.provider["official_domains"]):
                 candidates.setdefault(match[1], (url, title))
         eligible = [(identifier, url, title) for identifier, (url, title) in candidates.items()
-                    if re.search(r"額滿|回饋|優惠|活動|贈|加碼", title)
+                    if (re.search(r"額滿|回饋|優惠|活動|贈|加碼", title)
+                        or identifier in {r.get("external_id") for r in self._opay_banner_reviews})
                     and not is_award_notice(title) and not re.search(r"系統維護|服務維護|付款恢復", title)]
         selected = eligible[:task.max_links]
         if task.source_name in self._catalogue_accounting:
@@ -1881,6 +1954,7 @@ class Crawler:
             )
             pending["discovered_count"] += 1
 
+        self._finalize_opay_banner_links()
         activities = []
         for item in self.activity_documents:
             try:
@@ -1906,6 +1980,15 @@ class Crawler:
     def _activity_from_document(self, collected: CollectedDocument) -> Activity:
         task = collected.task
         document = collected.document
+        if isinstance(document.raw_json, dict) and document.raw_json.get("monitor_source_state") == "withdrawn":
+            return Activity(provider_id=task.provider["id"], provider_name=task.provider["name"],
+                title=task.title_hint or document.title, url=task.display_url, source_url=document.url,
+                external_id=task.external_id, lifecycle="withdrawn", quota_status="unknown_withdrawn",
+                quota_evidence_complete=False, date_confidence="none", fetched_at=collected.fetched_at,
+                conditions_summary="官方已確認活動頁下架；不據此推定活動到期、取消或額滿。",
+                content_hash=document.content_hash, evidence=[Evidence(document.url,
+                    "TF0200：該優惠活動已下架", collected.fetched_at, kind="official_availability",
+                    content_hash=document.content_hash)])
         date_range = parse_date_range(document.text)
         title_date_range = parse_date_range(f"活動期間：{task.title_hint or document.title}")
         if (
@@ -1929,6 +2012,9 @@ class Crawler:
                 date_range = DateRange(date.fromisoformat(task.start_date), date.fromisoformat(task.end_date), "high", "official listing API")
             except ValueError:
                 pass
+        if task.adapter == "linepaymoney_detail":
+            start, end = document.raw_json["official_period"]
+            date_range = DateRange(date.fromisoformat(start), date.fromisoformat(end), "high", "official GMT+00 period converted to Asia/Taipei")
         date_range = drop_implausible_dates(date_range, self.now.date())
         if date_range.start and date_range.end and date_range.start > date_range.end:
             date_range = DateRange(date_range.start, date_range.end, "none", date_range.excerpt)
@@ -1941,6 +2027,10 @@ class Crawler:
         )
         quota_status = quota.status
         quota_evidence_complete = quota.evidence_complete
+        if (task.adapter == "linepaymoney_detail" and "任務進度" in document.text
+                and quota_status == "not_marked_full"):
+            quota_status = "unknown_app_only"
+            quota_evidence_complete = False
         quota_evidence_excerpt = quota.evidence_excerpt
         quota_components = quota.components
         pxmart_quota_has_unknown = (
@@ -2047,6 +2137,14 @@ class Crawler:
                     content_hash=document.content_hash,
                 )
             )
+        conditions_summary = summarize_conditions(document.text)
+        if task.adapter == "linepaymoney_detail":
+            content = document.text.split("活動內容", 1)[-1].split("活動注意事項", 1)[0]
+            conditions_summary = summarize_conditions(content, limit=400)
+            if "行銷資訊提供政策" in document.text:
+                conditions_summary += " 須先同意行銷資訊提供政策；資格、邀請操作及券使用限制以官方辦法為準。"
+            if "任務進度" in document.text:
+                conditions_summary += " 個人任務進度與券況請查App，公開無法確認。"
         review_required = (
             date_range.confidence in {"none", "low"}
             or lifecycle == "unknown"
@@ -2068,7 +2166,7 @@ class Crawler:
             quota_evidence_complete=quota_evidence_complete,
             review_required=review_required,
             date_confidence=date_range.confidence,
-            conditions_summary=summarize_conditions(document.text),
+            conditions_summary=conditions_summary,
             fetched_at=collected.fetched_at,
             content_hash=document.content_hash,
             evidence=evidence,
@@ -2095,6 +2193,8 @@ class Crawler:
             if assessment.status not in {"partial_sold_out", "sold_out"}:
                 continue
             for activity in activities:
+                if activity.lifecycle == "withdrawn":
+                    continue
                 if activity.provider_id != announcement.task.provider["id"]:
                     continue
                 if canonical_url(activity.url) == canonical_url(announcement.task.display_url):

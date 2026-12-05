@@ -11,6 +11,7 @@ from .models import Activity, RunResult
 
 
 STATUS_LABELS = {
+    "unknown_withdrawn": "官方頁面已下架，額滿狀態未確認",
     "not_marked_full": "公開官網未見額滿公告",
     "partial_sold_out": "部分期別／子活動已額滿",
     "sold_out": "已額滿",
@@ -19,6 +20,7 @@ STATUS_LABELS = {
     "unknown_source_failure": "來源失敗，狀態未知",
 }
 LIFECYCLE_LABELS = {
+    "withdrawn": "官方頁面已下架",
     "active": "進行中",
     "upcoming": "即將開始",
     "ended": "已結束",
@@ -45,6 +47,8 @@ EXTENDED_CHECK_ROLES = {
 
 
 def _refresh_lifecycle(activity: Activity, now: datetime) -> None:
+    if activity.lifecycle == "withdrawn":
+        return
     try:
         start = date.fromisoformat(activity.start_date) if activity.start_date else None
         end = date.fromisoformat(activity.end_date) if activity.end_date else None
@@ -187,8 +191,12 @@ def build_payload(
     sections: dict[str, list[dict[str, Any]]] = defaultdict(list)
     included: list[Activity] = []
     expired_count = 0
+    withdrawn = []
     for activity in activities:
         _refresh_lifecycle(activity, now)
+        if activity.lifecycle == "withdrawn":
+            withdrawn.append(activity.to_dict())
+            continue
         if activity.lifecycle in {"ended", "cancelled"}:
             expired_count += 1
             continue
@@ -270,7 +278,14 @@ def build_payload(
             "discovery_gaps": provider_gaps,
             "public_status_coverage": provider.get("public_status_coverage", "unknown"),
             "public_status_scope": provider.get("public_status_scope", "unknown"),
+            "coverage_review": provider.get("coverage_review", {}),
         }
+    provider_reviews = {p["id"]: p.get("coverage_review", {}) for p in config["providers"]}
+    for gap in coverage_gaps:
+        review = provider_reviews.get(gap["provider_id"], {})
+        if review:
+            gap.update(reason=review.get("reason", ""), evidence=review.get("evidence", []),
+                       reviewed_at=review.get("checked_at", ""))
     coverage = dict(run.coverage)
     coverage.update(_request_health(run, config["providers"]))
     coverage["discovery_issues"] = len(coverage_gaps)
@@ -291,6 +306,7 @@ def build_payload(
         "summary": {
             "included_non_expired": len(included),
             "expired_excluded": expired_count,
+            "official_withdrawn_excluded": len(withdrawn),
             "active_public": len(sections["active_public"]),
             "sold_out_or_partial": len(sections["sold_out"]),
             "upcoming": len(sections["upcoming"]),
@@ -301,6 +317,7 @@ def build_payload(
         "coverage_by_provider": by_provider,
         "changes": changes or [],
         "source_failures": failed,
+        "withdrawn_activities": withdrawn,
         "catalogue_accounting": run.catalogue_accounting,
         "coverage_gaps": coverage_gaps,
     }

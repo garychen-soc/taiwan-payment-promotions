@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-05T12:48:33.377625+08:00",
-  "headline": "官方清單分頁與動態公告已補強；仍保留公開範圍限制及一筆舊活動待確認。",
+  "generated_at": "2026-12-05T13:17:47.200588+08:00",
+  "headline": "已確認台灣Pay舊活動下架、補齊歐付寶短連結並新增三項LINE Pay Money活動；公開與App範圍限制仍明列。",
   "highlights": [
     {
       "kind": "official_activity",
@@ -42,6 +42,14 @@
       "title": "悠遊付電商：先領券，12/11滿5000回饋500",
       "summary": "12/1–12/11領取500元券，每會員限1張；僅12/11指定電商悠遊付單筆滿5,000元可用。依用券交易排序限200份，領券不保證回饋，付款前查領券頁及App券況；官方尚無明確額滿公告，不把限量規則當成已額滿。",
       "url": "https://easywallet.easycard.com.tw/benefit/content?id=1794211341"
+    },
+    {
+      "kind": "official_activity",
+      "provider_id": "linepaymoney",
+      "provider_name": "LINE Pay Money",
+      "title": "LINE Pay Money乘車碼：前10趟10%，達任務再20%",
+      "summary": "10/1–12/31限指定台北／新北捷運與公車，11/1起含基隆市公車；每月前10趟10%，單月累計30筆且各筆實付大於0元再20%，點數與券折抵不計入實付。須先同意行銷資訊提供政策；不含貓空、三鶯、淡水及安坑輕軌。個人任務進度與券況需查App，公開無法確認。",
+      "url": "https://web-tw-pay.line.me/cms/event/template1.3/6e2f1143-fdd5-4a01-9583-611668f4e733"
     }
   ],
   "supplemental_activities": []

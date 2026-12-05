@@ -424,12 +424,13 @@
         },
         {
           "name": "歐付寶完整公告",
-          "role": "announcement_listing",
+          "role": "mixed_listing",
           "url": "https://www.opay.tw/announcement/moreannouncement",
           "link_patterns": [
             "/announcement/DetailAnnouncement\\?nID=\\d+"
           ],
-          "max_links": 20
+          "max_links": 2500,
+          "adapter": "opay_announcement_listing"
         }
       ],
       "seeds": [
@@ -451,13 +452,15 @@
         {
           "name": "ezPay 最新消息",
           "role": "mixed_listing",
-          "url": "https://www.ezpay.com.tw/info/Announcement/lastest_news/person",
+          "url": "https://www.ezpay.com.tw/info/Announcement_ajax/search_lastest_news",
           "link_patterns": [
             "/info/Announcement/[^?#]+(?:detail|content)",
             "[?&](?:id|nID)=\\d+",
             "/event/"
           ],
-          "max_links": 14
+          "max_links": 1000,
+          "display_url": "https://www.ezpay.com.tw/info/Announcement/lastest_news/person",
+          "adapter": "ezpay_news_listing"
         }
       ],
       "seeds": []

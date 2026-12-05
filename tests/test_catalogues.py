@@ -90,6 +90,48 @@ class OfficialCatalogueTests(unittest.TestCase):
         a=self.crawler._catalogue_accounting['news']
         self.assertEqual((a['records_total'],a['selected'],a['excluded'],a['remaining']),(4,2,2,0))
 
+    def test_ezpay_reads_and_reconciles_public_ajax_pages(self):
+        provider={'id':'ezpay','name':'ezPay','official_domains':['ezpay.com.tw']}
+        task=Task(provider,'ez','mixed_listing','https://www.ezpay.com.tw/info/Announcement_ajax/search_lastest_news','https://www.ezpay.com.tw/news',adapter='ezpay_news_listing')
+        pages=[{'status':'SUCCESS','result':{'page':n,'max_page':2,'count':2,'data':[{'AM_SYS_ID':str(n),'AM_TITLE':'公告','AM_CONTENT':'公開內容','post_data':str(n)}],'top_data':[]}} for n in [1,2]]
+        with patch('payment_promotions_monitor.discovery.post_form_url',side_effect=[self.response(x) for x in pages]) as post:
+            document=self.crawler._attempt(task)
+        self.assertIsNotNone(document)
+        self.assertEqual(len(document.document.raw_json['records']),2)
+        self.assertEqual(post.call_count,2)
+        self.assertEqual(bytes.fromhex(post.call_args_list[1].args[1]['send_data_']).decode(),'page=2&person=1')
+        self.assertEqual(self.crawler._catalogue_accounting['ez']['remaining'],0)
+
+    def test_ezpay_repeated_page_is_a_failure(self):
+        provider={'id':'ezpay','name':'ezPay','official_domains':['ezpay.com.tw']}
+        task=Task(provider,'ez','mixed_listing','https://www.ezpay.com.tw/api','https://www.ezpay.com.tw/news',adapter='ezpay_news_listing')
+        page={'status':'SUCCESS','result':{'page':1,'max_page':2,'count':2,'data':[{'AM_SYS_ID':'1'}],'top_data':[]}}
+        with patch('payment_promotions_monitor.discovery.post_form_url',return_value=self.response(page)):
+            self.assertIsNone(self.crawler._attempt(task))
+        self.assertIn('did not advance',self.crawler.attempts[-1].error)
+
+    def test_opay_archive_pages_are_deduplicated_and_filtered(self):
+        provider={'id':'opay','name':'OPay','official_domains':['opay.tw']}
+        task=Task(provider,'opay','mixed_listing','https://www.opay.tw/announcement/moreannouncement','https://www.opay.tw/announcement/moreannouncement',adapter='opay_announcement_listing',max_links=200)
+        htmls=['<select id="selectList"><option value="1">1</option><option value="2">2</option></select><a href="/announcement/DetailAnnouncement?nID=1">優惠活動</a>',
+               '<a href="/announcement/DetailAnnouncement?nID=1">優惠活動</a><a href="/announcement/DetailAnnouncement?nID=2">銀行系統維護</a>']
+        results=[FetchResult(task.fetch_url,task.fetch_url,200,h.encode(),h,'text/html','fixture') for h in htmls]
+        with patch('payment_promotions_monitor.discovery.fetch_url',side_effect=results):
+            document=self.crawler._attempt(task)
+        tasks=self.crawler._discovered_tasks(document)
+        self.assertEqual([t.external_id for t in tasks],['1'])
+        accounting=self.crawler._catalogue_accounting['opay']
+        self.assertEqual((accounting['pages'],accounting['records_total'],accounting['selected'],accounting['excluded']),(2,2,1,1))
+
+    def test_opay_archive_does_not_accept_a_repeated_page(self):
+        provider={'id':'opay','name':'OPay','official_domains':['opay.tw']}
+        task=Task(provider,'opay','mixed_listing','https://www.opay.tw/news','https://www.opay.tw/news',adapter='opay_announcement_listing')
+        h='<select id="selectList"><option value="2">2</option></select><a href="/announcement/DetailAnnouncement?nID=1">優惠</a>'
+        result=FetchResult(task.fetch_url,task.fetch_url,200,h.encode(),h,'text/html','fixture')
+        with patch('payment_promotions_monitor.discovery.fetch_url',return_value=result):
+            self.assertIsNone(self.crawler._attempt(task))
+        self.assertIn('any new announcement IDs',self.crawler.attempts[-1].error)
+
     def test_pluspay_inline_announcements_do_not_promote_expired_offers(self):
         provider={'id':'pluspay','name':'全盈','official_domains':['pluspay.com.tw']}
         task=Task(provider,'news','mixed_listing','https://www.pluspay.com.tw/api/Api/GetNewsList','https://www.pluspay.com.tw/News/activity',adapter='pluspay_news_listing',max_links=3000)

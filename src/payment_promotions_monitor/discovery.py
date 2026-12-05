@@ -14,7 +14,7 @@ from urllib.parse import parse_qs, quote, urlencode, urlsplit
 
 from .adapters import Document, external_id_from_url, parse_document, summarize_conditions
 from .dates import DateRange, drop_implausible_dates, lifecycle_for, parse_date_range
-from .fetch import FetchResult, canonical_url, fetch_url, is_allowed_url, post_json_url
+from .fetch import FetchResult, canonical_url, fetch_url, is_allowed_url, post_json_url, post_form_url
 from .html_extract import parse_html
 from .models import Activity, Evidence, RunResult, SourceAttempt
 from .status import analyze_quota, match_announcement
@@ -141,6 +141,8 @@ class Crawler:
                     target["provider_id"] == "pxpay" and "GetEventList" in source_url
                 ) or (
                     target["provider_id"] == "pluspay" and str(target.get("external_id", "")).startswith("pluspay-news-")
+                ) or (
+                    target["provider_id"] == "ezpay" and str(target.get("external_id", "")).startswith("ezpay-news-")
                 ):
                     # These records are synthesized from their registered
                     # official listing/API adapters. Re-fetching the raw source
@@ -531,7 +533,11 @@ class Crawler:
         self._seen_fetches.add(key)
         fetched_at = self.now.isoformat()
         try:
-            if task.adapter == "pluspay_news_listing":
+            if task.adapter == "ezpay_news_listing":
+                result = self._ezpay_catalogue(task, fetched_at)
+            elif task.adapter == "opay_announcement_listing":
+                result = self._opay_catalogue(task, fetched_at)
+            elif task.adapter == "pluspay_news_listing":
                 result = post_json_url(task.fetch_url, {}, task.provider["official_domains"],
                                        timeout=self.timeout, extra_headers={"X-Requested-With": "XMLHttpRequest",
                                        "Referer": "https://www.pluspay.com.tw/News/"})
@@ -809,6 +815,82 @@ class Crawler:
         body = json.dumps(records, ensure_ascii=False).encode()
         return FetchResult(first.requested_url, first.final_url, first.status_code, body,
                            body.decode(), "application/json", hashlib.sha256(body).hexdigest())
+
+    def _record_catalogue_page(self, task: Task, result: FetchResult, page: int, fetched_at: str) -> None:
+        self.attempts.append(SourceAttempt(provider_id=task.provider["id"], provider_name=task.provider["name"],
+            source_name=f"{task.source_name} → page {page}", role="listing_page", url=result.requested_url,
+            ok=True, fetched_at=fetched_at, status_code=result.status_code, final_url=result.final_url))
+
+    def _ezpay_catalogue(self, task: Task, fetched_at: str) -> FetchResult:
+        first = None
+        records = {}
+        data_ids = set()
+        pages = 1
+        page = 1
+        while page <= pages:
+            encoded = f"page={page}&person=1".encode().hex().upper()
+            result = post_form_url(task.fetch_url, {"send_data_": encoded}, task.provider["official_domains"], timeout=self.timeout)
+            data = json.loads(result.text)
+            if data.get("status") != "SUCCESS" or not isinstance(data.get("result"), dict):
+                raise ValueError("ezPay public announcement API validation failed")
+            listing = data["result"]
+            if int(listing["page"]) != page:
+                raise ValueError("ezPay announcement page index did not advance")
+            if first is None:
+                first = result
+                pages, total = int(listing["max_page"]), int(listing["count"])
+                if not 1 <= pages <= 128:
+                    raise ValueError("ezPay public pagination exceeds the validated bound")
+            elif (int(listing["max_page"]), int(listing["count"])) != (pages, total):
+                raise ValueError("ezPay announcement totals changed during pagination")
+            for record in listing.get("data", []):
+                identifier = str(record["AM_SYS_ID"])
+                if identifier in data_ids:
+                    raise ValueError("ezPay returned duplicate rows across pages")
+                data_ids.add(identifier)
+                records[identifier] = record
+            for record in listing.get("top_data") or []:
+                records[str(record["AM_SYS_ID"])] = record
+            if page > 1:
+                self._record_catalogue_page(task, result, page, fetched_at)
+            page += 1
+        if len(data_ids) != total:
+            raise ValueError("ezPay official announcement total does not reconcile")
+        self._catalogue_accounting[task.source_name] = {
+            "provider_id": task.provider["id"], "source_name": task.source_name, "url": task.fetch_url,
+            "pages": pages, "records_total": len(records), "pagination_complete": True,
+            "selected": len(records), "excluded": 0, "remaining": 0}
+        public_keys = ("AM_SYS_ID", "AM_TITLE", "AM_CONTENT", "AM_RELEASE_DT", "AM_END_DT", "post_data")
+        body = json.dumps({"records": [{k: r.get(k) for k in public_keys} for r in records.values()]}, ensure_ascii=False).encode()
+        return FetchResult(first.requested_url, first.final_url, first.status_code, body,
+                           body.decode(), "application/json", hashlib.sha256(body).hexdigest())
+
+    def _opay_catalogue(self, task: Task, fetched_at: str) -> FetchResult:
+        first = fetch_url(task.fetch_url, task.provider["official_domains"], timeout=self.timeout, attempts=2)
+        options = re.search(r'<select[^>]+id=["\']selectList["\'][^>]*>(.*?)</select>', first.text, re.S | re.I)
+        page_numbers = re.findall(r'value=["\'](\d+)["\']', options[1]) if options else []
+        if not page_numbers:
+            page_numbers = re.findall(r'moreannouncement\?pageNo=(\d+)', first.text, re.I)
+        pages = max([1, *map(int, page_numbers)])
+        if pages > 150:
+            raise ValueError("OPay announcement archive exceeds the validated bound")
+        chunks = [first.text]
+        known = set(re.findall(r'DetailAnnouncement\?nID=(\d+)', first.text, re.I))
+        for page in range(2, pages + 1):
+            url = query_page("https://www.opay.tw/Announcement/MoreAnnouncement", "pageNo", page)
+            result = fetch_url(url, task.provider["official_domains"], timeout=self.timeout, attempts=2)
+            ids = set(re.findall(r'DetailAnnouncement\?nID=(\d+)', result.text, re.I))
+            if not ids - known:
+                raise ValueError("OPay archive page did not expose any new announcement IDs")
+            known.update(ids)
+            chunks.append(result.text)
+            self._record_catalogue_page(task, result, page, fetched_at)
+        self._catalogue_accounting[task.source_name] = {
+            "provider_id": task.provider["id"], "source_name": task.source_name, "url": task.fetch_url,
+            "pages": pages, "records_total": len(known), "pagination_complete": True}
+        body = "\n".join(chunks).encode()
+        return FetchResult(first.requested_url, first.final_url, first.status_code, body,
+                           body.decode(), "text/html", hashlib.sha256(body).hexdigest())
 
     def _set_discovery_result(self, task: Task, discovered_count: int, *, total_count: int | None = None) -> None:
         total = discovered_count if total_count is None else total_count
@@ -1539,6 +1621,11 @@ class Crawler:
 
     def _discovered_tasks(self, collected: CollectedDocument) -> list[Task]:
         task = collected.task
+        if task.adapter == "ezpay_news_listing":
+            self._collect_ezpay_news(collected)
+            return []
+        if task.adapter == "opay_announcement_listing":
+            return self._opay_announcement_tasks(collected)
         if task.adapter == "pluspay_news_listing":
             self._collect_pluspay_news(collected)
             return []
@@ -1682,6 +1769,46 @@ class Crawler:
                     attempt.coverage_issue = "listing_pagination_incomplete"
                 break
         return discovered
+
+    def _collect_ezpay_news(self, collected: CollectedDocument) -> None:
+        task = collected.task
+        records = collected.document.raw_json["records"]
+        for record in records:
+            title = str(record.get("AM_TITLE") or "")
+            content = str(record.get("AM_CONTENT") or "")
+            external_id = "ezpay-news-" + str(record["AM_SYS_ID"])
+            url = "https://www.ezpay.com.tw/info/Announcement/lastest_news_detail/person?" + urlencode({"post_data": record.get("post_data") or ""})
+            child = Task(provider=task.provider, source_name=task.source_name, role="announcement_detail",
+                         fetch_url=task.fetch_url, display_url=url, external_id=external_id)
+            text = title + "\n" + content
+            self._inline_record(collected, child, title, text + "\nofficial_publication_date: " + str(record.get("AM_RELEASE_DT") or ""))
+            dates = parse_date_range(parse_html(text, url).text)
+            if (re.search(r"優惠|回饋|促銷|加碼", title) and not re.search(r"得獎|贈獎|額滿公告|派發", title)
+                    and dates.start and dates.end and dates.end >= self.now.date()):
+                child = Task(provider=task.provider, source_name=task.source_name, role="activity_detail",
+                             fetch_url=task.fetch_url, display_url=url, external_id=external_id)
+                self._inline_record(collected, child, title, text)
+        self._set_discovery_result(task, len(records), total_count=len(records))
+
+    def _opay_announcement_tasks(self, collected: CollectedDocument) -> list[Task]:
+        task = collected.task
+        candidates = {}
+        for url, title in collected.document.links:
+            match = re.search(r"/announcement/DetailAnnouncement\?nID=(\d+)", url, re.I)
+            if match and is_allowed_url(url, task.provider["official_domains"]):
+                candidates.setdefault(match[1], (url, title))
+        eligible = [(identifier, url, title) for identifier, (url, title) in candidates.items()
+                    if re.search(r"額滿|回饋|優惠|活動|贈|加碼", title)
+                    and not re.search(r"得獎名單|系統維護|服務維護|付款恢復", title)]
+        selected = eligible[:task.max_links]
+        if task.source_name in self._catalogue_accounting:
+            self._catalogue_accounting[task.source_name].update(
+                selected=len(selected), excluded=len(candidates) - len(eligible),
+                remaining=len(eligible) - len(selected), exclusion_reason="not_a_promotion_or_quota_notice")
+        self._set_discovery_result(task, len(selected), total_count=len(eligible))
+        return [Task(provider=task.provider, source_name=f"{task.source_name} → {title[:60]}",
+                     role="mixed_detail", fetch_url=url, display_url=url, external_id=identifier,
+                     title_hint=title) for identifier, url, title in selected]
 
     def _mark_parse_failure(self, collected, exc):
         task = collected.task

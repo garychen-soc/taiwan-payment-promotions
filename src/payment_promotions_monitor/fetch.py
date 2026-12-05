@@ -299,6 +299,23 @@ def _fetch_with_system_curl(
     raise RuntimeError(f"System curl fallback exceeded {_MAX_REDIRECTS} redirects for {url}")
 
 
+def post_form_url(url: str, payload: dict[str, str], allowed_domains: list[str], *, timeout: float = 20.0) -> FetchResult:
+    if not is_allowed_url(url, allowed_domains):
+        raise ValueError("Form URL is outside the official allow-list")
+    request = urllib.request.Request(url, data=urllib.parse.urlencode(payload).encode(), method="POST", headers={
+        "User-Agent": USER_AGENT, "Content-Type": "application/x-www-form-urlencoded",
+        "X-Requested-With": "XMLHttpRequest", "Referer": "https://www.ezpay.com.tw/info/Announcement/lastest_news/person"})
+    with _open_with_safe_redirects(request, allowed_domains, timeout=timeout, context=ssl.create_default_context()) as response:
+        final_url = response.geturl()
+        if not is_allowed_url(final_url, allowed_domains):
+            raise ValueError("Form response redirected outside the official allow-list")
+        body = response.read(8_000_001)
+        if len(body) > 8_000_000:
+            raise ValueError("Official form response exceeded the size limit")
+        return FetchResult(url, final_url, response.status, body, body.decode("utf-8", errors="replace"),
+                           "application/json", hashlib.sha256(body).hexdigest())
+
+
 def looks_like_json(result: FetchResult) -> bool:
     stripped = result.text.lstrip()
     return result.content_type == "application/json" or stripped.startswith("{") or stripped.startswith("[")

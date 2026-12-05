@@ -696,8 +696,9 @@ class Crawler:
                     self.attempts.append(SourceAttempt(task.provider["id"], task.provider["name"],
                         task.source_name + " → 官方圖片日期證據", "evidence_asset", media["asset_url"], True,
                         fetched_at, status_code=asset.status_code, final_url=asset.final_url))
-                    if asset.content_hash == media["sha256"]:
-                        document = attach_evidence(document, "verified_media_period", media, media["excerpt"])
+                    if asset.content_hash in {media["sha256"], *media.get("reviewed_sha256_variants", [])}:
+                        observed_media = dict(media, sha256=asset.content_hash)
+                        document = attach_evidence(document, "verified_media_period", observed_media, media["excerpt"])
                     else:
                         document = attach_evidence(document, "media_review_issue", "官方圖片已更新，原日期證據不再適用；須重新讀圖。")
                 except Exception as exc:
@@ -1652,7 +1653,7 @@ class Crawler:
                         linked.append(Task(task.provider, "橘子支付 → TWQR主辦正式辦法", "activity_detail",
                             url, url, title_hint=title, adapter="twqr_gamapay_detail", external_id=f"twqr-{number}"))
                 collected.document = attach_evidence(collected.document, "monitor_review_reason",
-                    "本頁為多項TWQR活動入口：37、41已依主辦條款另列子優惠；35本輪回到總目錄，原活動條款無法確認，不推定已過期。")
+                    "本頁為多項TWQR活動入口：37、41已依主辦條款另列子優惠；35原活動條款尚待確認，不推定不存在或已過期。")
             return linked
         if task.adapter == "opay_partner_listing":
             self._review_opay_banner_links(collected)

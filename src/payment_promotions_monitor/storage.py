@@ -296,6 +296,7 @@ class Store:
                 "not_marked_full",
                 "unknown_app_only",
                 "unknown_source_failure",
+                "unknown",
             } and not previous_has_conditional_only_evidence:
                 activity.quota_status = previous.quota_status
                 activity.quota_evidence_complete = previous.quota_evidence_complete

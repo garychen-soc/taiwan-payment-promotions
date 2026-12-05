@@ -81,3 +81,24 @@ class MediaPeriodSafetyTests(unittest.TestCase):
         text='活動期間：2026/11/1-2026/12/31\n如活動期間內已達活動總回饋上限，將依交易順序判定，不另行公告或通知。'
         a=c._activity_from_document(CollectedDocument(t,Document(url,'跨店累點',text,[],'proof'),now.isoformat()))
         self.assertEqual(a.quota_status,'unknown');self.assertFalse(a.quota_evidence_complete);self.assertFalse(a.review_required)
+
+class ReviewedEncodingVariantTests(unittest.TestCase):
+    provider = MediaPeriodSafetyTests.provider
+    response = MediaPeriodSafetyTests.response
+    def test_only_explicitly_reviewed_encoding_variant_is_accepted(self):
+        p=self.provider();record=p['verified_media_dates'][0];record['reviewed_sha256_variants']=['reviewed-alternate'];now=datetime(2026,12,5,tzinfo=ZoneInfo('Asia/Taipei'));c=Crawler({'providers':[p]},now);t=Task(p,'test','activity_detail',record['url'],record['url'])
+        with patch('payment_promotions_monitor.discovery.fetch_url',side_effect=[self.response('<h1>活動</h1><img src="/poster.jpg">',t.fetch_url),self.response('same poster different encoding',record['asset_url'],'reviewed-alternate')]):doc=c._attempt(t)
+        a=c._activity_from_document(doc);self.assertEqual(a.end_date,'2026-07-28');self.assertEqual(a.evidence[0].content_hash,'reviewed-alternate')
+
+class ConfirmedQuotaPersistenceTests(unittest.TestCase):
+    def test_unknown_public_quota_does_not_erase_explicit_prior_exhaustion(self):
+        import tempfile
+        from pathlib import Path
+        from payment_promotions_monitor.storage import Store
+        with tempfile.TemporaryDirectory() as directory:
+            url='https://www.icashpay.com.tw/event/current';proof=Evidence(url,'本活動名額已額滿','2026-12-01T10:00:00+08:00')
+            old=Activity('icashpay','icash','活動',url,url,quota_status='sold_out',evidence=[proof])
+            current=Activity('icashpay','icash','活動',url,url,quota_status='unknown',quota_evidence_complete=False)
+            with Store(Path(directory)/'test.sqlite') as store:
+                store.upsert_activity(old);store.merge_persistent_status([current])
+            self.assertEqual(current.quota_status,'sold_out');self.assertIn(proof,current.evidence)

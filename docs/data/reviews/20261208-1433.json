@@ -1,0 +1,1029 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-12-08T14:36:07.157697+08:00",
+  "run_id": "8d5885ef-91f5-480e-b201-c0e8b30715c7",
+  "candidate_count": 97,
+  "records": [
+    {
+      "key": "e8cc157798f92a4decc3",
+      "provider_name": "一卡通 MONEY",
+      "title": "【iPASS MONEY】指定銀行貸款開辦費 0 元起",
+      "url": "https://www.i-pass.com.tw/Preferential/Detail/GMYTGNAYHGIFI64RxCIu",
+      "decision": "deferred",
+      "reason": "活動起訖未知，保留待複核，不列無條件推薦。"
+    },
+    {
+      "key": "12b39470f27be13f7074",
+      "provider_name": "icash Pay",
+      "title": "2026 icash Pay 會員專屬優惠",
+      "url": "https://www.icashpay.com.tw/event/memberbenefits/",
+      "decision": "deferred",
+      "reason": "總覽含多個子優惠，期間、資格及名額不同，保留逐項待複核，不把總覽當單一可用優惠。"
+    },
+    {
+      "key": "8c43e5ea300a298cf1d6",
+      "provider_name": "街口支付",
+      "title": "街口支付 -12月銀行優惠",
+      "url": "https://mkt.jkopay.com/zh-TW/campaign/finance",
+      "decision": "deferred",
+      "reason": "總覽含多個子優惠，期間、資格及名額不同，保留逐項待複核，不把總覽當單一可用優惠。"
+    },
+    {
+      "key": "b58705850ef488fa2b20",
+      "provider_name": "icash Pay",
+      "title": "icash Pay 最新優惠",
+      "url": "https://www.icashpay.com.tw/advertMessage/view/id/2481",
+      "decision": "deferred",
+      "reason": "總覽含多個子優惠，期間、資格及名額不同，保留逐項待複核，不把總覽當單一可用優惠。"
+    },
+    {
+      "key": "2104acca68b2f679cd09",
+      "provider_name": "全盈+PAY",
+      "title": "回饋攻略",
+      "url": "https://www.pluspay.com.tw/Content/Event/PayPay.html",
+      "decision": "deferred",
+      "reason": "總覽含多個子優惠，期間、資格及名額不同，保留逐項待複核，不把總覽當單一可用優惠。"
+    },
+    {
+      "key": "a5cb0593fdc74c3a6164",
+      "provider_name": "一卡通 MONEY",
+      "title": "【iPASS MONEY】連結銀行帳戶／信用卡享優惠！",
+      "url": "https://www.i-pass.com.tw/Preferential/Detail/GI2TSNQHW7ZKA64RZbVj",
+      "decision": "deferred",
+      "reason": "活動起訖未知，保留待複核，不列無條件推薦。"
+    },
+    {
+      "key": "620c4dbfa0f741c4d168",
+      "provider_name": "橘子支付",
+      "title": "【TWQR x 橘子支付】 逛越多，即可享不同回饋！",
+      "url": "https://www.gamapay.com.tw/news.html?id=4909",
+      "decision": "deferred",
+      "reason": "活動起訖未知，保留待複核，不列無條件推薦。"
+    },
+    {
+      "key": "57061735e36281eba846",
+      "provider_name": "街口支付",
+      "title": "線上點燈祈福保平安",
+      "url": "https://mkt.jkopay.com/zh-TW/event/temple",
+      "decision": "deferred",
+      "reason": "活動起訖未知，保留待複核，不列無條件推薦。"
+    },
+    {
+      "key": "943bbf7769c0845e1196",
+      "provider_name": "街口支付",
+      "title": "街口支付捐款專區",
+      "url": "https://mkt.jkopay.com/zh-TW/event/jkopay-donation",
+      "decision": "deferred",
+      "reason": "活動起訖未知，保留待複核，不列無條件推薦。"
+    },
+    {
+      "key": "75312e701db242341113",
+      "provider_name": "台灣 Pay",
+      "title": "三峽X八里攜手趴趴走 揪用台灣Pay享20%大回饋",
+      "url": "https://www.taiwanpay.com.tw/fisc-tpay/news/event/01KTNSX3QEG4WT6GX9WX4BJGFP",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-15，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "d8ef0fd202b42222ad2c",
+      "provider_name": "悠遊付",
+      "title": "指定電商｜雙12搶回饋｜$500先用先賺",
+      "url": "https://easywallet.easycard.com.tw/benefit/content?id=1794211341",
+      "decision": "included",
+      "reason": "本輪官方條款確認，列入近期用券或截止提醒；保留回饋池上限與名額未確認警語。"
+    },
+    {
+      "key": "a44e35362f1dc9b8316b",
+      "provider_name": "街口支付",
+      "title": "2026/12/7-12/13 康是美好康大放送",
+      "url": "https://mkt.jkopay.com/zh-TW/event/cosmed202612",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-13，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "1759a9212fe3fca58826",
+      "provider_name": "台灣 Pay",
+      "title": "漢神巨蛋就愛台灣Pay 滿2000送200元漢神巨蛋商品券",
+      "url": "https://www.taiwanpay.com.tw/fisc-tpay/news/event/01M4DC5VG7H94S7BHHS9GTY3RP",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-13，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "7b1565dcefc3e3cf44cb",
+      "provider_name": "一卡通 MONEY",
+      "title": "【大樂購物中心】使用 iPASS MONEY 當日累積消費滿 999 元送造型一卡通！",
+      "url": "https://www.i-pass.com.tw/Preferential/Detail/GM2DGOATQCWSG64rCfFX",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-10，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "dce09783d511b20ed87b",
+      "provider_name": "icash Pay",
+      "title": "icash Pay博客來購物最好Pay 單筆滿額贈",
+      "url": "https://www.icashpay.com.tw/advertMessage/view/id/2640",
+      "decision": "included",
+      "reason": "本輪官方條款確認，列入近期用券或截止提醒；保留回饋池上限與名額未確認警語。"
+    },
+    {
+      "key": "5de99acfcc9c0a2c3138",
+      "provider_name": "街口支付",
+      "title": "2026/12/7-12/12 街口支付 x 淘寶雙 12 火熱開跑！",
+      "url": "https://mkt.jkopay.com/zh-TW/campaign/taobao",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-12，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "0c22cdb8c9c0d188a395",
+      "provider_name": "一卡通 MONEY",
+      "title": "【台新銀行】指定連結開立 Richart 數位存款帳戶，完成指定任務享 250 元回饋",
+      "url": "https://www.i-pass.com.tw/Preferential/Detail/GMZDMMITD5KDA64Xu23W",
+      "decision": "not_featured",
+      "reason": "個別條款觀察時間較舊，不能冒稱本輪新驗證重點；保留原觀察時間。"
+    },
+    {
+      "key": "3b30d2ce99c79f2e2eef",
+      "provider_name": "悠遊付",
+      "title": "悠遊聯名卡自動加值活動大禮包",
+      "url": "https://easywallet.easycard.com.tw/benefit/content?id=1785126639",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "05cf9e9e058b24711e5b",
+      "provider_name": "悠遊付",
+      "title": "銀行帳戶連結悠遊付 享最高$2120元回饋",
+      "url": "https://easywallet.easycard.com.tw/benefit/content?id=1769158790",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "2084eff154d7889523e8",
+      "provider_name": "歐付寶",
+      "title": "歐付寶悠遊聯名卡，卡利害！2026年全新回饋報你知！",
+      "url": "https://www.opay.tw/Announcement/DetailAnnouncement?nID=4379",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "591058650b30d6b66bc6",
+      "provider_name": "台灣 Pay",
+      "title": "來逛樂華夜市樂享10%回饋",
+      "url": "https://www.taiwanpay.com.tw/fisc-tpay/news/event/01KFZ9JVYJGQ9N9A1JRW69SF15",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "759828cec08e0ced1635",
+      "provider_name": "一卡通 MONEY",
+      "title": "【王道銀行】指定連結開立王道帳戶，並符合條件享 600 元回饋",
+      "url": "https://www.i-pass.com.tw/Preferential/Detail/GMZDONI3CBS27642MKg1",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-30，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "32f204dc01ef93ab965c",
+      "provider_name": "簡單行動支付 ezPay",
+      "title": "【優惠活動】十大商圈掃全支付TWQR單筆不限金額享10%回饋",
+      "url": "https://www.ezpay.com.tw/info/Announcement/lastest_news_detail/person?post_data=058ea1e62dd5592c1657aa2c8e0527de20525ae925ac236d7b730ee5eb86b128",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "90c9d5af3a9b5ec33458",
+      "provider_name": "台灣 Pay",
+      "title": "大稻埕迪化商圈 Pay你吃喝玩樂 享20%回饋",
+      "url": "https://www.taiwanpay.com.tw/fisc-tpay/news/event/01KFN1089QDKBZFN388KPDWVSW",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "1b39cac8bf22f7ccce03",
+      "provider_name": "橘子支付",
+      "title": "高雄兩大夜市TWQR：橘子支付適用優惠一10%",
+      "url": "https://www.twqr.com.tw/activity_41.html",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "cd4c66ca5fc1cf580324",
+      "provider_name": "歐付寶",
+      "title": "歐付寶TWQR今夜留給我，高雄兩大夜市消費最高享10%回饋",
+      "url": "https://www.opay.tw/Announcement/DetailAnnouncement?nID=4474",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "331d6921df2fc18ce3ff",
+      "provider_name": "簡單行動支付 ezPay",
+      "title": "【優惠活動】TWQR今夜留給我，高雄兩大夜市消費最高享15%回饋",
+      "url": "https://www.ezpay.com.tw/info/Announcement/lastest_news_detail/person?post_data=342a8a388534dfd00a08c7d36f4afe2529c32d7a968271f53dcde41df89e7ccc",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "51fbca75f5a900cfd3e1",
+      "provider_name": "台灣 Pay",
+      "title": "清涼一夏．台灣PAY喝小仁泉享20%回饋！",
+      "url": "https://www.taiwanpay.com.tw/fisc-tpay/news/event/01KFMZ9EXY02V9B6K6M165D465",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2027-06-30，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "3e882686e6214eee5d21",
+      "provider_name": "一卡通 MONEY",
+      "title": "【2026 交通優惠】一卡通搭交通，優惠一路通！",
+      "url": "https://www.i-pass.com.tw/Preferential/Detail/GMZTMNQWERQDL64mh9Ji",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "27744f73b3600605ad69",
+      "provider_name": "台灣 Pay",
+      "title": "Autopass麻吉神助攻 用台灣Pay加油停車享20%回饋",
+      "url": "https://www.taiwanpay.com.tw/fisc-tpay/news/event/01KVZ2VVMHRVYN8583BTGMHTWB",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "82541110fdaea171aac2",
+      "provider_name": "台灣 Pay",
+      "title": "臨江街觀光夜市超給利 台灣Pay單筆享20%現金回饋",
+      "url": "https://www.taiwanpay.com.tw/fisc-tpay/news/event/01KVZ3X49YBZMK7BVJG5DBPHE9",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "b39ee6a575df56bb033f",
+      "provider_name": "icash Pay",
+      "title": "uniopen聯名卡icash2.0完成首次自動加值 搭北捷享7%回饋",
+      "url": "https://www.icashpay.com.tw/advertMessage/view/id/2407",
+      "decision": "not_featured",
+      "reason": "公開剩餘名額無法確認，保留網站與限制；首頁優先較近截止及本輪新額滿。"
+    },
+    {
+      "key": "4bfd65f65198f04fed47",
+      "provider_name": "全支付／PX Pay Plus",
+      "title": "iGO機場接送｜單筆滿$599享10%全點回饋",
+      "url": "https://marketing.pxpayplus.com/pxplus_marketing_page/activity_content_page?EventId=83",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "773a6396e5943051dc9a",
+      "provider_name": "全支付／PX Pay Plus",
+      "title": "富邦產險單筆保費滿額享全點限量回饋！",
+      "url": "https://marketing.pxpayplus.com/pxplus_marketing_page/activity_content_page?EventId=101",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "de5397997836933829a1",
+      "provider_name": "台灣 Pay",
+      "title": "寧夏夜市愛逮玩 台灣Pay享20%回饋",
+      "url": "https://www.taiwanpay.com.tw/fisc-tpay/news/event/01KTBEPC9T5BE3J8C4EVX49RFD",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "e0ba77365f86a3e587a2",
+      "provider_name": "台灣 Pay",
+      "title": "耐斯購物Pay你享回饋",
+      "url": "https://www.taiwanpay.com.tw/fisc-tpay/news/event/01KTBE68A6TEEZDMT9MYRXJDY4",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-27，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "a0f1e556fad1d3eec82f",
+      "provider_name": "街口支付",
+      "title": "2026/7/1 - 12/31 週日萬家福、樂家康品牌日 領券採買最高享18%",
+      "url": "https://mkt.jkopay.com/zh-TW/campaign/prosperityplaza",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "eddddee3318a40c79a8f",
+      "provider_name": "街口支付",
+      "title": "看到 PayPay 用街口！玩日本週週最高 20%",
+      "url": "https://mkt.jkopay.com/zh-TW/campaign/japan",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "022c43e95680a1f34848",
+      "provider_name": "街口支付",
+      "title": "預訂 Trip.com 用街口",
+      "url": "https://mkt.jkopay.com/zh-TW/campaign/tripcom",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "fa1f22e7b381b42708dc",
+      "provider_name": "一卡通 MONEY",
+      "title": "【捐款專區】透過 iPASS MONEY APP 捐款享 10% 回饋！",
+      "url": "https://www.i-pass.com.tw/Preferential/Detail/GMZTQNITHBGIV64hjluw",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "ad0ad65d97f1d85cb482",
+      "provider_name": "歐付寶",
+      "title": "歐付寶前進仁愛鄉，TWQR輕鬆付享10%回饋",
+      "url": "https://www.opay.tw/Announcement/DetailAnnouncement?nID=4569",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2027-03-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "698ed85a150a07e0752d",
+      "provider_name": "歐付寶",
+      "title": "歐付寶漫遊員山鄉，TWQR輕鬆付 享10%回饋",
+      "url": "https://www.opay.tw/Announcement/DetailAnnouncement?nID=4570",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2027-03-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "8550f4dc2239ffd27e9f",
+      "provider_name": "台灣 Pay",
+      "title": "迺延三夜市就用TWQR「台灣Pay」樂享20%回饋",
+      "url": "https://www.taiwanpay.com.tw/fisc-tpay/news/event/01KY4P02S3DCNG40XPWX4E80H0",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2027-01-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "cd1cd6613cb8bc6e1bbd",
+      "provider_name": "icash Pay",
+      "title": "2026下半年uniopen 聯名卡x ICP疊加攻略",
+      "url": "https://www.icashpay.com.tw/advertMessage/view/id/2370",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "85672218115a9dfc23dc",
+      "provider_name": "悠遊付",
+      "title": "元大悠遊聯名卡首次自動加值享最高20%回饋刷卡金",
+      "url": "https://easywallet.easycard.com.tw/benefit/content?id=1787728059",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "41823819fe937e7227be",
+      "provider_name": "歐付寶",
+      "title": "歐付寶暢遊馬祖享回饋 TWQR馬上Pay10%",
+      "url": "https://www.opay.tw/Announcement/DetailAnnouncement?nID=4593",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "4bf197180552f38be26d",
+      "provider_name": "台灣 Pay",
+      "title": "傑昇愛用台灣Pay 獨享10%回饋",
+      "url": "https://www.taiwanpay.com.tw/fisc-tpay/news/event/01M1XEMCRWGCH13W37HK8SBS4B",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "ab4483a720b5b6e4bd9f",
+      "provider_name": "台灣 Pay",
+      "title": "泳渡日月潭就用台灣Pay 筆筆20%回饋最挺你",
+      "url": "https://www.taiwanpay.com.tw/fisc-tpay/news/event/01K0BVJNBDJ2BGK3EN32KHH68W",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2027-03-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "e0c859e2f3334c29ad40",
+      "provider_name": "台灣 Pay",
+      "title": "老少咸宜作伙台灣Pay！華西街×師大商圈享20%回饋",
+      "url": "https://www.taiwanpay.com.tw/fisc-tpay/news/event/01KY4NSMDTNPBDFSGRJSYJETSM",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "8976d38f45c96aee59ad",
+      "provider_name": "台灣 Pay",
+      "title": "Apple Rewards Store Pay你換新機 享10%回饋",
+      "url": "https://www.taiwanpay.com.tw/fisc-tpay/news/event/01KD77ZWDJ8TWJZC8F3VN9HTZ4",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "44aff2325f124be61496",
+      "provider_name": "台灣 Pay",
+      "title": "It’s「米」Time！刷台灣Pay享20%回饋",
+      "url": "https://www.taiwanpay.com.tw/fisc-tpay/news/event/01KTBDPHSJF8C5A9ESQAP4AM75",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2027-03-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "b991dbbb9868660926c9",
+      "provider_name": "OPEN錢包",
+      "title": "OPEN錢包綁\n聯邦銀行",
+      "url": "https://www.7-11.com.tw/service/Pay.aspx/1000#openwallet-33ec6f4ee7ec",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "79e6473028daeb69b317",
+      "provider_name": "icash Pay",
+      "title": "icash Pay乘車碼點數折抵享30%回饋",
+      "url": "https://www.icashpay.com.tw/advertMessage/view/id/2544",
+      "decision": "not_featured",
+      "reason": "公開剩餘名額無法確認，保留網站與限制；首頁優先較近截止及本輪新額滿。"
+    },
+    {
+      "key": "3b594a9fe70997f1666c",
+      "provider_name": "icash Pay",
+      "title": "i預購& i划算支付最好Pay 最高回饋15%",
+      "url": "https://www.icashpay.com.tw/advertMessage/view/id/2529",
+      "decision": "not_featured",
+      "reason": "公開剩餘名額無法確認，保留網站與限制；首頁優先較近截止及本輪新額滿。"
+    },
+    {
+      "key": "ce3381e898195a343f32",
+      "provider_name": "台灣 Pay",
+      "title": "艋舺夜市超給利 台灣Pay單筆享20%現金回饋",
+      "url": "https://www.taiwanpay.com.tw/fisc-tpay/news/event/01KTBDSM6DXNFC5Q2GET6PM705",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2027-03-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "96156b5041a60e7a4cc6",
+      "provider_name": "台灣 Pay",
+      "title": "頂上加碼 掃 TWQR 享 10% 回饋",
+      "url": "https://www.taiwanpay.com.tw/fisc-tpay/news/event/01M3RQRFNF47TZRD8068R819G2",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "fe55519088a5ed1ac3f6",
+      "provider_name": "悠遊付",
+      "title": "【指定餐廳】 悠遊付週週領券最高回饋13%",
+      "url": "https://easywallet.easycard.com.tw/benefit/content?id=1789526598",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "9fdfe37b3f86dd39a6f3",
+      "provider_name": "悠遊付",
+      "title": "【第一銀行 X 悠遊付】跟著小粉獅「悠遊」享回饋",
+      "url": "https://easywallet.easycard.com.tw/benefit/content?id=1789539348",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "83c12dd23dc73dd438fa",
+      "provider_name": "悠遊付",
+      "title": "三商巧福-點購指定套餐享加價購",
+      "url": "https://easywallet.easycard.com.tw/benefit/content?id=1789548962",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2027-03-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "4d7b2079f3e80761b20e",
+      "provider_name": "悠遊付",
+      "title": "三商炸雞-炸雞獨享餐特價119元",
+      "url": "https://easywallet.easycard.com.tw/benefit/content?id=1789541938",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2027-03-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "2aa38d15e8a9c55c962c",
+      "provider_name": "悠遊付",
+      "title": "三商鮮五丼-點主餐享蒜味時蔬30元加價購",
+      "url": "https://easywallet.easycard.com.tw/benefit/content?id=1789543374",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2027-03-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "3f0fe59435df6d62ca9f",
+      "provider_name": "悠遊付",
+      "title": "兆豐信用卡綁定悠遊付 滿額最高10%回饋！",
+      "url": "https://easywallet.easycard.com.tw/benefit/content?id=1790925074",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "d3cf04643d7c4f23eed2",
+      "provider_name": "悠遊付",
+      "title": "品川蘭-指定套餐特價289元",
+      "url": "https://easywallet.easycard.com.tw/benefit/content?id=1789548305",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2027-03-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "663bed954827340feb64",
+      "provider_name": "悠遊付",
+      "title": "拿坡里-Mini雙享餐 特價299元",
+      "url": "https://easywallet.easycard.com.tw/benefit/content?id=1789539614",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2027-03-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "0ea483ccdffbfd150bfe",
+      "provider_name": "悠遊付",
+      "title": "福勝亭-卡滋豬排丼定食套餐特價295元",
+      "url": "https://easywallet.easycard.com.tw/benefit/content?id=1789547095",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2027-03-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "9135c8018e4f526a57f6",
+      "provider_name": "悠遊付",
+      "title": "頂呱呱_悠遊美味餐180元",
+      "url": "https://easywallet.easycard.com.tw/benefit/content?id=1789960541",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "fe4d0843aac79292529a",
+      "provider_name": "歐付寶",
+      "title": "中野安全帽頂上加碼 歐付寶掃TWQR享10%",
+      "url": "https://www.opay.tw/Announcement/DetailAnnouncement?nID=4656",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "ffeffb480283ab3bbaeb",
+      "provider_name": "歐付寶",
+      "title": "新社大安歐付寶TWQR消費趣，10%回饋很給利！",
+      "url": "https://www.opay.tw/Announcement/DetailAnnouncement?nID=4629",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2027-03-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "67d17bfb274f38616dfd",
+      "provider_name": "歐付寶",
+      "title": "萊爾富使用歐付寶消費滿150元享10%回饋！",
+      "url": "https://www.opay.tw/Announcement/DetailAnnouncement?nID=4628",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "f43bb05a561aa5b34855",
+      "provider_name": "街口支付",
+      "title": "街口會員精選任務，月月送好禮！",
+      "url": "https://mkt.jkopay.com/zh-TW/campaign/jkomembertask",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "9ef4d0bb612afe6d3d64",
+      "provider_name": "街口支付",
+      "title": "2026/10/6 - 12/31 街口支付繳費享最高 12% 回饋",
+      "url": "https://mkt.jkopay.com/zh-TW/campaign/jkopayebill",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "46f26964ac1fe19e8890",
+      "provider_name": "台灣 Pay",
+      "title": "相揪汐止買菜趣 TWQR獨享20%回饋",
+      "url": "https://www.taiwanpay.com.tw/fisc-tpay/news/event/01M25DF97H38K4205DRVJ2VYKJ",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "de4641edf96250e9c4a2",
+      "provider_name": "台灣 Pay",
+      "title": "藝遊三鶯，台灣Pay暢享20%回饋",
+      "url": "https://www.taiwanpay.com.tw/fisc-tpay/news/event/01M25DACEE89W46XVEVBD8YVBN",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2027-05-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "2200ecf5807e32ec52c4",
+      "provider_name": "台灣 Pay",
+      "title": "仁愛市場用台灣Pay 樂享20%回饋",
+      "url": "https://www.taiwanpay.com.tw/fisc-tpay/news/event/01M25D9EP31SW49V1ETM0V01JX",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2027-04-30，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "0ae7240fdb0f18c76849",
+      "provider_name": "台灣 Pay",
+      "title": "2026臺北溫泉季揪用台灣Pay享20%大回饋",
+      "url": "https://www.taiwanpay.com.tw/fisc-tpay/news/event/01M25D8H2HZPDC2WM4H3WRXBDX",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2027-04-30，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "078abb21c1759a8b3295",
+      "provider_name": "icash Pay",
+      "title": "BEING spa單筆滿額最高回饋10%",
+      "url": "https://www.icashpay.com.tw/advertMessage/view/id/2587",
+      "decision": "not_featured",
+      "reason": "公開剩餘名額無法確認，保留網站與限制；首頁優先較近截止及本輪新額滿。"
+    },
+    {
+      "key": "90166a5d939364b229a0",
+      "provider_name": "台灣 Pay",
+      "title": "桃園市復興區 TWQR 10% 任一Pay回饋",
+      "url": "https://www.taiwanpay.com.tw/fisc-tpay/news/event/01M63D4547P7HH9SF5VK24H56G",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2027-01-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "8e5bbce619364162099f",
+      "provider_name": "台灣 Pay",
+      "title": "花蓮縣秀林鄉、萬榮鄉及卓溪鄉 TWQR 10% 任一Pay回饋",
+      "url": "https://www.taiwanpay.com.tw/fisc-tpay/news/event/01M63CT82WXBNMC3ZV94SB0SDB",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2027-01-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "cc4d5d3a90173b639c4b",
+      "provider_name": "台灣 Pay",
+      "title": "阿爾法集美味 台灣Pay享15%回饋",
+      "url": "https://www.taiwanpay.com.tw/fisc-tpay/news/event/01M63DDBGY0P3HK98RVSXNG6DQ",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2027-04-30，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "8a753eb251c54465ee21",
+      "provider_name": "台灣 Pay",
+      "title": "食在有感 築間餐飲集團台灣Pay回饋20%",
+      "url": "https://www.taiwanpay.com.tw/fisc-tpay/news/event/01M25DDM2VD0W59AVTN06AY48Z",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2027-04-30，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "faf822acacf8cd81985f",
+      "provider_name": "悠遊付",
+      "title": "王道新戶綁悠遊付消費扣款3筆送500元 指定行動支付最高12.8%現金回饋",
+      "url": "https://easywallet.easycard.com.tw/benefit/content?id=1793608330",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-30，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "d9ef832a8dc75cf9f5fa",
+      "provider_name": "歐付寶",
+      "title": "歐付寶TWQR任一Pay，桃園市復興區10%回饋",
+      "url": "https://www.opay.tw/announcement/DetailAnnouncement?nID=4687",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2027-01-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "92b78ca1e168da62b702",
+      "provider_name": "歐付寶",
+      "title": "歐付寶TWQR任一Pay，花蓮縣指定店家享10%回饋",
+      "url": "https://www.opay.tw/announcement/DetailAnnouncement?nID=4686",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2027-01-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "0ecebcf6b2d01465a816",
+      "provider_name": "一卡通 MONEY",
+      "title": "【京站台北店／京站小碧潭店】用 iPASS MONEY 消費，滿額贈好禮！",
+      "url": "https://www.i-pass.com.tw/Preferential/Detail/GM2DEMY5UQHAO64HZOTi",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "6ff94472fa4f2f798a1a",
+      "provider_name": "台灣 Pay",
+      "title": "台灣Pay × PChome 24h購物．最高享10%P幣歡樂送",
+      "url": "https://www.taiwanpay.com.tw/fisc-tpay/news/event/01M25D48FPW4MXQ3JRKAMJMT90",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2027-01-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "f89a07bf580a5cd9c6a9",
+      "provider_name": "台灣 Pay",
+      "title": "橡木桶刷台灣Pay 滿1,500元送300元回饋",
+      "url": "https://www.taiwanpay.com.tw/fisc-tpay/news/event/01M25D6D3SE9MXZV5X2A2EJ5JS",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2027-02-10，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "03bfd2f086e46835ead1",
+      "provider_name": "台灣 Pay",
+      "title": "新樂點智販機 台灣Pay購優惠",
+      "url": "https://www.taiwanpay.com.tw/fisc-tpay/news/event/01M25D254N51GDY1PMKT9BBTT9",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2027-04-30，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "6651db25f2c9dc965a1c",
+      "provider_name": "icash Pay",
+      "title": "山隆加油站用icash Pay支付 最高回饋13%",
+      "url": "https://www.icashpay.com.tw/advertMessage/view/id/2605",
+      "decision": "not_featured",
+      "reason": "公開剩餘名額無法確認，保留網站與限制；首頁優先較近截止及本輪新額滿。"
+    },
+    {
+      "key": "8f1673a5560dfd6e52ca",
+      "provider_name": "icash Pay",
+      "title": "icash Pay韓國TWQR最高回饋15%",
+      "url": "https://www.icashpay.com.tw/advertMessage/view/id/2525",
+      "decision": "not_featured",
+      "reason": "公開剩餘名額無法確認，保留網站與限制；首頁優先較近截止及本輪新額滿。"
+    },
+    {
+      "key": "6485e0ae65e7a1cad0c7",
+      "provider_name": "一卡通 MONEY",
+      "title": "【台新銀行】指定連結開立 Richart 數位存款帳戶，完成指定任務享 350 元回饋",
+      "url": "https://www.i-pass.com.tw/Preferential/Detail/GM2DKNAUEXWGN64nHcIQ",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2027-03-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "0e94da77e8446aef0ff4",
+      "provider_name": "台灣 Pay",
+      "title": "TWQR趣苗栗 10%回饋很給利",
+      "url": "https://www.taiwanpay.com.tw/fisc-tpay/news/event/01M25D0MERJR5AF2HN4QMR4DW1",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2027-03-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "a1b2b36821d1c82f737d",
+      "provider_name": "歐付寶",
+      "title": "歐付寶TWQR趣苗栗，10%回饋很給利",
+      "url": "https://www.opay.tw/announcement/DetailAnnouncement?nID=4688",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2027-03-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "399cc28b19ff322bec45",
+      "provider_name": "街口支付",
+      "title": "2026/12/1 - 12/31 週六百貨日，最高享 20% 優惠",
+      "url": "https://mkt.jkopay.com/zh-TW/campaign/jkomall2026",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "ebd935bc196ed3a42507",
+      "provider_name": "街口支付",
+      "title": "2026/12/1 - 12/31 週六肯德基.必勝客品牌日，領券享九折優惠! -10月",
+      "url": "https://mkt.jkopay.com/zh-TW/campaign/kfcpizzahot",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "4e3d88a854fe89d871cc",
+      "provider_name": "街口支付",
+      "title": "Shopline 全通路滿 $1,500折 $100、滿 $2,500折 $200",
+      "url": "https://mkt.jkopay.com/zh-TW/event/shopline202612",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-25，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "3a279c11338b367c2376",
+      "provider_name": "街口支付",
+      "title": "用街口支付，Apple 服務輕鬆付！",
+      "url": "https://mkt.jkopay.com/zh-TW/campaign/appleservice",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-31，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    },
+    {
+      "key": "88c97a98adc8c4359831",
+      "provider_name": "悠遊付",
+      "title": "【微風聖誕慶】 悠遊付滿額最高回饋15%",
+      "url": "https://easywallet.easycard.com.tw/benefit/content?id=1793083721",
+      "decision": "not_featured",
+      "reason": "活動持續收錄至2026-12-25，未列本輪狀態改變；首頁優先12/9截止、12/11用券與新額滿警示。"
+    }
+  ],
+  "status_changes": [
+    {
+      "provider_id": "openwallet",
+      "provider_name": "OPEN錢包",
+      "title": "OPEN錢包綁\n兆豐銀行",
+      "url": "https://www.7-11.com.tw/service/Pay.aspx/1000#openwallet-1043f2163256",
+      "from": "not_marked_full",
+      "to": "partial_sold_out",
+      "observed_at": "2026-12-08T14:22:55.360276+08:00"
+    },
+    {
+      "provider_id": "jkopay",
+      "provider_name": "街口支付",
+      "title": "線上點燈祈福保平安",
+      "url": "https://mkt.jkopay.com/zh-TW/event/temple",
+      "from": "unknown",
+      "to": "not_marked_full",
+      "observed_at": "2026-12-08T14:22:55.360276+08:00"
+    },
+    {
+      "provider_id": "jkopay",
+      "provider_name": "街口支付",
+      "title": "街口支付捐款專區",
+      "url": "https://mkt.jkopay.com/zh-TW/event/jkopay-donation",
+      "from": "unknown",
+      "to": "not_marked_full",
+      "observed_at": "2026-12-08T14:22:55.360276+08:00"
+    },
+    {
+      "provider_id": "taiwanpay",
+      "provider_name": "台灣 Pay",
+      "title": "(活動額滿)東森購物刷台灣Pay回饋加倍享20%",
+      "url": "https://www.taiwanpay.com.tw/fisc-tpay/news/event/01M5Y99J3JWCWNDS6JBSE5FY0P",
+      "from": "not_marked_full",
+      "to": "sold_out",
+      "observed_at": "2026-12-08T14:22:55.360276+08:00"
+    },
+    {
+      "provider_id": "pxpay",
+      "provider_name": "PX Pay",
+      "title": "PX Pay 指定銀行週末滿額福利點活動",
+      "url": "https://cardpoint.pxmartevent.com.tw/event/GetEventList?event_type=1&period=2026-12-04~2026-12-30&pay_type=%5B%221%22%5D",
+      "from": "confirmed_available",
+      "to": "partial_sold_out",
+      "observed_at": "2026-12-08T14:22:55.360276+08:00"
+    },
+    {
+      "provider_id": "ipassmoney",
+      "provider_name": "一卡通 MONEY",
+      "title": "【活動一回饋上限已於 2026/12/7 16:00 額滿】【土地銀行】iPASS MONEY 連結土地銀行帳戶，完成任務最高享 50 元！",
+      "url": "https://www.i-pass.com.tw/Preferential/Detail/GM2DINIKFTAWL64pmokA",
+      "from": "not_marked_full",
+      "to": "partial_sold_out",
+      "observed_at": "2026-12-08T14:22:55.360276+08:00"
+    }
+  ],
+  "review_required_count": 9,
+  "coverage_limits": [
+    {
+      "provider_id": "linepaymoney",
+      "provider_name": "LINE Pay Money",
+      "source_name": "LINE Pay Money 官方入口",
+      "url": "https://pay.line.me/portal/tw-lpm",
+      "issue": "incomplete_public_campaign_catalogue",
+      "discovered_count": 0,
+      "reason": "已核對連加電子支付現行LINE Pay Money官方活動，補入乘車碼、TPASS及邀請好友三項；已截止的未成年開戶活動不列現行優惠。公開入口未提供可驗證完整性的Money專屬活動目錄，搜尋結果不能證明已涵蓋全部；個人任務進度、券況及App專屬活動仍無法公開確認，亦不以舊一卡通同名活動代替。",
+      "evidence": [
+        {
+          "label": "LINE Pay Money 官方入口",
+          "url": "https://pay.line.me/portal/tw-lpm"
+        },
+        {
+          "label": "現行連加Money官方活動：transit",
+          "url": "https://web-tw-pay.line.me/cms/event/template1.3/6e2f1143-fdd5-4a01-9583-611668f4e733"
+        },
+        {
+          "label": "現行連加Money官方活動：tpass",
+          "url": "https://web-tw-pay.line.me/cms/event/template1.3/a120d186-5e63-4e58-b654-4fbe02df9d8d"
+        },
+        {
+          "label": "現行連加Money官方活動：invite",
+          "url": "https://web-tw-pay.line.me/cms/event/template1.3/382a39bc-1649-4a86-944c-ac5161e1eba6"
+        }
+      ],
+      "reviewed_at": "2026-12-05T12:59:11.982764+08:00"
+    },
+    {
+      "provider_id": "fullpay",
+      "provider_name": "全支付／PX Pay Plus",
+      "source_name": "官方主題活動總覽與關聯圖",
+      "url": "https://marketing.pxpayplus.com/pxplus_marketing_page/100big_2026",
+      "issue": "partial_public_activity_discovery",
+      "discovered_count": 18,
+      "reason": "已讀取官方主題活動、最新消息與公開活動狀態；活動編號探索並不是官方完整目錄，因此無法證明尚未出現在公開入口或App通知的活動已全數納入。未公開的專屬活動與剩餘名額，須由業者提供完整清單或於App核對。",
+      "evidence": [
+        {
+          "label": "全支付百大品牌活動總覽",
+          "url": "https://marketing.pxpayplus.com/pxplus_marketing_page/100big_2026"
+        },
+        {
+          "label": "全支付夏日乾杯飲料季總覽",
+          "url": "https://marketing.pxpayplus.com/pxplus_marketing_page/2026Drink"
+        },
+        {
+          "label": "全支付官網最新消息",
+          "url": "https://www.pxpayplus.com/news/%E5%85%A8%E9%83%A8/1"
+        }
+      ],
+      "reviewed_at": "2026-12-05T12:59:11.982764+08:00"
+    },
+    {
+      "provider_id": "piwallet",
+      "provider_name": "Pi 拍錢包",
+      "source_name": "官方主題活動總覽與關聯圖",
+      "url": "https://web.piapp.com.tw/events/",
+      "issue": "partial_public_activity_discovery",
+      "discovered_count": 87,
+      "reason": "官方活動與公告文章清單已逐頁讀到終頁；能確認的是公開文章範圍，不能據此保證App限定券、個別會員優惠或未刊登文章的活動已全數涵蓋。未公開名額仍需查App。",
+      "evidence": [
+        {
+          "label": "Pi 拍錢包官方活動文章 API",
+          "url": "https://web.piapp.com.tw/events/"
+        },
+        {
+          "label": "Pi 拍錢包官方公告 API",
+          "url": "https://web.piapp.com.tw/"
+        }
+      ],
+      "reviewed_at": "2026-12-05T12:59:11.982764+08:00"
+    },
+    {
+      "provider_id": "pxpay",
+      "provider_name": "PX Pay",
+      "source_name": "官方主題活動總覽與關聯圖",
+      "url": "https://www.pxmart.com.tw/campaign/pxpay-card",
+      "issue": "partial_public_activity_discovery",
+      "discovered_count": 2,
+      "reason": "官方頁面混合PX Pay與信用卡活動，本網站僅納入明確標示PX Pay的卡片，另查官方銀行福利點名額。其他付款工具不混列；App專屬券及未出現在已驗證入口的合作活動，無法公開確認完整性。",
+      "evidence": [
+        {
+          "label": "全聯 PX Pay 官方活動卡",
+          "url": "https://www.pxmart.com.tw/campaign/pxpay-card"
+        },
+        {
+          "label": "PX Pay 指定銀行福利點即時名額",
+          "url": "https://cardpoint.pxmartevent.com.tw/"
+        }
+      ],
+      "reviewed_at": "2026-12-05T12:59:11.982764+08:00"
+    },
+    {
+      "provider_id": "famipay",
+      "provider_name": "My FamiPay",
+      "source_name": "官方主題活動總覽與關聯圖",
+      "url": "https://www.family.com.tw/Marketing/zh/Event",
+      "issue": "partial_public_activity_discovery",
+      "discovered_count": 1,
+      "reason": "全家公開卡片雖標示My FamiPay支付優惠，實際連結為Fami錢包服務條款，已改列服務參考，不當作限期優惠或待複核活動。此入口無法證明已涵蓋My FamiPay全部銀行活動、App專屬券與個人登記狀況；需取得明確活動辦法後才能納入。",
+      "evidence": [
+        {
+          "label": "全家官方 FamiPay 活動卡",
+          "url": "https://www.family.com.tw/Marketing/zh/Event"
+        },
+        {
+          "label": "卡片實際連結：Fami錢包服務條款",
+          "url": "https://nevent.family.com.tw/famiwallet/"
+        }
+      ],
+      "reviewed_at": "2026-12-05T13:38:01.420340+08:00"
+    },
+    {
+      "provider_id": "openwallet",
+      "provider_name": "OPEN錢包",
+      "source_name": "官方主題活動總覽與關聯圖",
+      "url": "https://www.7-11.com.tw/service/Pay.aspx/1000",
+      "issue": "partial_public_activity_discovery",
+      "discovered_count": 7,
+      "reason": "已按銀行與月份讀取7-ELEVEN官方OPEN錢包優惠表；此表代表7-ELEVEN通路，不是所有OPEN錢包場景或App優惠的完整目錄。未公告額滿的銀行，也不能據此保證仍有名額。",
+      "evidence": [
+        {
+          "label": "7-ELEVEN 官方支付服務入口",
+          "url": "https://www.7-11.com.tw/service/Pay.aspx/1000"
+        }
+      ],
+      "reviewed_at": "2026-12-05T12:59:11.982764+08:00"
+    },
+    {
+      "provider_id": "pluspay",
+      "provider_name": "全盈+PAY",
+      "source_name": "官方主題活動總覽與關聯圖",
+      "url": "https://www.pluspay.com.tw/News/activity",
+      "issue": "partial_public_activity_discovery",
+      "discovered_count": 2526,
+      "reason": "官方公告已完整讀取，贈獎派發或歷史公告不當成現行優惠。舊動態活動總覽目前只取得網頁應用程式外殼；本輪未找到可驗證的完整App活動及專屬券目錄，因此不宣稱活動全數涵蓋。",
+      "evidence": [
+        {
+          "label": "全盈+PAY 官方完整公告 API",
+          "url": "https://www.pluspay.com.tw/News/activity"
+        }
+      ],
+      "reviewed_at": "2026-12-05T12:59:11.982764+08:00"
+    },
+    {
+      "provider_id": "linepaymoney",
+      "provider_name": "LINE Pay Money",
+      "source_name": "官方主題活動總覽與關聯圖",
+      "url": "https://pay.line.me/portal/tw-lpm",
+      "issue": "partial_public_activity_discovery",
+      "discovered_count": 0,
+      "reason": "已核對連加電子支付現行LINE Pay Money官方活動，補入乘車碼、TPASS及邀請好友三項；已截止的未成年開戶活動不列現行優惠。公開入口未提供可驗證完整性的Money專屬活動目錄，搜尋結果不能證明已涵蓋全部；個人任務進度、券況及App專屬活動仍無法公開確認，亦不以舊一卡通同名活動代替。",
+      "evidence": [
+        {
+          "label": "LINE Pay Money 官方入口",
+          "url": "https://pay.line.me/portal/tw-lpm"
+        },
+        {
+          "label": "現行連加Money官方活動：transit",
+          "url": "https://web-tw-pay.line.me/cms/event/template1.3/6e2f1143-fdd5-4a01-9583-611668f4e733"
+        },
+        {
+          "label": "現行連加Money官方活動：tpass",
+          "url": "https://web-tw-pay.line.me/cms/event/template1.3/a120d186-5e63-4e58-b654-4fbe02df9d8d"
+        },
+        {
+          "label": "現行連加Money官方活動：invite",
+          "url": "https://web-tw-pay.line.me/cms/event/template1.3/382a39bc-1649-4a86-944c-ac5161e1eba6"
+        }
+      ],
+      "reviewed_at": "2026-12-05T12:59:11.982764+08:00"
+    }
+  ],
+  "source_failures": [
+    {
+      "provider_name": "橘子支付",
+      "url": "https://www.gamapay.com.tw/api/News/2657",
+      "reason": "read_timeout"
+    }
+  ],
+  "highlight_urls": [
+    "https://www.icashpay.com.tw/advertMessage/view/id/2640",
+    "https://easywallet.easycard.com.tw/benefit/content?id=1794211341",
+    "https://www.7-11.com.tw/service/Pay.aspx/1000#openwallet-1043f2163256",
+    "https://www.i-pass.com.tw/Preferential/Detail/GM2DINIKFTAWL64pmokA",
+    "https://cardpoint.pxmartevent.com.tw/event/GetEventList?event_type=1&period=2026-12-04~2026-12-30&pay_type=%5B%221%22%5D"
+  ]
+}

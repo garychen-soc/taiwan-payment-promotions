@@ -10,74 +10,39 @@ X-PUBLISHED-TTL:PT12H
 SOURCE;VALUE=URI:https://garychen-soc.github.io/taiwan-payment-promotions/c
  alendar.ics
 BEGIN:VEVENT
-UID:end-2026-12-05@taiwan-payment-promotions
-DTSTAMP:20261205T070131Z
-LAST-MODIFIED:20261205T070131Z
-DTSTART;VALUE=DATE:20261205
-DTEND;VALUE=DATE:20261206
-SUMMARY:2 檔優惠今日截止
-DESCRIPTION:今日截止優惠：\n1. 悠遊付｜【誠品生活5號會員
- 日】悠遊付滿額最高享8%\nhttps://easywallet.easycard.com.tw/benef
- it/content?id=1764668818\n2. 悠遊付｜減塑Easy Life｜妖山祭減塑
- 行動挑戰\nhttps://easywallet.easycard.com.tw/benefit/content?id=179428
- 3226\n\n完整資訊：https://garychen-soc.github.io/taiwan-payment-promo
- tions/\n實際優惠與名額以官方公告為準。
+UID:start-2026-12-08@taiwan-payment-promotions
+DTSTAMP:20261208T062255Z
+LAST-MODIFIED:20261208T062255Z
+DTSTART;VALUE=DATE:20261208
+DTEND;VALUE=DATE:20261209
+SUMMARY:2 檔優惠今日開跑
+DESCRIPTION:今日開跑優惠：\n1. icash Pay｜歡慶桃園捷運乘車
+ 碼上線 icash Pay最高贈60點\nhttps://www.icashpay.com.tw/advertMessa
+ ge/view/id/2654\n2. 悠遊付｜【桃園捷運】悠遊付乘車碼 搭
+ 桃捷任一趟送30%\nhttps://easywallet.easycard.com.tw/benefit/content?
+ id=1795683575\n\n完整資訊：https://garychen-soc.github.io/taiwan-paym
+ ent-promotions/\n實際優惠與名額以官方公告為準。
 TRANSP:TRANSPARENT
 URL:https://garychen-soc.github.io/taiwan-payment-promotions/
 END:VEVENT
 BEGIN:VEVENT
-UID:start-2026-12-05@taiwan-payment-promotions
-DTSTAMP:20261205T070131Z
-LAST-MODIFIED:20261205T070131Z
-DTSTART;VALUE=DATE:20261205
-DTEND;VALUE=DATE:20261206
-SUMMARY:1 檔優惠今日開跑
-DESCRIPTION:今日開跑優惠：\n1. 悠遊付｜【微風聖誕慶】 悠
- 遊付滿額最高回饋15%\nhttps://easywallet.easycard.com.tw/benefit/co
- ntent?id=1793083721\n\n完整資訊：https://garychen-soc.github.io/taiwa
- n-payment-promotions/\n實際優惠與名額以官方公告為準。
-TRANSP:TRANSPARENT
-URL:https://garychen-soc.github.io/taiwan-payment-promotions/
-END:VEVENT
-BEGIN:VEVENT
-UID:end-2026-12-06@taiwan-payment-promotions
-DTSTAMP:20261205T070131Z
-LAST-MODIFIED:20261205T070131Z
-DTSTART;VALUE=DATE:20261206
-DTEND;VALUE=DATE:20261207
-SUMMARY:3 檔優惠今日截止
-DESCRIPTION:今日截止優惠：\n1. Pi 拍錢包｜7-ELEVEN\nhttps://web.
- piapp.com.tw/events-7-eleven-202612/\n2. Pi 拍錢包｜⏰限量搶！買
- Uber/Uber Eats抵用券滿$200 贈Uber One免費會籍兩個月💎\nhttps
- ://web.piapp.com.tw/events-pi-tickets-ubereats-202611/\n3. 一卡通 MONEY
- ｜【7-ELEVEN】聖誕購物節用 iPASS MONEY APP 付款，每滿 999 
- 元現折 100 元！\nhttps://www.i-pass.com.tw/Preferential/Detail/GM2DKM
- I2JJID264VTOBE\n\n完整資訊：https://garychen-soc.github.io/taiwan-pay
- ment-promotions/\n實際優惠與名額以官方公告為準。
-TRANSP:TRANSPARENT
-URL:https://garychen-soc.github.io/taiwan-payment-promotions/
-END:VEVENT
-BEGIN:VEVENT
-UID:start-2026-12-07@taiwan-payment-promotions
-DTSTAMP:20261205T070131Z
-LAST-MODIFIED:20261205T070131Z
-DTSTART;VALUE=DATE:20261207
-DTEND;VALUE=DATE:20261208
-SUMMARY:3 檔優惠今日開跑
-DESCRIPTION:今日開跑優惠：\n1. 悠遊付｜捷安特新上線 試乘
- 體驗悠遊付掃碼領200元現金回饋券\nhttps://easywallet.easycard
- .com.tw/benefit/content?id=1795415019\n2. 街口支付｜2026/12/7 - 12/13
-  Klook 年終慶\nhttps://mkt.jkopay.com/zh-TW/campaign/klook\n3. 街口
- 支付｜2026/12/7-12/13 康是美好康大放送\nhttps://mkt.jkopay.com/
- zh-TW/event/cosmed202612\n\n完整資訊：https://garychen-soc.github.io/
- taiwan-payment-promotions/\n實際優惠與名額以官方公告為準。
+UID:end-2026-12-09@taiwan-payment-promotions
+DTSTAMP:20261208T062255Z
+LAST-MODIFIED:20261208T062255Z
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261210
+SUMMARY:1 檔優惠今日截止
+DESCRIPTION:今日截止優惠：\n1. icash Pay｜icash Pay博客來購物
+ 最好Pay 單筆滿額贈\nhttps://www.icashpay.com.tw/advertMessage/view/
+ id/2640\n\n完整資訊：https://garychen-soc.github.io/taiwan-payment-pr
+ omotions/\n實際優惠與名額以官方公告為準。
 TRANSP:TRANSPARENT
 URL:https://garychen-soc.github.io/taiwan-payment-promotions/
 END:VEVENT
 BEGIN:VEVENT
 UID:end-2026-12-10@taiwan-payment-promotions
-DTSTAMP:20261205T070131Z
-LAST-MODIFIED:20261205T070131Z
+DTSTAMP:20261208T062255Z
+LAST-MODIFIED:20261208T062255Z
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261211
 SUMMARY:1 檔優惠今日截止
@@ -91,8 +56,8 @@ URL:https://garychen-soc.github.io/taiwan-payment-promotions/
 END:VEVENT
 BEGIN:VEVENT
 UID:end-2026-12-11@taiwan-payment-promotions
-DTSTAMP:20261205T070131Z
-LAST-MODIFIED:20261205T070131Z
+DTSTAMP:20261208T062255Z
+LAST-MODIFIED:20261208T062255Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:1 檔優惠今日截止
@@ -105,24 +70,26 @@ URL:https://garychen-soc.github.io/taiwan-payment-promotions/
 END:VEVENT
 BEGIN:VEVENT
 UID:end-2026-12-12@taiwan-payment-promotions
-DTSTAMP:20261205T070131Z
-LAST-MODIFIED:20261205T070131Z
+DTSTAMP:20261208T062255Z
+LAST-MODIFIED:20261208T062255Z
 DTSTART;VALUE=DATE:20261212
 DTEND;VALUE=DATE:20261213
-SUMMARY:2 檔優惠今日截止
+SUMMARY:3 檔優惠今日截止
 DESCRIPTION:今日截止優惠：\n1. Pi 拍錢包｜PChome 24h購物🎊12
  12回饋盛典🎁滿額最高贈1500 P幣\nhttps://web.piapp.com.tw/2612p
  24/\n2. Pi 拍錢包｜主婦聯盟生活消費合作社｜ 2027年貨年
  菜預購滿額最高加碼贈300 P幣\nhttps://web.piapp.com.tw/hucc-coop
- _202611/\n\n完整資訊：https://garychen-soc.github.io/taiwan-payment-p
- romotions/\n實際優惠與名額以官方公告為準。
+ _202611/\n3. 街口支付｜2026/12/7-12/12 街口支付 x 淘寶雙 12 
+ 火熱開跑！\nhttps://mkt.jkopay.com/zh-TW/campaign/taobao\n\n完整資
+ 訊：https://garychen-soc.github.io/taiwan-payment-promotions/\n實際優
+ 惠與名額以官方公告為準。
 TRANSP:TRANSPARENT
 URL:https://garychen-soc.github.io/taiwan-payment-promotions/
 END:VEVENT
 BEGIN:VEVENT
 UID:end-2026-12-13@taiwan-payment-promotions
-DTSTAMP:20261205T070131Z
-LAST-MODIFIED:20261205T070131Z
+DTSTAMP:20261208T062255Z
+LAST-MODIFIED:20261208T062255Z
 DTSTART;VALUE=DATE:20261213
 DTEND;VALUE=DATE:20261214
 SUMMARY:3 檔優惠今日截止
@@ -139,8 +106,8 @@ URL:https://garychen-soc.github.io/taiwan-payment-promotions/
 END:VEVENT
 BEGIN:VEVENT
 UID:start-2026-12-14@taiwan-payment-promotions
-DTSTAMP:20261205T070131Z
-LAST-MODIFIED:20261205T070131Z
+DTSTAMP:20261208T062255Z
+LAST-MODIFIED:20261208T062255Z
 DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261215
 SUMMARY:1 檔優惠今日開跑
@@ -153,8 +120,8 @@ URL:https://garychen-soc.github.io/taiwan-payment-promotions/
 END:VEVENT
 BEGIN:VEVENT
 UID:end-2026-12-15@taiwan-payment-promotions
-DTSTAMP:20261205T070131Z
-LAST-MODIFIED:20261205T070131Z
+DTSTAMP:20261208T062255Z
+LAST-MODIFIED:20261208T062255Z
 DTSTART;VALUE=DATE:20261215
 DTEND;VALUE=DATE:20261216
 SUMMARY:1 檔優惠今日截止
@@ -168,8 +135,8 @@ URL:https://garychen-soc.github.io/taiwan-payment-promotions/
 END:VEVENT
 BEGIN:VEVENT
 UID:end-2026-12-16@taiwan-payment-promotions
-DTSTAMP:20261205T070131Z
-LAST-MODIFIED:20261205T070131Z
+DTSTAMP:20261208T062255Z
+LAST-MODIFIED:20261208T062255Z
 DTSTART;VALUE=DATE:20261216
 DTEND;VALUE=DATE:20261217
 SUMMARY:1 檔優惠今日截止
@@ -183,8 +150,8 @@ URL:https://garychen-soc.github.io/taiwan-payment-promotions/
 END:VEVENT
 BEGIN:VEVENT
 UID:end-2026-12-24@taiwan-payment-promotions
-DTSTAMP:20261205T070131Z
-LAST-MODIFIED:20261205T070131Z
+DTSTAMP:20261208T062255Z
+LAST-MODIFIED:20261208T062255Z
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
 SUMMARY:1 檔優惠今日截止
@@ -197,8 +164,8 @@ URL:https://garychen-soc.github.io/taiwan-payment-promotions/
 END:VEVENT
 BEGIN:VEVENT
 UID:end-2026-12-25@taiwan-payment-promotions
-DTSTAMP:20261205T070131Z
-LAST-MODIFIED:20261205T070131Z
+DTSTAMP:20261208T062255Z
+LAST-MODIFIED:20261208T062255Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:3 檔優惠今日截止
@@ -215,8 +182,8 @@ URL:https://garychen-soc.github.io/taiwan-payment-promotions/
 END:VEVENT
 BEGIN:VEVENT
 UID:end-2026-12-27@taiwan-payment-promotions
-DTSTAMP:20261205T070131Z
-LAST-MODIFIED:20261205T070131Z
+DTSTAMP:20261208T062255Z
+LAST-MODIFIED:20261208T062255Z
 DTSTART;VALUE=DATE:20261227
 DTEND;VALUE=DATE:20261228
 SUMMARY:2 檔優惠今日截止
@@ -231,8 +198,8 @@ URL:https://garychen-soc.github.io/taiwan-payment-promotions/
 END:VEVENT
 BEGIN:VEVENT
 UID:end-2026-12-29@taiwan-payment-promotions
-DTSTAMP:20261205T070131Z
-LAST-MODIFIED:20261205T070131Z
+DTSTAMP:20261208T062255Z
+LAST-MODIFIED:20261208T062255Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:1 檔優惠今日截止
@@ -246,8 +213,8 @@ URL:https://garychen-soc.github.io/taiwan-payment-promotions/
 END:VEVENT
 BEGIN:VEVENT
 UID:end-2026-12-30@taiwan-payment-promotions
-DTSTAMP:20261205T070131Z
-LAST-MODIFIED:20261205T070131Z
+DTSTAMP:20261208T062255Z
+LAST-MODIFIED:20261208T062255Z
 DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20261231
 SUMMARY:5 檔優惠今日截止
@@ -269,8 +236,8 @@ URL:https://garychen-soc.github.io/taiwan-payment-promotions/
 END:VEVENT
 BEGIN:VEVENT
 UID:end-2026-12-31@taiwan-payment-promotions
-DTSTAMP:20261205T070131Z
-LAST-MODIFIED:20261205T070131Z
+DTSTAMP:20261208T062255Z
+LAST-MODIFIED:20261208T062255Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:200 檔優惠今日截止
@@ -281,8 +248,8 @@ URL:https://garychen-soc.github.io/taiwan-payment-promotions/
 END:VEVENT
 BEGIN:VEVENT
 UID:end-2027-01-01@taiwan-payment-promotions
-DTSTAMP:20261205T070131Z
-LAST-MODIFIED:20261205T070131Z
+DTSTAMP:20261208T062255Z
+LAST-MODIFIED:20261208T062255Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:2 檔優惠今日截止
@@ -297,8 +264,8 @@ URL:https://garychen-soc.github.io/taiwan-payment-promotions/
 END:VEVENT
 BEGIN:VEVENT
 UID:end-2027-01-02@taiwan-payment-promotions
-DTSTAMP:20261205T070131Z
-LAST-MODIFIED:20261205T070131Z
+DTSTAMP:20261208T062255Z
+LAST-MODIFIED:20261208T062255Z
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270103
 SUMMARY:1 檔優惠今日截止
@@ -312,8 +279,8 @@ URL:https://garychen-soc.github.io/taiwan-payment-promotions/
 END:VEVENT
 BEGIN:VEVENT
 UID:end-2027-01-03@taiwan-payment-promotions
-DTSTAMP:20261205T070131Z
-LAST-MODIFIED:20261205T070131Z
+DTSTAMP:20261208T062255Z
+LAST-MODIFIED:20261208T062255Z
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
 SUMMARY:10 檔優惠今日截止
@@ -350,8 +317,8 @@ URL:https://garychen-soc.github.io/taiwan-payment-promotions/
 END:VEVENT
 BEGIN:VEVENT
 UID:end-2027-01-31@taiwan-payment-promotions
-DTSTAMP:20261205T070131Z
-LAST-MODIFIED:20261205T070131Z
+DTSTAMP:20261208T062255Z
+LAST-MODIFIED:20261208T062255Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:12 檔優惠今日截止
@@ -365,29 +332,30 @@ DESCRIPTION:今日截止優惠：\n1. icash Pay｜icash Pay韓國TWQR最高
  真食物專賣店，用台灣Pay享優惠\nhttps://www.taiwanpay.com.tw/f
  isc-tpay/news/event/01M25DBMCAEXQCN86SG7H3ZAJ8\n5. 台灣 Pay｜台灣Pay 
  × PChome 24h購物．最高享10%P幣歡樂送\nhttps://www.taiwanpay.com
- .tw/fisc-tpay/news/event/01M25D48FPW4MXQ3JRKAMJMT90\n6. 台灣 Pay｜東
- 森購物刷台灣Pay回饋加倍享20%\nhttps://www.taiwanpay.com.tw/fisc
- -tpay/news/event/01M5Y99J3JWCWNDS6JBSE5FY0P\n7. 台灣 Pay｜桃園市復
- 興區 TWQR 10% 任一Pay回饋\nhttps://www.taiwanpay.com.tw/fisc-tpay/ne
- ws/event/01M63D4547P7HH9SF5VK24H56G\n8. 台灣 Pay｜花蓮縣秀林鄉、
- 萬榮鄉及卓溪鄉 TWQR 10% 任一Pay回饋\nhttps://www.taiwanpay.com.
- tw/fisc-tpay/news/event/01M63CT82WXBNMC3ZV94SB0SDB\n9. 台灣 Pay｜迺延
- 三夜市就用TWQR「台灣Pay」樂享20%回饋\nhttps://www.taiwanpay.c
- om.tw/fisc-tpay/news/event/01KY4P02S3DCNG40XPWX4E80H0\n10. 悠遊付｜用
- 悠遊付搭乘雙北捷運公車 滿30趟最高送$100\nhttps://easywalle
- t.easycard.com.tw/benefit/content?id=1795661375\n11. 歐付寶｜歐付寶
- TWQR任一Pay，桃園市復興區10%回饋\nhttps://www.opay.tw/announcem
- ent/DetailAnnouncement?nID=4687\n12. 歐付寶｜歐付寶TWQR任一Pay，
- 花蓮縣指定店家享10%回饋\nhttps://www.opay.tw/announcement/Detail
- Announcement?nID=4686\n\n完整資訊：https://garychen-soc.github.io/tai
- wan-payment-promotions/\n實際優惠與名額以官方公告為準。
+ .tw/fisc-tpay/news/event/01M25D48FPW4MXQ3JRKAMJMT90\n6. 台灣 Pay｜桃
+ 園市復興區 TWQR 10% 任一Pay回饋\nhttps://www.taiwanpay.com.tw/fis
+ c-tpay/news/event/01M63D4547P7HH9SF5VK24H56G\n7. 台灣 Pay｜花蓮縣秀
+ 林鄉、萬榮鄉及卓溪鄉 TWQR 10% 任一Pay回饋\nhttps://www.taiwa
+ npay.com.tw/fisc-tpay/news/event/01M63CT82WXBNMC3ZV94SB0SDB\n8. 台灣 Pay
+ ｜迺延三夜市就用TWQR「台灣Pay」樂享20%回饋\nhttps://www.ta
+ iwanpay.com.tw/fisc-tpay/news/event/01KY4P02S3DCNG40XPWX4E80H0\n9. 悠遊
+ 付｜【桃園捷運】悠遊付乘車碼 搭桃捷任一趟送30%\nhttps
+ ://easywallet.easycard.com.tw/benefit/content?id=1795683575\n10. 悠遊付
+ ｜用悠遊付搭乘雙北捷運公車 滿30趟最高送$100\nhttps://eas
+ ywallet.easycard.com.tw/benefit/content?id=1795661375\n11. 歐付寶｜歐
+ 付寶TWQR任一Pay，桃園市復興區10%回饋\nhttps://www.opay.tw/ann
+ ouncement/DetailAnnouncement?nID=4687\n12. 歐付寶｜歐付寶TWQR任一
+ Pay，花蓮縣指定店家享10%回饋\nhttps://www.opay.tw/announcement/
+ DetailAnnouncement?nID=4686\n\n完整資訊：https://garychen-soc.github.
+ io/taiwan-payment-promotions/\n實際優惠與名額以官方公告為準
+ 。
 TRANSP:TRANSPARENT
 URL:https://garychen-soc.github.io/taiwan-payment-promotions/
 END:VEVENT
 BEGIN:VEVENT
 UID:end-2027-02-02@taiwan-payment-promotions
-DTSTAMP:20261205T070131Z
-LAST-MODIFIED:20261205T070131Z
+DTSTAMP:20261208T062255Z
+LAST-MODIFIED:20261208T062255Z
 DTSTART;VALUE=DATE:20270202
 DTEND;VALUE=DATE:20270203
 SUMMARY:1 檔優惠今日截止
@@ -400,8 +368,8 @@ URL:https://garychen-soc.github.io/taiwan-payment-promotions/
 END:VEVENT
 BEGIN:VEVENT
 UID:end-2027-02-10@taiwan-payment-promotions
-DTSTAMP:20261205T070131Z
-LAST-MODIFIED:20261205T070131Z
+DTSTAMP:20261208T062255Z
+LAST-MODIFIED:20261208T062255Z
 DTSTART;VALUE=DATE:20270210
 DTEND;VALUE=DATE:20270211
 SUMMARY:1 檔優惠今日截止
@@ -415,8 +383,8 @@ URL:https://garychen-soc.github.io/taiwan-payment-promotions/
 END:VEVENT
 BEGIN:VEVENT
 UID:end-2027-02-28@taiwan-payment-promotions
-DTSTAMP:20261205T070131Z
-LAST-MODIFIED:20261205T070131Z
+DTSTAMP:20261208T062255Z
+LAST-MODIFIED:20261208T062255Z
 DTSTART;VALUE=DATE:20270228
 DTEND;VALUE=DATE:20270301
 SUMMARY:3 檔優惠今日截止
@@ -434,8 +402,8 @@ URL:https://garychen-soc.github.io/taiwan-payment-promotions/
 END:VEVENT
 BEGIN:VEVENT
 UID:end-2027-03-31@taiwan-payment-promotions
-DTSTAMP:20261205T070131Z
-LAST-MODIFIED:20261205T070131Z
+DTSTAMP:20261208T062255Z
+LAST-MODIFIED:20261208T062255Z
 DTSTART;VALUE=DATE:20270331
 DTEND;VALUE=DATE:20270401
 SUMMARY:17 檔優惠今日截止
@@ -478,8 +446,8 @@ URL:https://garychen-soc.github.io/taiwan-payment-promotions/
 END:VEVENT
 BEGIN:VEVENT
 UID:end-2027-04-30@taiwan-payment-promotions
-DTSTAMP:20261205T070131Z
-LAST-MODIFIED:20261205T070131Z
+DTSTAMP:20261208T062255Z
+LAST-MODIFIED:20261208T062255Z
 DTSTART;VALUE=DATE:20270430
 DTEND;VALUE=DATE:20270501
 SUMMARY:5 檔優惠今日截止
@@ -500,8 +468,8 @@ URL:https://garychen-soc.github.io/taiwan-payment-promotions/
 END:VEVENT
 BEGIN:VEVENT
 UID:end-2027-05-31@taiwan-payment-promotions
-DTSTAMP:20261205T070131Z
-LAST-MODIFIED:20261205T070131Z
+DTSTAMP:20261208T062255Z
+LAST-MODIFIED:20261208T062255Z
 DTSTART;VALUE=DATE:20270531
 DTEND;VALUE=DATE:20270601
 SUMMARY:1 檔優惠今日截止
@@ -514,8 +482,8 @@ URL:https://garychen-soc.github.io/taiwan-payment-promotions/
 END:VEVENT
 BEGIN:VEVENT
 UID:end-2027-06-30@taiwan-payment-promotions
-DTSTAMP:20261205T070131Z
-LAST-MODIFIED:20261205T070131Z
+DTSTAMP:20261208T062255Z
+LAST-MODIFIED:20261208T062255Z
 DTSTART;VALUE=DATE:20270630
 DTEND;VALUE=DATE:20270701
 SUMMARY:2 檔優惠今日截止
@@ -531,8 +499,8 @@ URL:https://garychen-soc.github.io/taiwan-payment-promotions/
 END:VEVENT
 BEGIN:VEVENT
 UID:end-2028-01-01@taiwan-payment-promotions
-DTSTAMP:20261205T070131Z
-LAST-MODIFIED:20261205T070131Z
+DTSTAMP:20261208T062255Z
+LAST-MODIFIED:20261208T062255Z
 DTSTART;VALUE=DATE:20280101
 DTEND;VALUE=DATE:20280102
 SUMMARY:1 檔優惠今日截止

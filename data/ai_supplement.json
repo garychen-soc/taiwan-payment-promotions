@@ -1,55 +1,47 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-05T15:13:12.785587+08:00",
-  "headline": "官方圖片與外連辦法已補證：5項過期、4項修正、3項改列參考；其餘待複核與公開範圍限制均附原因。",
+  "generated_at": "2026-12-08T14:36:07.157697+08:00",
+  "headline": "12/8更新：博客來12/9截止、悠遊付12/11用券；OPEN兆豐、土銀與PX Pay額滿依月份及子活動分列。",
   "highlights": [
-    {
-      "kind": "official_activity",
-      "provider_id": "openwallet",
-      "provider_name": "OPEN錢包",
-      "title": "OPEN錢包：四家銀行12月10%回饋名額已滿",
-      "summary": "活動10/1–12/31；7-ELEVEN官方表格明列中信、國泰、富邦、玉山的12月10%回饋名額已滿。門檻依序單筆滿300／300／200／300元，每人每月上限80／80／50／60點。僅這四家銀行12月回饋池額滿，不代表整季或其他銀行同時額滿；其餘銀行剩餘名額未確認。",
-      "url": "https://www.7-11.com.tw/service/Pay.aspx/1000#openwallet-8ff81528edad"
-    },
-    {
-      "kind": "official_activity",
-      "provider_id": "piwallet",
-      "provider_name": "Pi 拍錢包",
-      "title": "Pi拍錢包7-ELEVEN：滿999折100，12/6截止",
-      "summary": "12/1–12/6指定商品以Pi拍錢包App付款碼、綁玉山／台新／聯邦／中信等指定信用卡，單筆實付滿999元折100元；限前1.25萬筆、單筆不累折，P幣折抵不計入實付。商品與實際額滿以7-ELEVEN系統為準；公開剩餘名額未確認，不把限量條件當成已額滿。",
-      "url": "https://web.piapp.com.tw/events-7-eleven-202612/"
-    },
-    {
-      "kind": "official_activity",
-      "provider_id": "jkopay",
-      "provider_name": "街口支付",
-      "title": "街口康是美：12/7起滿666折66",
-      "summary": "領券至12/13，用券限12/7–12/13康是美適用實體門市；先領街口券，單筆滿666元折66元，每人限用1次、先折先贏。另有需登記的7%街口幣及指定付款加碼，須分別符合規則；抽OPENPOINT為抽獎，不是保證回饋。",
-      "url": "https://mkt.jkopay.com/zh-TW/event/cosmed202612"
-    },
-    {
-      "kind": "official_activity",
-      "provider_id": "linepaymoney",
-      "provider_name": "LINE Pay Money",
-      "title": "LINE Pay Money乘車碼：前10趟10%，達任務再20%",
-      "summary": "10/1–12/31限指定台北／新北捷運與公車，11/1起含基隆市公車；每月前10趟10%，單月累計30筆且各筆實付大於0元再20%，點數與券折抵不計入實付。須先同意行銷資訊提供政策；不含貓空、三鶯、淡水及安坑輕軌。個人任務進度與券況需查App，公開無法確認。",
-      "url": "https://web-tw-pay.line.me/cms/event/template1.3/6e2f1143-fdd5-4a01-9583-611668f4e733"
-    },
     {
       "kind": "official_activity",
       "provider_id": "icashpay",
       "provider_name": "icash Pay",
-      "title": "icash Pay跨店累點：12月最高40點",
-      "summary": "11/1–12/31以icash Pay掃描TWQR立牌，單筆滿50元可計入跨店累積；當月3家20點／5家40點，每戶每月上限40點，兩月合計上限80點。App交易紀錄須顯示「TWQR購物」，非營利交易不計。活動總上限20萬點，額滿不另公告，公開剩餘名額無法確認。",
-      "url": "https://www.icashpay.com.tw/advertMessage/view/id/2582"
+      "title": "博客來滿2,500贈100點，12/9截止",
+      "summary": "12/7–12/9於博客來以icash Pay單筆全額支付一般商品滿2,500元贈100點OPENPOINT，可累贈、每戶上限700點；綁uniopen聯名卡符合條件再加碼100點、每戶上限300點。兩項總回饋池各為20萬／30萬點，額滿不另通知，公開剩餘名額未確認。",
+      "url": "https://www.icashpay.com.tw/advertMessage/view/id/2640"
     },
     {
       "kind": "official_activity",
-      "provider_id": "gamapay",
-      "provider_name": "橘子支付",
-      "title": "台中指定AVI車格：橘子支付自動代扣最高6折",
-      "summary": "停管處正式辦法確認優惠期間2025/9/8–2026/12/31；限臺中智慧停車無紙化AVI車格，先綁定橘子支付並自動代扣成功，代扣生效日前停車費不適用。最高6折並非所有停車場通用，也不能混成一般路邊停車代扣8折方案；以官方適用路段及生效狀態為準。",
-      "url": "https://www.gamapay.com.tw/news.html?id=4977"
+      "provider_id": "easywallet",
+      "provider_name": "悠遊付",
+      "title": "雙12指定電商：先領500元券，僅12/11可用",
+      "summary": "12/1–12/11領券，每會員限1張；僅12/11 00:00–23:59於指定電商單筆滿5,000元、選用該券並以悠遊付付款，享500元回饋。限前200筆合資格用券交易，領到券不保證回饋；額滿後未用券失效，付款前須確認券況與領券頁公告。",
+      "url": "https://easywallet.easycard.com.tw/benefit/content?id=1794211341"
+    },
+    {
+      "kind": "official_activity",
+      "provider_id": "openwallet",
+      "provider_name": "OPEN錢包",
+      "title": "OPEN錢包兆豐：12月10%名額已滿",
+      "summary": "10/1–12/31於7-ELEVEN綁兆豐銀行，原單筆滿200元享10% OPENPOINT、每人每月上限50點；官方現已公告12月名額額滿。不再推薦此12月回饋；公告只適用兆豐該月回饋池，不代表所有銀行或其他支付工具均額滿。",
+      "url": "https://www.7-11.com.tw/service/Pay.aspx/1000#openwallet-1043f2163256"
+    },
+    {
+      "kind": "official_activity",
+      "provider_id": "ipassmoney",
+      "provider_name": "一卡通 MONEY",
+      "title": "土銀首次連結20元禮已滿，與消費禮分開",
+      "summary": "11/10–12/31活動中，首次連結20元禮已於12/7 16:00公告額滿。另有單筆滿150元的30元消費禮，須連結並由土銀帳戶儲值、設定自動儲值或交易差額儲值，且累積儲值不低於消費；限一次、前3,000名。兩池獨立，第二項未公告額滿不保證尚有名額，不能再宣稱完整50元可用。",
+      "url": "https://www.i-pass.com.tw/Preferential/Detail/GM2DINIKFTAWL64pmokA"
+    },
+    {
+      "kind": "official_activity",
+      "provider_id": "pxpay",
+      "provider_name": "PX Pay",
+      "title": "PX Pay週末福利點：國泰、中信本期名額已滿",
+      "summary": "12/4–12/30指定銀行週六日消費滿1,200元贈360福利點；官方狀態列國泰12/5 18:55、中信12/6 17:25本期額滿。其餘9家於本輪查詢仍顯示剩餘名額，實際依交易當下即時查詢及各銀行規則；不可把兩家額滿套用整個活動。",
+      "url": "https://cardpoint.pxmartevent.com.tw/event/GetEventList?event_type=1&period=2026-12-04~2026-12-30&pay_type=%5B%221%22%5D"
     }
   ],
   "supplemental_activities": []

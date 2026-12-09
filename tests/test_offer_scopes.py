@@ -135,3 +135,18 @@ class OfferScopesTests(unittest.TestCase):
         self.assertEqual(result['summary']['review_required'], 0)
         self.assertEqual(result['summary']['source_assets_excluded'], 1)
         self.assertEqual(result['reference_pages'], [])
+
+    def test_partner_detail_and_canonical_offer_are_counted_once(self):
+        target = 'https://www.i-pass.com.tw/Preferential/Detail/card'
+        bank = 'https://www.o-bank.com/terms'
+        p = {'id': 'ipassmoney', 'name': 'iPASS', 'sources': [{'adapter': 'official_partner_status', 'url': bank, 'display_url': target}]}
+        now = datetime(2026, 12, 9, tzinfo=ZoneInfo('Asia/Taipei'))
+        c = Crawler({'providers': [p]}, now)
+        offer = Activity('ipassmoney', 'iPASS', '王道5%', target, target, end_date='2026-12-31')
+        alias = Activity('ipassmoney', 'iPASS', '同檔主辦辦法', bank, bank, end_date='2026-12-31')
+        c._collapse_partner_aliases([offer, alias])
+        self.assertEqual(alias.record_kind, 'source_asset')
+        self.assertEqual(alias.end_date, '2026-12-31')
+        result = build_payload(RunResult('r', 'full', now.isoformat(), now.isoformat(), [offer, alias], []), [offer, alias], now, {'providers': [p]})
+        self.assertEqual(result['summary']['included_non_expired'], 1)
+        self.assertEqual(result['summary']['source_assets_excluded'], 1)

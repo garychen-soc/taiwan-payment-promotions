@@ -2018,6 +2018,7 @@ class Crawler:
             except Exception as exc:
                 self._mark_parse_failure(item, exc)
         activities = self._deduplicate(activities)
+        self._collapse_partner_aliases(activities)
         self._reconcile_offer_scopes(activities)
         self._apply_announcements(activities)
         target = next((a for a in activities if a.provider_id == "gamapay" and a.external_id == "twqr-41"), None)
@@ -2328,6 +2329,23 @@ class Crawler:
             if current is None or (current.review_required and not item.review_required):
                 selected[key] = item
         return list(selected.values())
+
+    def _collapse_partner_aliases(self, activities):
+        canonical_offers = {(a.provider_id, canonical_url(a.url)) for a in activities}
+        for provider in self.config["providers"]:
+            for source in provider.get("sources", []):
+                if source.get("adapter") != "official_partner_status":
+                    continue
+                target = (provider["id"], canonical_url(source["display_url"]))
+                if target not in canonical_offers:
+                    continue
+                for activity in activities:
+                    if activity.provider_id == provider["id"] and canonical_url(activity.url) == canonical_url(source["url"]):
+                        activity.record_kind = "source_asset"
+                        activity.lifecycle = "reference"
+                        activity.review_required = False
+                        activity.review_reasons = []
+                        activity.conditions_summary = "原活動的主辦銀行辦法來源；名額證據已合併至原活動，不重複計入優惠數。"
 
     def _reconcile_offer_scopes(self, activities):
         by_url = {(a.provider_id, canonical_url(a.url)): a for a in activities}

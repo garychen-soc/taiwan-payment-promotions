@@ -165,3 +165,26 @@ def member_document(page, terms):
                 'visible_count': len(scopes), 'unused_modal_ids': sorted(set(by_id) - seen)}
     return Document(page.final_url, 'icash Pay會員優惠（依通路分列）',
                     '\n\n'.join(x['conditions'] for x in scopes), [], digest, metadata)
+
+
+def paypay_document(page, script):
+    """Only named public Vue data literals; never evaluate the script."""
+    parsed = parse_html(page.text, page.final_url)
+    scopes = []
+    for name in ('promoList', 'newCustomer'):
+        array = re.search(r'const\s+' + name + r'\s*=\s*ref\(\[(.*?)\]\)', script.text, re.S)
+        if not array:
+            raise ValueError('Missing official PayPay public benefit data')
+        pattern = r"title:\s*\{\s*prefix:\s*'([^']*)',\s*highlight:\s*(?:'([^']*)'|null),\s*suffix:\s*(?:'([^']*)'|null),?\s*\},\s*desc:\s*'([^']*)'"
+        found = list(re.finditer(pattern, array[1], re.S))
+        if not found or len(found) != len(re.findall(r'\bdesc\s*:', array[1])):
+            raise ValueError('Unaccounted official PayPay benefit expression')
+        for m in found:
+            title = ''.join(x or '' for x in m.groups()[:3])
+            row = scope(m[4], title, page.final_url, script.final_url)
+            row['verification'] = 'official_script_summary_terms_pending'
+            scopes.append(row)
+    data = {'offer_scopes': scopes, 'public_script_sha256': script.content_hash,
+            'monitor_review_reason': f'已讀取官方公開資料中的{len(scopes)}項回饋摘要與個人／總預算限制；銀行追加、店家券及各子活動完整期間另有辦法，尚未全部核對，不把頁首最高回饋當作人人可得。'}
+    return Document(page.final_url, parsed.heading or parsed.title, parsed.text + '\n' + '\n'.join(x['title'] + '\n' + x['conditions'] for x in scopes),
+                    parsed.links, hashlib.sha256((page.content_hash + script.content_hash).encode()).hexdigest(), data)

@@ -19,7 +19,7 @@ from .html_extract import parse_html
 from .models import Activity, Evidence, RunResult, SourceAttempt
 from .official_review import jko_public_document, title_deadline, review_reason
 from .public_fragments import static_shadow_document
-from .offer_scopes import member_terms_url, member_document, directory_scopes
+from .offer_scopes import member_terms_url, member_document, directory_scopes, paypay_document
 from .media_evidence import matching_record, verified_reference, media_is_linked, attach_evidence, parking_terms_document, twqr_terms_document, apply_twqr_component_scope
 from .status import analyze_quota, match_announcement
 from .catalogues import query_page, jko_announcements, openwallet_rows, is_award_notice, is_payment_service_notice, linepaymoney_document
@@ -670,6 +670,15 @@ class Crawler:
                     raise ValueError("Gama Pay detail has no public content")
                 document = Document(task.display_url, title, title + "\n" + parsed.text,
                                     parsed.links, result.content_hash, data)
+            elif task.provider["id"] == "pluspay" and task.display_url.endswith("/Content/Event/PayPay.html"):
+                if not re.search(r'<script\b[^>]*src=["\']\./\.\./lib/js/PayPayEvent\.js["\']', result.text, re.I):
+                    raise ValueError("Official PayPay public script link changed")
+                script_url = "https://www.pluspay.com.tw/Content/lib/js/PayPayEvent.js"
+                script = fetch_url(script_url, task.provider["official_domains"], timeout=self.timeout, attempts=2)
+                self.attempts.append(SourceAttempt(task.provider["id"], task.provider["name"],
+                    task.source_name + " → 公開回饋資料", "evidence_document", script_url, True,
+                    fetched_at, status_code=script.status_code, final_url=script.final_url))
+                document = paypay_document(result, script)
             elif task.provider["id"] == "icashpay" and "/event/memberbenefits" in task.display_url:
                 terms_url = member_terms_url(result.text, task.display_url)
                 terms = fetch_url(terms_url, task.provider["official_domains"], timeout=self.timeout, attempts=2)
@@ -681,6 +690,13 @@ class Crawler:
                 document = static_shadow_document(result)
             else:
                 document = parse_document(result)
+            if task.adapter == "official_partner_status":
+                source = next((s for s in task.provider.get("sources", [])
+                    if s.get("url") == task.fetch_url and s.get("adapter") == task.adapter
+                    and s.get("display_url") == task.display_url), None)
+                if (not source or not source.get("required_text")
+                        or not all(value in document.text for value in source["required_text"])):
+                    raise ValueError("Official partner status scope could not be verified")
             if task.adapter == "pi_wordpress_listing" and not isinstance(document.raw_json, list):
                 raise RuntimeError("Pi wallet WordPress response is not a post list")
             if task.adapter in {"pxmart_quota_periods", "pxmart_quota_detail"}:
@@ -2334,13 +2350,15 @@ class Crawler:
                     continue
                 if activity.provider_id != announcement.task.provider["id"]:
                     continue
-                if canonical_url(activity.url) == canonical_url(announcement.task.display_url):
+                direct_partner = (announcement.task.adapter == "official_partner_status"
+                    and canonical_url(activity.url) == canonical_url(announcement.task.display_url))
+                if canonical_url(activity.url) == canonical_url(announcement.task.display_url) and not direct_partner:
                     # mixed_detail pages are already assessed as activity pages;
                     # applying the identical document again duplicates evidence
                     # and partial-period components.
                     continue
                 activity_text = activity_docs.get((activity.provider_id, canonical_url(activity.url)), "")
-                matched, method, score = match_announcement(
+                matched, method, score = (True, "configured_official_partner", 1.0) if direct_partner else match_announcement(
                     activity_url=activity.url,
                     activity_title=activity.title,
                     activity_text=activity_text,
@@ -2358,7 +2376,7 @@ class Crawler:
                         activity.components.append(component)
                 activity.evidence.append(
                     Evidence(
-                        source_url=announcement.task.display_url,
+                        source_url=announcement.document.url if direct_partner else announcement.task.display_url,
                         excerpt=assessment.evidence_excerpt,
                         observed_at=announcement.fetched_at,
                         kind=f"latest_announcement:{method}:{score:.2f}",

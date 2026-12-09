@@ -9,8 +9,8 @@ from payment_promotions_monitor.adapters import Document
 from payment_promotions_monitor.discovery import Crawler, CollectedDocument, Task
 from payment_promotions_monitor.fetch import FetchResult
 from payment_promotions_monitor.media_evidence import public_content_hash, verified_reference
-from payment_promotions_monitor.models import RunResult, SourceAttempt
-from payment_promotions_monitor.offer_scopes import member_document, directory_scopes
+from payment_promotions_monitor.models import Activity, RunResult, SourceAttempt
+from payment_promotions_monitor.offer_scopes import member_document, directory_scopes, paypay_document
 from payment_promotions_monitor.official_review import jko_public_document
 from payment_promotions_monitor.report import build_payload
 
@@ -93,3 +93,31 @@ class OfferScopesTests(unittest.TestCase):
         self.assertEqual(leaf.fetch_url, 'https://www.icashpay.com.tw/advertMessage/view/id/1234')
         self.assertEqual(leaf.start_date, '')
         self.assertEqual(leaf.end_date, '')
+
+    def test_partner_month_notice_applies_only_to_configured_card_offer(self):
+        now = datetime(2026, 12, 9, tzinfo=ZoneInfo('Asia/Taipei'))
+        p = {'id': 'ipassmoney', 'name': 'iPASS', 'official_domains': ['o-bank.com', 'i-pass.com.tw']}
+        url = 'https://www.i-pass.com.tw/Preferential/Detail/card'
+        bank = 'https://www.o-bank.com/terms'
+        c = Crawler({'providers': [p]}, now)
+        t = Task(p, '銀行公告', 'announcement_detail', bank, url, adapter='official_partner_status')
+        c.announcement_documents.append(CollectedDocument(t, Document(bank, '王道卡', '12月份活動已於12/07額滿', [], 'proof'), now.isoformat()))
+        card = Activity('ipassmoney', 'iPASS', '王道卡5%', url, url)
+        account = Activity('ipassmoney', 'iPASS', '王道帳戶600元', url + '-other', url + '-other')
+        c._apply_announcements([card, account])
+        self.assertEqual(card.quota_status, 'partial_sold_out')
+        self.assertEqual(card.components[0]['period'], '12月')
+        self.assertEqual(card.evidence[0].source_url, bank)
+        self.assertEqual(account.quota_status, 'not_marked_full')
+
+    def test_paypay_reads_only_public_literal_benefits(self):
+        item = "{title: {prefix: '筆筆', highlight: '5.5%', suffix: '回饋',}, desc: '每人每月150元，總上限50000元',}"
+        script = self.response("const promoList = ref([" + item + "]); const newCustomer = ref([" + item + "]); const pageTitle = '最高40%'; doNotExecute();")
+        d = paypay_document(self.response('<h1>回饋攻略</h1>'), script)
+        self.assertEqual(len(d.raw_json['offer_scopes']), 2)
+        self.assertIn('150元', d.text)
+        self.assertNotIn('40%', d.text)
+        self.assertNotIn('doNotExecute', d.text)
+        self.assertIsNone(d.raw_json['offer_scopes'][0]['end_date'])
+        with self.assertRaisesRegex(ValueError, 'Unaccounted'):
+            paypay_document(self.response('<h1>回饋攻略</h1>'), self.response(script.text.replace("desc: '每人每月150元，總上限50000元'", 'desc: loadUnknown()')))

@@ -366,7 +366,8 @@
       "name": "一卡通 MONEY",
       "official_domains": [
         "i-pass.com.tw",
-        "web.i-pass.com.tw"
+        "web.i-pass.com.tw",
+        "o-bank.com"
       ],
       "public_status_scope": "public",
       "public_status_coverage": "優惠列表與活動詳情；列表標題中的額滿註記也會隨詳情擷取",
@@ -388,6 +389,17 @@
             "[?&](?:id|newsId)="
           ],
           "max_links": 15
+        },
+        {
+          "name": "王道銀行iPASS卡消費回饋主辦名額公告",
+          "role": "announcement_detail",
+          "url": "https://www.o-bank.com/zh-tw/retail/event/event-announce/debit_20261231_3",
+          "display_url": "https://www.i-pass.com.tw/Preferential/Detail/GMZTSMIHZAX2I64Cw4rE",
+          "adapter": "official_partner_status",
+          "required_text": [
+            "iPASS MONEY綁王道卡消費",
+            "活動期間：2026/08/01~2026/12/31"
+          ]
         }
       ],
       "seeds": []

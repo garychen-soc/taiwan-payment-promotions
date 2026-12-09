@@ -559,6 +559,37 @@
     } else {
       conditionDetail.hidden = true;
     }
+    if (Array.isArray(activity.offer_scopes) && activity.offer_scopes.length) {
+      const detail = document.createElement("details");
+      const summary = document.createElement("summary");
+      summary.textContent = "各通路／子優惠條件（" + activity.offer_scopes.length + "項）";
+      detail.append(summary);
+      activity.offer_scopes.forEach((scope) => {
+        const item = document.createElement("section");
+        const heading = document.createElement("strong");
+        heading.textContent = stringValue(scope.title);
+        const text = document.createElement("p");
+        text.textContent = stringValue(scope.conditions);
+        const state = document.createElement("p");
+        state.textContent = ["official_public_terms_verified", "linked_official_terms_verified"].includes(scope.verification)
+          ? "公開條件已核對；個人券況與未公告剩餘名額請另確認。"
+          : scope.verification === "expired_official_card" ? "此項已超過官方總覽所列期間。"
+          : scope.verification === "directory_detail_period_conflict" ? "總覽與詳細辦法的期間不同，保留待複核。"
+          : "已讀取官方總覽摘要，仍須核對連結內的完整辦法。";
+        item.append(heading, text, state);
+        const target = safeExternalUrl(scope.terms_url);
+        if (target) {
+          const link = document.createElement("a");
+          link.href = target;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "官方詳細辦法";
+          item.append(link);
+        }
+        detail.append(item);
+      });
+      card.append(detail);
+    }
 
     const officialUrl = safeExternalUrl(activity.url);
     if (officialUrl) {

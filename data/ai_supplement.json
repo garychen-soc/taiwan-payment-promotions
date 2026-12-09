@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T09:40:13.606897+08:00",
-  "headline": "12/9更新：博客來今日、大樂明日截止；悠遊付12/11用券，OPEN錢包LINE Bank活動2的12月名額已滿。",
+  "generated_at": "2026-12-09T14:06:57.725899+08:00",
+  "headline": "12/9複核更新：會員11通路條件分列；王道12月與漢神領券名額已滿，6筆來源差異保留待複核。",
   "highlights": [
     {
       "kind": "official_activity",
@@ -21,19 +21,27 @@
     },
     {
       "kind": "official_activity",
-      "provider_id": "openwallet",
-      "provider_name": "OPEN錢包",
-      "title": "LINE Bank活動2：12月50點回饋名額已滿",
-      "summary": "10/1–12/31於7-ELEVEN使用OPEN錢包綁LINE Bank卡；活動2單筆滿300元贈50點、每人每月上限50點，官方已公告12月額滿。活動1滿100元贈10點為另一子活動，未公告額滿不代表保證有名額，勿將活動2額滿套用全部方案。",
-      "url": "https://www.7-11.com.tw/service/Pay.aspx/1000#openwallet-61f333b091e5"
+      "provider_id": "ipassmoney",
+      "provider_name": "一卡通 MONEY",
+      "title": "王道卡5%：12月名額已於12/7額滿",
+      "summary": "8/1–12/31使用iPASS MONEY綁王道簽帳金融卡一般消費，原加碼5%一卡通綠點、每人每月上限100點，每月限1,000名。王道銀行主辦辦法已公告12月池12/7額滿；已納入持續監測。此公告不適用另一項王道開戶600元禮。",
+      "url": "https://www.i-pass.com.tw/Preferential/Detail/GMZTSMIHZAX2I64Cw4rE"
     },
     {
       "kind": "official_activity",
       "provider_id": "ipassmoney",
       "provider_name": "一卡通 MONEY",
-      "title": "大樂滿999送造型一卡通，明天12/10截止",
-      "summary": "11/13–12/10於大樂購物中心使用iPASS MONEY APP當日累積滿999元，憑APP推播及發票明細至服務台兌換；每人一次、共500份，須收到推播當日兌換且不接受截圖。官方頁未見贈完公告，實際資格與剩餘贈品仍須現場確認。",
-      "url": "https://www.i-pass.com.tw/Preferential/Detail/GM2DGOATQCWSG64rCfFX"
+      "title": "漢神兩館100元券：12/9 13:00領券名額額滿",
+      "summary": "官方已公告漢神百貨／漢神巨蛋購物廣場的100元優惠券領券活動於12/9 13:00額滿。原活動10/1–12/31每人每月限領1張，總限量20,000張；已領券的使用資格、期限與通路仍依券面及官方辦法，領券池額滿不代表其他付款回饋全部額滿。",
+      "url": "https://www.i-pass.com.tw/Preferential/Detail/GM2DEMIXGEHTS64yy8Ve"
+    },
+    {
+      "kind": "official_activity",
+      "provider_id": "icashpay",
+      "provider_name": "icash Pay",
+      "title": "會員優惠11通路完整條件已分列",
+      "summary": "已核對7/1–12/31會員優惠頁實際顯示的11個通路與官方詳細條件，隱藏的舊洗車及已取消星巴克項目不套用本期日期。康是美門市券、博客來月消費券、foodomo優惠碼等各有門檻與上限；個人券況、優惠碼及未公告剩餘名額仍須查App。",
+      "url": "https://www.icashpay.com.tw/event/memberbenefits/"
     }
   ],
   "supplemental_activities": []

@@ -118,6 +118,20 @@ class OfferScopesTests(unittest.TestCase):
         self.assertIn('150元', d.text)
         self.assertNotIn('40%', d.text)
         self.assertNotIn('doNotExecute', d.text)
+        self.assertTrue(all(row['terms_url'] == d.url for row in d.raw_json['offer_scopes']))
         self.assertIsNone(d.raw_json['offer_scopes'][0]['end_date'])
         with self.assertRaisesRegex(ValueError, 'Unaccounted'):
             paypay_document(self.response('<h1>回饋攻略</h1>'), self.response(script.text.replace("desc: '每人每月150元，總上限50000元'", 'desc: loadUnknown()')))
+
+    def test_supporting_javascript_is_never_a_promotion_or_service_card(self):
+        p = {'id': 'pluspay', 'name': '全盈', 'official_domains': ['pluspay.com.tw'], 'sources': []}
+        url = 'https://www.pluspay.com.tw/Content/lib/js/PayPayEvent.js'
+        now = datetime(2026, 12, 9, tzinfo=ZoneInfo('Asia/Taipei'))
+        c = Crawler({'providers': [p]}, now)
+        task = Task(p, '歷史來源', 'activity_detail', url, url)
+        a = c._activity_from_document(CollectedDocument(task, Document(url, '', 'const data = otherCode()', [], 'proof'), now.isoformat()))
+        result = build_payload(RunResult('r', 'full', now.isoformat(), now.isoformat(), [a], []), [a], now, {'providers': [p]})
+        self.assertEqual(result['summary']['included_non_expired'], 0)
+        self.assertEqual(result['summary']['review_required'], 0)
+        self.assertEqual(result['summary']['source_assets_excluded'], 1)
+        self.assertEqual(result['reference_pages'], [])

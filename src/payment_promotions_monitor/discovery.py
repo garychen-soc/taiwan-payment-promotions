@@ -1673,6 +1673,7 @@ class Crawler:
                     continue
                 url = row.get("terms_url", "")
                 if (not is_allowed_url(url, task.provider["official_domains"])
+                        or re.search(r'\.(?:js|json|css)(?:$|[?#])', url, re.I)
                         or canonical_url(url) == canonical_url(task.display_url)
                         or canonical_url(url) in seen):
                     continue
@@ -2045,6 +2046,15 @@ class Crawler:
     def _activity_from_document(self, collected: CollectedDocument) -> Activity:
         task = collected.task
         document = collected.document
+        if (task.provider["id"] == "pluspay"
+                and canonical_url(task.display_url) == "https://www.pluspay.com.tw/Content/lib/js/PayPayEvent.js"):
+            # Recover an accidentally followed historical resource via normal
+            # collection; never remove or rewrite database rows by hand.
+            return Activity(task.provider["id"], task.provider["name"], "全盈PayPay公開回饋資料來源",
+                task.display_url, document.url, external_id=task.external_id or None,
+                lifecycle="reference", quota_status="unknown", quota_evidence_complete=False,
+                record_kind="source_asset", conditions_summary="支援活動頁的公開資料檔，並非獨立優惠活動。",
+                fetched_at=collected.fetched_at, content_hash=document.content_hash)
         if isinstance(document.raw_json, dict) and document.raw_json.get("monitor_source_state") == "withdrawn":
             return Activity(provider_id=task.provider["id"], provider_name=task.provider["name"],
                 title=task.title_hint or document.title, url=task.display_url, source_url=document.url,
@@ -2218,6 +2228,10 @@ class Crawler:
             if content_title:
                 title = content_title
         evidence: list[Evidence] = []
+        if metadata.get("public_script_sha256"):
+            evidence.append(Evidence(metadata["public_script_source"],
+                f"從官方頁所連結的公開資料讀取{len(metadata['offer_scopes'])}項回饋摘要；不執行腳本，完整子活動辦法仍待核對。",
+                collected.fetched_at, kind="official_public_benefit_data", content_hash=metadata["public_script_sha256"]))
         if metadata.get("member_terms_complete"):
             evidence.append(Evidence(metadata["member_terms_source"],
                 f"已逐一核對{metadata['visible_count']}個公開顯示通路的條件；未顯示或已取消的JSON記錄不套用本期日期。個人券況及未公告名額仍請查App。",

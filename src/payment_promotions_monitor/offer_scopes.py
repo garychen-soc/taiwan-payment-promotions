@@ -181,10 +181,10 @@ def paypay_document(page, script):
             raise ValueError('Unaccounted official PayPay benefit expression')
         for m in found:
             title = ''.join(x or '' for x in m.groups()[:3])
-            row = scope(m[4], title, page.final_url, script.final_url)
+            row = scope(m[4], title, page.final_url, page.final_url)
             row['verification'] = 'official_script_summary_terms_pending'
             scopes.append(row)
-    data = {'offer_scopes': scopes, 'public_script_sha256': script.content_hash,
+    data = {'offer_scopes': scopes, 'public_script_sha256': script.content_hash, 'public_script_source': script.final_url,
             'monitor_review_reason': f'已讀取官方公開資料中的{len(scopes)}項回饋摘要與個人／總預算限制；銀行追加、店家券及各子活動完整期間另有辦法，尚未全部核對，不把頁首最高回饋當作人人可得。'}
     return Document(page.final_url, parsed.heading or parsed.title, parsed.text + '\n' + '\n'.join(x['title'] + '\n' + x['conditions'] for x in scopes),
                     parsed.links, hashlib.sha256((page.content_hash + script.content_hash).encode()).hexdigest(), data)

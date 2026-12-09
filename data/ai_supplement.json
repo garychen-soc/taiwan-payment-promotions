@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T14:36:07.157697+08:00",
-  "headline": "12/8更新：博客來12/9截止、悠遊付12/11用券；OPEN兆豐、土銀與PX Pay額滿依月份及子活動分列。",
+  "generated_at": "2026-12-09T09:40:13.606897+08:00",
+  "headline": "12/9更新：博客來今日、大樂明日截止；悠遊付12/11用券，OPEN錢包LINE Bank活動2的12月名額已滿。",
   "highlights": [
     {
       "kind": "official_activity",
       "provider_id": "icashpay",
       "provider_name": "icash Pay",
-      "title": "博客來滿2,500贈100點，12/9截止",
+      "title": "博客來滿2,500贈100點，今天12/9截止",
       "summary": "12/7–12/9於博客來以icash Pay單筆全額支付一般商品滿2,500元贈100點OPENPOINT，可累贈、每戶上限700點；綁uniopen聯名卡符合條件再加碼100點、每戶上限300點。兩項總回饋池各為20萬／30萬點，額滿不另通知，公開剩餘名額未確認。",
       "url": "https://www.icashpay.com.tw/advertMessage/view/id/2640"
     },
@@ -23,25 +23,17 @@
       "kind": "official_activity",
       "provider_id": "openwallet",
       "provider_name": "OPEN錢包",
-      "title": "OPEN錢包兆豐：12月10%名額已滿",
-      "summary": "10/1–12/31於7-ELEVEN綁兆豐銀行，原單筆滿200元享10% OPENPOINT、每人每月上限50點；官方現已公告12月名額額滿。不再推薦此12月回饋；公告只適用兆豐該月回饋池，不代表所有銀行或其他支付工具均額滿。",
-      "url": "https://www.7-11.com.tw/service/Pay.aspx/1000#openwallet-1043f2163256"
+      "title": "LINE Bank活動2：12月50點回饋名額已滿",
+      "summary": "10/1–12/31於7-ELEVEN使用OPEN錢包綁LINE Bank卡；活動2單筆滿300元贈50點、每人每月上限50點，官方已公告12月額滿。活動1滿100元贈10點為另一子活動，未公告額滿不代表保證有名額，勿將活動2額滿套用全部方案。",
+      "url": "https://www.7-11.com.tw/service/Pay.aspx/1000#openwallet-61f333b091e5"
     },
     {
       "kind": "official_activity",
       "provider_id": "ipassmoney",
       "provider_name": "一卡通 MONEY",
-      "title": "土銀首次連結20元禮已滿，與消費禮分開",
-      "summary": "11/10–12/31活動中，首次連結20元禮已於12/7 16:00公告額滿。另有單筆滿150元的30元消費禮，須連結並由土銀帳戶儲值、設定自動儲值或交易差額儲值，且累積儲值不低於消費；限一次、前3,000名。兩池獨立，第二項未公告額滿不保證尚有名額，不能再宣稱完整50元可用。",
-      "url": "https://www.i-pass.com.tw/Preferential/Detail/GM2DINIKFTAWL64pmokA"
-    },
-    {
-      "kind": "official_activity",
-      "provider_id": "pxpay",
-      "provider_name": "PX Pay",
-      "title": "PX Pay週末福利點：國泰、中信本期名額已滿",
-      "summary": "12/4–12/30指定銀行週六日消費滿1,200元贈360福利點；官方狀態列國泰12/5 18:55、中信12/6 17:25本期額滿。其餘9家於本輪查詢仍顯示剩餘名額，實際依交易當下即時查詢及各銀行規則；不可把兩家額滿套用整個活動。",
-      "url": "https://cardpoint.pxmartevent.com.tw/event/GetEventList?event_type=1&period=2026-12-04~2026-12-30&pay_type=%5B%221%22%5D"
+      "title": "大樂滿999送造型一卡通，明天12/10截止",
+      "summary": "11/13–12/10於大樂購物中心使用iPASS MONEY APP當日累積滿999元，憑APP推播及發票明細至服務台兌換；每人一次、共500份，須收到推播當日兌換且不接受截圖。官方頁未見贈完公告，實際資格與剩餘贈品仍須現場確認。",
+      "url": "https://www.i-pass.com.tw/Preferential/Detail/GM2DGOATQCWSG64rCfFX"
     }
   ],
   "supplemental_activities": []

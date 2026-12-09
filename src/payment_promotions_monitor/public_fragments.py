@@ -92,7 +92,7 @@ def render_jko(raw, url):
     values = frame['values'].get(frame.get('locale', 'zh-TW'), {})
     if not isinstance(values, dict):
         raise ValueError('Public component values are missing')
-    texts, links, unresolved = [], [], []
+    texts, links, unresolved, assets, cards = [], [], [], [], []
     def add(value):
         if not isinstance(value, str) or not value.strip():
             return
@@ -111,6 +111,18 @@ def render_jko(raw, url):
             return
         for key in ('content', 'text', 'label', 'btnLabel', 'html'):
             add(value.get(key))
+        action = value.get('urlOpenType')
+        if isinstance(action, dict) and isinstance(action.get('value'), str):
+            target = action['value'].strip()
+            if target.startswith(('https://', 'http://')):
+                label = parse_html(str(value.get('content', value.get('text', ''))), url).text
+                links.append((target, label))
+                if label:
+                    cards.append({'text': label, 'url': target})
+        for key in ('src', 'backgroundImage'):
+            asset = value.get(key)
+            if isinstance(asset, str) and asset.startswith(('https://', 'http://')):
+                assets.append(asset)
         for child in value.get('items', []):
             fields(child)
     def visit(node, ancestors=()):
@@ -129,4 +141,5 @@ def render_jko(raw, url):
             visit(child, ancestors + (key,))
     for node in frame['schema']:
         visit(node)
-    return {'texts': texts, 'links': list(dict.fromkeys(links)), 'unresolved_refs': sorted(set(unresolved))}
+    return {'texts': texts, 'links': list(dict.fromkeys(links)), 'unresolved_refs': sorted(set(unresolved)),
+            'assets': sorted(set(assets)), 'cards': cards}

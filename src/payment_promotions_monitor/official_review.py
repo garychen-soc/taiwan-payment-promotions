@@ -69,7 +69,8 @@ def jko_public_document(result):
     if rendered and rendered["unresolved_refs"]:
         texts.append("monitor_review_required: true")
     text = "\n".join(x for x in [description, *texts, parsed_source.text] if x)
-    return Document(result.final_url, parsed_source.title or parsed_source.heading or "街口支付", text, list(dict.fromkeys(links)), result.content_hash, {"official_primary_period": period, "public_render_complete": not rendered or not rendered["unresolved_refs"]})
+    return Document(result.final_url, parsed_source.title or parsed_source.heading or "街口支付", text, list(dict.fromkeys(links)), result.content_hash, {"official_primary_period": period, "public_render_complete": bool(rendered) and not rendered["unresolved_refs"],
+        "public_assets": rendered.get("assets", []) if rendered else [], "public_cards": rendered.get("cards", []) if rendered else []})
 
 
 def title_deadline(title):

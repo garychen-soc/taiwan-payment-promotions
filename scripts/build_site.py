@@ -357,6 +357,7 @@ def _supplemental_activities(
             "content_hash": "",
             "evidence": evidence,
             "components": raw.get("components", []) if isinstance(raw.get("components"), list) else [],
+            "offer_scopes": raw.get("offer_scopes", []) if isinstance(raw.get("offer_scopes"), list) else [],
             "ai_supplemental": True,
         }
         item["conditions_display"] = _conditions_display(item["title"], item["conditions_summary"])

@@ -19,6 +19,7 @@ from .html_extract import parse_html
 from .models import Activity, Evidence, RunResult, SourceAttempt
 from .official_review import jko_public_document, title_deadline, review_reason
 from .public_fragments import static_shadow_document
+from .offer_scopes import member_terms_url, member_document, directory_scopes
 from .media_evidence import matching_record, verified_reference, media_is_linked, attach_evidence, parking_terms_document, twqr_terms_document, apply_twqr_component_scope
 from .status import analyze_quota, match_announcement
 from .catalogues import query_page, jko_announcements, openwallet_rows, is_award_notice, is_payment_service_notice, linepaymoney_document
@@ -669,6 +670,13 @@ class Crawler:
                     raise ValueError("Gama Pay detail has no public content")
                 document = Document(task.display_url, title, title + "\n" + parsed.text,
                                     parsed.links, result.content_hash, data)
+            elif task.provider["id"] == "icashpay" and "/event/memberbenefits" in task.display_url:
+                terms_url = member_terms_url(result.text, task.display_url)
+                terms = fetch_url(terms_url, task.provider["official_domains"], timeout=self.timeout, attempts=2)
+                self.attempts.append(SourceAttempt(task.provider["id"], task.provider["name"],
+                    task.source_name + " → 通路優惠完整條件", "evidence_document", terms_url, True,
+                    fetched_at, status_code=terms.status_code, final_url=terms.final_url))
+                document = member_document(result, terms)
             elif task.provider["id"] == "icashpay" and "/advertMessage/view/" in task.display_url:
                 document = static_shadow_document(result)
             else:
@@ -685,7 +693,8 @@ class Crawler:
                     raise RuntimeError("PX Pay quota API validation failed")
             if task.adapter in {"pi_post_detail", "easywallet_detail", "ipass_detail", "opay_detail"}:
                 document = self._official_metadata_document(document, task)
-            reference = verified_reference(task.provider, task.display_url, result.content_hash)
+            document = directory_scopes(result.text, document, task.provider["id"])
+            reference = verified_reference(task.provider, task.display_url, result.content_hash, document)
             if reference:
                 document = attach_evidence(document, "verified_reference", reference)
             media = matching_record(task.provider, "verified_media_dates", task.display_url)
@@ -1638,6 +1647,24 @@ class Crawler:
 
     def _discovered_tasks(self, collected: CollectedDocument) -> list[Task]:
         task = collected.task
+        scopes = (collected.document.raw_json or {}).get("offer_scopes", []) if isinstance(collected.document.raw_json, dict) else []
+        if scopes and not collected.document.raw_json.get("member_terms_complete"):
+            # Follow the directory's visible current offers, not arbitrary page
+            # navigation. Never apply a directory's dates to its linked terms.
+            linked, seen = [], set()
+            for row in scopes:
+                if row.get("end_date") and row["end_date"] < self.now.date().isoformat():
+                    continue
+                url = row.get("terms_url", "")
+                if (not is_allowed_url(url, task.provider["official_domains"])
+                        or canonical_url(url) == canonical_url(task.display_url)
+                        or canonical_url(url) in seen):
+                    continue
+                seen.add(canonical_url(url))
+                adapter = {"ipassmoney": "ipass_detail", "jkopay": "jkopay_detail"}.get(task.provider["id"], "")
+                linked.append(Task(task.provider, task.source_name + " → 子優惠完整辦法", "activity_detail",
+                    url, url, title_hint=row["title"], adapter=adapter, external_id=external_id_from_url(url) or ""))
+            return linked
         if task.adapter == "gamapay_detail":
             linked = []
             if task.external_id == "4977":
@@ -1974,6 +2001,7 @@ class Crawler:
             except Exception as exc:
                 self._mark_parse_failure(item, exc)
         activities = self._deduplicate(activities)
+        self._reconcile_offer_scopes(activities)
         self._apply_announcements(activities)
         target = next((a for a in activities if a.provider_id == "gamapay" and a.external_id == "twqr-41"), None)
         if target:
@@ -2032,6 +2060,9 @@ class Crawler:
                 evidence=[Evidence(task.fetch_url, "Fami錢包告知事項；儲值、退儲與使用規則", collected.fetched_at,
                     kind="official_service_reference", content_hash=document.content_hash)])
         date_range = parse_date_range(document.text)
+        if metadata.get("member_terms_complete"):
+            start, end = metadata["official_period"]
+            date_range = DateRange(date.fromisoformat(start), date.fromisoformat(end), "high", "official member campaign and current modal terms")
         deadline = title_deadline(task.title_hint or document.title)
         if deadline and (not date_range.end):
             date_range = deadline
@@ -2085,6 +2116,9 @@ class Crawler:
         )
         quota_status = quota.status
         quota_evidence_complete = quota.evidence_complete
+        if metadata.get("member_terms_complete"):
+            quota_status = "unknown_app_only"
+            quota_evidence_complete = False
         if (task.adapter == "linepaymoney_detail" and "任務進度" in document.text
                 and quota_status == "not_marked_full"):
             quota_status = "unknown_app_only"
@@ -2168,6 +2202,10 @@ class Crawler:
             if content_title:
                 title = content_title
         evidence: list[Evidence] = []
+        if metadata.get("member_terms_complete"):
+            evidence.append(Evidence(metadata["member_terms_source"],
+                f"已逐一核對{metadata['visible_count']}個公開顯示通路的條件；未顯示或已取消的JSON記錄不套用本期日期。個人券況及未公告名額仍請查App。",
+                collected.fetched_at, kind="official_modal_terms", content_hash=metadata["member_terms_sha256"]))
         if media:
             evidence.append(Evidence(media["asset_url"], media["excerpt"], collected.fetched_at,
                 kind="official_image_terms", content_hash=media["sha256"]))
@@ -2218,7 +2256,7 @@ class Crawler:
             if "任務進度" in document.text:
                 conditions_summary += " 個人任務進度與券況請查App，公開無法確認。"
         directory_reason = review_reason(task.provider["id"], task.display_url, document.text, date_range)
-        is_directory = directory_reason.startswith("本頁彙整")
+        is_directory = directory_reason.startswith("本頁彙整") and not metadata.get("member_terms_complete")
         review_required = (
             is_directory
             or date_range.confidence in {"none", "low"}
@@ -2248,6 +2286,7 @@ class Crawler:
             evidence=evidence,
             components=quota_components,
             review_reasons=[metadata.get("media_review_issue") or metadata.get("monitor_review_reason") or review_reason(task.provider["id"], task.display_url, document.text, date_range)] if review_required else [],
+            offer_scopes=metadata.get("offer_scopes", []),
         )
 
     @staticmethod
@@ -2259,6 +2298,27 @@ class Crawler:
             if current is None or (current.review_required and not item.review_required):
                 selected[key] = item
         return list(selected.values())
+
+    def _reconcile_offer_scopes(self, activities):
+        by_url = {(a.provider_id, canonical_url(a.url)): a for a in activities}
+        for activity in activities:
+            if not activity.offer_scopes or not activity.review_required:
+                continue
+            remaining = 0
+            for row in activity.offer_scopes:
+                if row.get("end_date") and row["end_date"] < self.now.date().isoformat():
+                    row["verification"] = "expired_official_card"
+                    continue
+                leaf = by_url.get((activity.provider_id, canonical_url(row.get("terms_url", ""))))
+                if leaf and leaf is not activity and not leaf.review_required and leaf.fetched_at == activity.fetched_at:
+                    row.update(verification="linked_official_terms_verified", linked_start_date=leaf.start_date,
+                               linked_end_date=leaf.end_date, quota_status=leaf.quota_status)
+                    if row.get("end_date") and row["end_date"] != leaf.end_date:
+                        row["verification"] = "directory_detail_period_conflict"
+                        remaining += 1
+                else:
+                    remaining += 1
+            activity.review_reasons = [f"已分列{len(activity.offer_scopes)}項子優惠的期間、摘要與官方辦法；仍有{remaining}項缺完整辦法或總覽與明細期間不同，不能用單一日期或額滿狀態代表全頁。"]
 
     def _apply_announcements(self, activities: list[Activity]) -> None:
         activity_docs = {

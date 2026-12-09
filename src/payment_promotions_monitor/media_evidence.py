@@ -1,6 +1,8 @@
 """Apply human-read public-media evidence only while its official bytes match."""
 from __future__ import annotations
 import re
+import json
+import hashlib
 from .adapters import Document
 from .fetch import canonical_url
 from .html_extract import parse_html
@@ -10,9 +12,27 @@ def matching_record(provider, key, url):
     return next((r for r in provider.get(key, []) if canonical_url(r['url']) == canonical_url(url)), None)
 
 
-def verified_reference(provider, url, source_hash):
+def public_content_hash(document):
+    metadata = document.raw_json if isinstance(document.raw_json, dict) else {}
+    # Deployment IDs and script bytes are not published service terms. Bind the
+    # reviewed text, actions and image URLs instead, only after complete render.
+    text = re.sub(r'\nv\d+\.\d+\.\d+\s*$', '', document.text)
+    content = {'text': re.sub(r'\s+', ' ', text).strip(),
+               'links': sorted(set(document.links)), 'assets': metadata.get('public_assets', [])}
+    return hashlib.sha256(json.dumps(content, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+
+
+def verified_reference(provider, url, source_hash, document=None):
     record = matching_record(provider, 'verified_references', url)
-    return record if record and record['source_sha256'] == source_hash else None
+    if not record:
+        return None
+    if record.get('source_sha256') == source_hash:
+        return record
+    metadata = document.raw_json if document and isinstance(document.raw_json, dict) else {}
+    if (metadata.get('public_render_complete') is True and record.get('public_content_sha256')
+            and public_content_hash(document) == record['public_content_sha256']):
+        return record
+    return None
 
 
 def media_is_linked(raw, record):

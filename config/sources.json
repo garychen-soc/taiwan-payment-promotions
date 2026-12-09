@@ -581,19 +581,21 @@
       "verified_references": [
         {
           "url": "https://mkt.jkopay.com/zh-TW/event/temple",
-          "source_sha256": "e4ee0ff9e3bae25746d6d210ce00de91627d9acac01dcaed1bad0e05c8aefc8f",
+          "source_sha256": "2c7327067ce2f83736726e568c8155036860c469ddabc080cf9863a83db17d6b",
           "summary": "線上點燈／宗教捐款服務目錄；頁內台新街口豬富卡1%屬指定付款工具條件，未提供點燈專屬固定活動期間，不當獨立限期優惠；卡片回饋須另依銀行辦法。",
           "reason": "官方內容已逐項核對為服務／路段參考，保留來源而不混入限期優惠。",
           "excerpt": "使用街口支付，線上點燈，祈福添香油錢；指定付款工具最高1%。",
-          "reviewed_at": "2026-12-05T14:27:36.964419+08:00"
+          "reviewed_at": "2026-12-09T13:22:43.240678+08:00",
+          "public_content_sha256": "fb3caaa0f6f33fa5ff224d77b0bf6b3f717d77142ceb8b47a6c1eb8a101a4580"
         },
         {
           "url": "https://mkt.jkopay.com/zh-TW/event/jkopay-donation",
-          "source_sha256": "8a38b6d9087d027e9c8ac7b92a510598cbb89a7393e8518b4d259e15562ab37e",
+          "source_sha256": "382e76ebe618e2bf562c1820a4ef3040e16b0f7fccad566580927b8222a0b021",
           "summary": "單次／定期公益捐款服務及公益團體介紹，未提供獨立限期回饋；不列入優惠或待複核活動數。",
           "reason": "官方內容已逐項核對為服務／路段參考，保留來源而不混入限期優惠。",
           "excerpt": "公益團體推薦、單次與定期捐款，以及帳戶／信用卡等多元捐款方式。",
-          "reviewed_at": "2026-12-05T14:27:36.964419+08:00"
+          "reviewed_at": "2026-12-09T13:22:43.414833+08:00",
+          "public_content_sha256": "2d7e8e370e558efdaa2ad0441bd414fb40a067f7152fa759cda22834916d7f5c"
         }
       ]
     },

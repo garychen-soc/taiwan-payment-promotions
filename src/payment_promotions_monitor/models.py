@@ -47,6 +47,7 @@ class Activity:
     components: list[dict[str, Any]] = field(default_factory=list)
     review_reasons: list[str] = field(default_factory=list)
     record_kind: str = "activity"
+    offer_scopes: list[dict[str, Any]] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         result = asdict(self)

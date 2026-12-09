@@ -259,7 +259,8 @@ def build_payload(
                     "discovered_count": 0,
                 }
             )
-        elif run.mode == "full" and not has_complete_discovery_source:
+        elif (run.mode == "full" and not has_complete_discovery_source
+              and "incomplete_public_campaign_catalogue" not in provider_gaps):
             provider_gaps.append("partial_public_activity_discovery")
             coverage_gaps.append(
                 {

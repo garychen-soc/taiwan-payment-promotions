@@ -1,31 +1,39 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-10T09:32:50.988031+08:00",
-  "headline": "大樂滿額禮今天截止，悠遊付500元券明天限定用；漢神領券已額滿，公開覆蓋仍有7項限制。",
+  "generated_at": "2026-12-12T14:10:07.285028+08:00",
+  "headline": "淘寶滿千折百今晚截止，康是美與博客來優惠至12/13；momo活動一、二已額滿，仍有7項公開覆蓋限制。",
   "highlights": [
     {
-      "kind": "official_activity",
-      "provider_id": "ipassmoney",
-      "provider_name": "一卡通 MONEY",
-      "title": "大樂滿999送造型一卡通，今天12/10截止",
-      "summary": "11/13–12/10於大樂購物中心使用iPASS MONEY APP當日累積滿999元，憑APP推播及發票明細至服務台兌換；每人一次、共500份，不接受截圖且須於收到推播當日兌換。官方頁未見贈完公告，實際資格與剩餘贈品仍須現場確認。",
-      "url": "https://www.i-pass.com.tw/Preferential/Detail/GM2DGOATQCWSG64rCfFX"
-    },
-    {
-      "kind": "official_activity",
       "provider_id": "easywallet",
       "provider_name": "悠遊付",
-      "title": "雙12指定電商500元券，明天12/11限定使用",
-      "summary": "12/1–12/11領券，每會員限1張；僅12/11 00:00–23:59於指定電商單筆滿5,000元、選用該券並以悠遊付付款，享500元回饋。限前200筆合資格用券交易，領到券不保證回饋；額滿後未用券失效，付款前須確認券況與領券頁公告。",
-      "url": "https://easywallet.easycard.com.tw/benefit/content?id=1794211341"
+      "title": "momo活動一、二已額滿，勿再以最高8%及千元券估算",
+      "summary": "官方公告活動一於12/11 08:51:29、活動二於12/11 02:53:07額滿；不代表整個12月活動全滿。活動四12/13–12/31單筆滿1,500元贈100元券，可累贈、每會員最多3張，總限量3,200張；其他子活動須依各自日期、條件與額度確認。",
+      "url": "https://easywallet.easycard.com.tw/benefit/content?id=1795150558",
+      "kind": "official_activity"
     },
     {
-      "kind": "official_activity",
-      "provider_id": "ipassmoney",
-      "provider_name": "一卡通 MONEY",
-      "title": "漢神兩館100元券：12/9 13:00領券名額額滿",
-      "summary": "官方已公告漢神百貨／漢神巨蛋購物廣場的100元優惠券領券活動於12/9 13:00額滿。原活動10/1–12/31每人每月限領1張，總限量20,000張；已領券的使用資格、期限與通路仍依券面及官方辦法，領券池額滿不代表其他付款回饋全部額滿。",
-      "url": "https://www.i-pass.com.tw/Preferential/Detail/GM2DEMIXGEHTS64yy8Ve"
+      "provider_id": "jkopay",
+      "provider_name": "街口支付",
+      "title": "淘寶雙12滿千折百，今天12/12 23:59截止",
+      "summary": "12/10–12/12每天00:00起至淘寶App銀行會場領券，街口支付結帳滿1,000元折100元；名額有限，實際券況依App。另一張滿2,000元折200元券至12/31，兩券不能併用。週四至六1.5%加碼另須先登記且限街口帳戶付款，額度有限。",
+      "url": "https://mkt.jkopay.com/zh-TW/campaign/taobao",
+      "kind": "official_activity"
+    },
+    {
+      "provider_id": "jkopay",
+      "provider_name": "街口支付",
+      "title": "康是美滿666折66及登記7%，明天12/13截止",
+      "summary": "先領券，12/7–12/13於適用實體門市街口支付單筆滿666元折66元，每人一次、先折先贏；7%街口幣另須App登記，每人每日上限70元且限一次，依每日預算。部分百貨／商場門市與排外商品不適用；5,000點為抽獎獎項，不是必得回饋。",
+      "url": "https://mkt.jkopay.com/zh-TW/event/cosmed202612",
+      "kind": "official_activity"
+    },
+    {
+      "provider_id": "icashpay",
+      "provider_name": "icash Pay",
+      "title": "博客來12/12–12/13滿2,500元贈100點",
+      "summary": "活動一單筆滿2,500元贈100點OPENPOINT，可累贈，每戶上限700點、總上限20萬點；綁uniopen聯名卡的活動二再贈100點，每戶上限300點、總上限30萬點。一般商品須全額icash Pay支付，排除點數折抵與退貨；額滿不另公告，公開無法確認剩餘名額，卡片其他7%須另符合指定任務。",
+      "url": "https://www.icashpay.com.tw/advertMessage/view/id/2650",
+      "kind": "official_activity"
     }
   ],
   "supplemental_activities": []

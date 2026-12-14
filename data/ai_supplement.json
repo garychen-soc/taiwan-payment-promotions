@@ -1,39 +1,39 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-12T14:10:07.285028+08:00",
-  "headline": "淘寶滿千折百今晚截止，康是美與博客來優惠至12/13；momo活動一、二已額滿，仍有7項公開覆蓋限制。",
+  "generated_at": "2026-12-14T09:35:29.758491+08:00",
+  "headline": "三峽／八里台灣Pay20%回饋明日截止；momo須分辨已額滿子活動，仍保留7項公開涵蓋限制與7筆待複核。",
   "highlights": [
     {
+      "kind": "official_activity",
+      "provider_id": "taiwanpay",
+      "provider_name": "台灣 Pay",
+      "title": "三峽、八里指定商圈20%回饋，明天12/15截止",
+      "summary": "依本輪官方API辦法：於三峽老街及八里渡船頭商圈指定店家，以台灣Pay金融卡／帳戶掃碼付款享20%非即時現金回饋，每金融卡號／帳戶活動上限1,000元、總預算50萬元；達上限即停止並公告於彰化銀行官網。尚未標額滿不代表保證有名額，付款前請確認。",
+      "url": "https://www.taiwanpay.com.tw/fisc-tpay/news/event/01KTNSX3QEG4WT6GX9WX4BJGFP"
+    },
+    {
+      "kind": "official_activity",
       "provider_id": "easywallet",
       "provider_name": "悠遊付",
-      "title": "momo活動一、二已額滿，勿再以最高8%及千元券估算",
-      "summary": "官方公告活動一於12/11 08:51:29、活動二於12/11 02:53:07額滿；不代表整個12月活動全滿。活動四12/13–12/31單筆滿1,500元贈100元券，可累贈、每會員最多3張，總限量3,200張；其他子活動須依各自日期、條件與額度確認。",
-      "url": "https://easywallet.easycard.com.tw/benefit/content?id=1795150558",
-      "kind": "official_activity"
+      "title": "momo活動四滿1,500元贈100元券；活動一、二已額滿",
+      "summary": "12/13–12/31使用悠遊付錢包或銀行帳戶扣款，單筆滿1,500元贈100元momo專用券，可累贈，每訂單及每會員最多3張、總限3,200張。券於交易14日後生效，至2027/1/31；活動一、二分別已於12/11 08:51:29及02:53:07額滿，不能再把最高8%及千元禮包算入。活動五另於12/18、12/25、12/31各限100張，須依獨立條件。",
+      "url": "https://easywallet.easycard.com.tw/benefit/content?id=1795150558"
     },
     {
-      "provider_id": "jkopay",
-      "provider_name": "街口支付",
-      "title": "淘寶雙12滿千折百，今天12/12 23:59截止",
-      "summary": "12/10–12/12每天00:00起至淘寶App銀行會場領券，街口支付結帳滿1,000元折100元；名額有限，實際券況依App。另一張滿2,000元折200元券至12/31，兩券不能併用。週四至六1.5%加碼另須先登記且限街口帳戶付款，額度有限。",
-      "url": "https://mkt.jkopay.com/zh-TW/campaign/taobao",
-      "kind": "official_activity"
-    },
-    {
-      "provider_id": "jkopay",
-      "provider_name": "街口支付",
-      "title": "康是美滿666折66及登記7%，明天12/13截止",
-      "summary": "先領券，12/7–12/13於適用實體門市街口支付單筆滿666元折66元，每人一次、先折先贏；7%街口幣另須App登記，每人每日上限70元且限一次，依每日預算。部分百貨／商場門市與排外商品不適用；5,000點為抽獎獎項，不是必得回饋。",
-      "url": "https://mkt.jkopay.com/zh-TW/event/cosmed202612",
-      "kind": "official_activity"
-    },
-    {
+      "kind": "official_activity",
       "provider_id": "icashpay",
       "provider_name": "icash Pay",
-      "title": "博客來12/12–12/13滿2,500元贈100點",
-      "summary": "活動一單筆滿2,500元贈100點OPENPOINT，可累贈，每戶上限700點、總上限20萬點；綁uniopen聯名卡的活動二再贈100點，每戶上限300點、總上限30萬點。一般商品須全額icash Pay支付，排除點數折抵與退貨；額滿不另公告，公開無法確認剩餘名額，卡片其他7%須另符合指定任務。",
-      "url": "https://www.icashpay.com.tw/advertMessage/view/id/2650",
-      "kind": "official_activity"
+      "title": "乘車碼點數折抵享30%點數回饋，剩餘名額公開未知",
+      "summary": "至12/31持icash Pay乘車碼搭大眾運輸，或付款碼於轉運站窗口用OPENPOINT折抵，針對折抵金額回饋30%，每戶每月上限100點、總上限30萬點；限icash Pay帳戶餘額付款。若達上限不另公告，不能據此判定已額滿或保證尚有名額，回饋最晚支付成功後次次月底入點。",
+      "url": "https://www.icashpay.com.tw/advertMessage/view/id/2544"
+    },
+    {
+      "kind": "official_activity",
+      "provider_id": "easywallet",
+      "provider_name": "悠遊付",
+      "title": "指定餐廳8%主題券，下一次12/17開放領取",
+      "summary": "至12/31每週四領券，每會員每主題每週1張；餐餐飽食券滿100元回饋8%、每券上限15元，12月每週3,900張；聚餐狂歡券滿1,000元回饋8%、每券上限150元，每週300張。券至隔週三有效，先用先得，領到券不保證名額；最高13%另須符合月級挑戰及週五會員日，部分百貨／商場門市及其他機構TWQR不適用。",
+      "url": "https://easywallet.easycard.com.tw/benefit/content?id=1789526598"
     }
   ],
   "supplemental_activities": []

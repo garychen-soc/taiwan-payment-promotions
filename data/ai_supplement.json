@@ -1,39 +1,39 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T09:35:29.758491+08:00",
-  "headline": "三峽／八里台灣Pay20%回饋明日截止；momo須分辨已額滿子活動，仍保留7項公開涵蓋限制與7筆待複核。",
+  "generated_at": "2026-12-18T08:43:13.908659+08:00",
+  "headline": "momo今日限量加碼、博客來明日截止；聖德科斯5%及摩曼頓已額滿，仍有8項公開缺口與8筆待複核。",
   "highlights": [
-    {
-      "kind": "official_activity",
-      "provider_id": "taiwanpay",
-      "provider_name": "台灣 Pay",
-      "title": "三峽、八里指定商圈20%回饋，明天12/15截止",
-      "summary": "依本輪官方API辦法：於三峽老街及八里渡船頭商圈指定店家，以台灣Pay金融卡／帳戶掃碼付款享20%非即時現金回饋，每金融卡號／帳戶活動上限1,000元、總預算50萬元；達上限即停止並公告於彰化銀行官網。尚未標額滿不代表保證有名額，付款前請確認。",
-      "url": "https://www.taiwanpay.com.tw/fisc-tpay/news/event/01KTNSX3QEG4WT6GX9WX4BJGFP"
-    },
     {
       "kind": "official_activity",
       "provider_id": "easywallet",
       "provider_name": "悠遊付",
-      "title": "momo活動四滿1,500元贈100元券；活動一、二已額滿",
-      "summary": "12/13–12/31使用悠遊付錢包或銀行帳戶扣款，單筆滿1,500元贈100元momo專用券，可累贈，每訂單及每會員最多3張、總限3,200張。券於交易14日後生效，至2027/1/31；活動一、二分別已於12/11 08:51:29及02:53:07額滿，不能再把最高8%及千元禮包算入。活動五另於12/18、12/25、12/31各限100張，須依獨立條件。",
+      "title": "momo今天12/18滿5,000元加碼300元券，每日限100張",
+      "summary": "限悠遊付錢包或綁定銀行帳戶扣款，12/18、12/25、12/31各日單筆滿5,000元贈300元momo專用券，每會員每日1張、每日限100張；單筆不累贈。券於交易14日後生效，至2027/1/31可用。活動四另有滿1,500元贈100元券、每會員最多3張、總限3,200張；依各池剩餘額度，未公告不保證有名額。活動一、二已於12/11額滿，不能再疊算最高8%或千元禮包。",
       "url": "https://easywallet.easycard.com.tw/benefit/content?id=1795150558"
     },
     {
       "kind": "official_activity",
       "provider_id": "icashpay",
       "provider_name": "icash Pay",
-      "title": "乘車碼點數折抵享30%點數回饋，剩餘名額公開未知",
-      "summary": "至12/31持icash Pay乘車碼搭大眾運輸，或付款碼於轉運站窗口用OPENPOINT折抵，針對折抵金額回饋30%，每戶每月上限100點、總上限30萬點；限icash Pay帳戶餘額付款。若達上限不另公告，不能據此判定已額滿或保證尚有名額，回饋最晚支付成功後次次月底入點。",
-      "url": "https://www.icashpay.com.tw/advertMessage/view/id/2544"
+      "title": "博客來滿2,500元回饋100點，12/19截止",
+      "summary": "12/17–12/19於博客來單筆全額以icash Pay支付滿2,500元贈100點OPENPOINT，可累贈、每戶最高300點，總池15萬點；綁uniopen聯名卡另有相同滿額加碼、每戶最高300點、總池30萬點。排除點數折抵及退貨；最晚活動結束次次月底前入點。各池達上限不另公告，剩餘名額公開無法確認；卡片最高7%須另符合銀行任務。",
+      "url": "https://www.icashpay.com.tw/advertMessage/view/id/2658"
     },
     {
       "kind": "official_activity",
-      "provider_id": "easywallet",
-      "provider_name": "悠遊付",
-      "title": "指定餐廳8%主題券，下一次12/17開放領取",
-      "summary": "至12/31每週四領券，每會員每主題每週1張；餐餐飽食券滿100元回饋8%、每券上限15元，12月每週3,900張；聚餐狂歡券滿1,000元回饋8%、每券上限150元，每週300張。券至隔週三有效，先用先得，領到券不保證名額；最高13%另須符合月級挑戰及週五會員日，部分百貨／商場門市及其他機構TWQR不適用。",
-      "url": "https://easywallet.easycard.com.tw/benefit/content?id=1789526598"
+      "provider_id": "icashpay",
+      "provider_name": "icash Pay",
+      "title": "聖德科斯週三／週六5%贈點已額滿",
+      "summary": "官方明載「週三週六滿500元回饋5%」贈點已於2026/12/16 13:45額滿，原期間7/1–12/31，原每月每戶／卡300點、總池160萬點；勿再以標題最高16%作可得回饋。頁面另連結uniopen聯名卡4%及最高7%方案，須依各自條款，這則公告不能證明其他方案也額滿。",
+      "url": "https://www.icashpay.com.tw/Activity/Detail/2310"
+    },
+    {
+      "kind": "official_activity",
+      "provider_id": "taiwanpay",
+      "provider_name": "台灣 Pay",
+      "title": "摩曼頓台灣Pay折扣活動已額滿",
+      "summary": "本輪台灣Pay官方API標題已明示「活動額滿」。原11/9–2027/2/28於指定街邊店以台灣Pay付款條碼單筆滿2,000元折200元、每筆最高600元、總池110萬元，額滿即截止；不應依原截止日繼續當作可用優惠。",
+      "url": "https://www.taiwanpay.com.tw/fisc-tpay/news/event/01M25D7DE8Q865EFRR86E1FRD7"
     }
   ],
   "supplemental_activities": []

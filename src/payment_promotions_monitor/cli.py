@@ -49,7 +49,6 @@ def main(argv: list[str] | None = None) -> int:
             return 3
 
         with Store(args.db) as store:
-            previous_statuses = store.status_snapshot()
             mode = args.mode
             fallback = False
             if mode == "status" and not store.has_activities():
@@ -66,24 +65,27 @@ def main(argv: list[str] | None = None) -> int:
                 discovery_state=store.load_discovery_state(),
             )
             run = crawler.collect(mode, targets)
-            store.merge_persistent_status(run.activities)
-            changes = []
-            for activity in run.activities:
-                activity_id = store.activity_id(activity)
-                previous = previous_statuses.get(activity_id)
-                if previous and previous["quota_status"] != activity.quota_status:
-                    changes.append(
-                        {
-                            "provider_id": activity.provider_id,
-                            "provider_name": activity.provider_name,
-                            "title": activity.title,
-                            "url": activity.url,
-                            "from": previous["quota_status"],
-                            "to": activity.quota_status,
-                            "observed_at": activity.fetched_at,
-                        }
-                    )
-            store.save_run(run)
+            with store.connection:
+                store.reconcile_icash_aliases(run.activities)
+                previous_statuses = store.status_snapshot()
+                store.merge_persistent_status(run.activities)
+                changes = []
+                for activity in run.activities:
+                    activity_id = store.activity_id(activity)
+                    previous = previous_statuses.get(activity_id)
+                    if previous and previous["quota_status"] != activity.quota_status:
+                        changes.append(
+                            {
+                                "provider_id": activity.provider_id,
+                                "provider_name": activity.provider_name,
+                                "title": activity.title,
+                                "url": activity.url,
+                                "from": previous["quota_status"],
+                                "to": activity.quota_status,
+                                "observed_at": activity.fetched_at,
+                            }
+                        )
+                store.save_run(run)
             activities = store.load_current()
             payload = build_payload(run, activities, now, config, changes)
             if fallback:

@@ -416,22 +416,16 @@
         {
           "name": "icash Pay 活動列表",
           "role": "activity_listing",
-          "url": "https://www.icashpay.com.tw/advertMessage/index",
-          "link_patterns": [
-            "/event/",
-            "/advertMessage/view/id/"
-          ],
-          "max_links": 16
+          "url": "https://www.icashpay.com.tw/Activity?category=1",
+          "adapter": "icash_listing",
+          "max_links": 120
         },
         {
           "name": "icash Pay 最新消息",
           "role": "announcement_listing",
-          "url": "https://www.icashpay.com.tw/news",
-          "link_patterns": [
-            "/news/",
-            "/advertMessage/view/id/"
-          ],
-          "max_links": 15
+          "url": "https://www.icashpay.com.tw/News",
+          "adapter": "icash_listing",
+          "max_links": 150
         }
       ],
       "seeds": [

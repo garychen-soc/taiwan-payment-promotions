@@ -19,7 +19,8 @@ from .html_extract import parse_html
 from .models import Activity, Evidence, RunResult, SourceAttempt
 from .official_review import jko_public_document, title_deadline, review_reason
 from .public_fragments import static_shadow_document
-from .offer_scopes import member_terms_url, member_document, directory_scopes, paypay_document
+from .offer_scopes import member_terms_url, member_script_url, member_document, directory_scopes, paypay_document
+from .icash import catalogue_page as icash_catalogue_page, title_key as icash_title_key
 from .media_evidence import matching_record, verified_reference, media_is_linked, attach_evidence, parking_terms_document, twqr_terms_document, apply_twqr_component_scope
 from .status import analyze_quota, match_announcement
 from .catalogues import query_page, jko_announcements, openwallet_rows, is_award_notice, is_payment_service_notice, linepaymoney_document
@@ -70,6 +71,8 @@ class Crawler:
         self._catalogue_accounting: dict[str, dict[str, Any]] = {}
         self._opay_banner_reviews: list[dict[str, Any]] = []
         self._opay_banner_source: Task | None = None
+        self._icash_title_urls: dict[str, set[str]] = {}
+        self._icash_alias_urls: dict[str, str] = {}
 
     @staticmethod
     def _task_identity(task: Task) -> tuple[str, str]:
@@ -81,6 +84,15 @@ class Crawler:
     def _initial_tasks(self, mode: str, recheck_targets: list[dict[str, str]]) -> list[Task]:
         tasks: list[Task] = []
         probe_tasks: list[Task] = []
+        for target in recheck_targets:
+            current = urlsplit(target['url'])
+            if (target['provider_id'] != 'icashpay' or current.hostname != 'www.icashpay.com.tw'
+                    or not re.fullmatch(r'/Activity/Detail/\d+', current.path, re.I)):
+                continue
+            for alias in target.get('url_aliases', []):
+                old = urlsplit(alias)
+                if old.hostname == current.hostname and re.fullmatch(r'/advertMessage/view/id/\d+', old.path):
+                    self._icash_alias_urls[canonical_url(alias)] = canonical_url(target['url'])
         providers = {item["id"]: item for item in self.config["providers"]}
         for provider in self.config["providers"]:
             for source in provider.get("sources", []):
@@ -504,13 +516,23 @@ class Crawler:
         )
 
     def _attempt(self, task: Task) -> CollectedDocument | None:
+        if task.provider['id'] == 'icashpay' and '/advertMessage/view/id/' in task.fetch_url:
+            # The redesigned IDs are not the old IDs. Only a unique exact
+            # title in this run's official catalogue may replace a legacy URL.
+            matches = self._icash_title_urls.get(icash_title_key(task.title_hint), set())
+            if canonical_url(task.fetch_url) in self._icash_alias_urls:
+                task.fetch_url = self._icash_alias_urls[canonical_url(task.fetch_url)]
+            elif len(matches) == 1:
+                task.fetch_url = next(iter(matches))
         key = self._task_identity(task)
         if key in self._seen_fetches:
             return None
         self._seen_fetches.add(key)
         fetched_at = self.now.isoformat()
         try:
-            if task.adapter == "ezpay_news_listing":
+            if task.adapter == 'icash_listing':
+                result = self._icash_catalogue(task, fetched_at)
+            elif task.adapter == "ezpay_news_listing":
                 result = self._ezpay_catalogue(task, fetched_at)
             elif task.adapter == "opay_announcement_listing":
                 result = self._opay_catalogue(task, fetched_at)
@@ -638,7 +660,11 @@ class Crawler:
                     timeout=self.timeout,
                     attempts=2,
                 )
-            if task.adapter == "pxmart_campaign_listing":
+            if task.adapter == 'icash_listing':
+                data = json.loads(result.text)
+                document = Document(task.fetch_url, task.source_name, '',
+                    [(r['url'], r['title']) for r in data['rows'] if r['detail']], result.content_hash, data)
+            elif task.adapter == "pxmart_campaign_listing":
                 document = self._embedded_next_data(result)
             elif task.adapter == "famipay_listing":
                 document = Document(
@@ -680,13 +706,27 @@ class Crawler:
                     fetched_at, status_code=script.status_code, final_url=script.final_url))
                 document = paypay_document(result, script)
             elif task.provider["id"] == "icashpay" and "/event/memberbenefits" in task.display_url:
-                terms_url = member_terms_url(result.text, task.display_url)
+                script = None
+                try:
+                    terms_url = member_terms_url(result.text, result.final_url)
+                except ValueError:
+                    script_url = member_script_url(result.text, result.final_url)
+                    script = fetch_url(script_url, task.provider['official_domains'], timeout=self.timeout, attempts=2)
+                    self.attempts.append(SourceAttempt(task.provider['id'], task.provider['name'],
+                        task.source_name + ' → 會員條款公開載入程式', 'evidence_document', script_url, True,
+                        fetched_at, status_code=script.status_code, final_url=script.final_url))
+                    terms_url = member_terms_url(script.text, result.final_url)
                 terms = fetch_url(terms_url, task.provider["official_domains"], timeout=self.timeout, attempts=2)
                 self.attempts.append(SourceAttempt(task.provider["id"], task.provider["name"],
                     task.source_name + " → 通路優惠完整條件", "evidence_document", terms_url, True,
                     fetched_at, status_code=terms.status_code, final_url=terms.final_url))
                 document = member_document(result, terms)
-            elif task.provider["id"] == "icashpay" and "/advertMessage/view/" in task.display_url:
+                if script is not None:
+                    document = attach_evidence(document, 'member_script_source', script.final_url)
+                    document = attach_evidence(document, 'member_script_sha256', script.content_hash)
+                    document.content_hash = hashlib.sha256((document.content_hash + script.content_hash).encode()).hexdigest()
+            elif task.provider["id"] == "icashpay" and ("/advertMessage/view/" in task.display_url
+                    or re.fullmatch(r'/Activity/Detail/\d+', urlsplit(result.final_url).path, re.I)):
                 document = static_shadow_document(result)
             else:
                 document = parse_document(result)
@@ -710,6 +750,14 @@ class Crawler:
             if task.adapter in {"pi_post_detail", "easywallet_detail", "ipass_detail", "opay_detail"}:
                 document = self._official_metadata_document(document, task)
             document = directory_scopes(result.text, document, task.provider["id"])
+            if (task.provider['id'] == 'icashpay' and '/advertMessage/view/id/' in task.display_url
+                    and re.fullmatch(r'/Activity/Detail/\d+', urlsplit(document.url).path, re.I)):
+                explicit_redirect = canonical_url(result.requested_url) == canonical_url(task.display_url)
+                if not explicit_redirect and not self._titles_compatible(task.title_hint, document.title):
+                    raise ValueError('icash legacy and current official titles do not match')
+                document = attach_evidence(document, 'verified_icash_previous_url', task.display_url)
+                self._icash_alias_urls[canonical_url(task.display_url)] = canonical_url(document.url)
+                task.display_url = canonical_url(document.url)
             reference = verified_reference(task.provider, task.display_url, result.content_hash, document)
             if reference:
                 document = attach_evidence(document, "verified_reference", reference)
@@ -931,6 +979,42 @@ class Crawler:
         body = "\n".join(chunks).encode()
         return FetchResult(first.requested_url, first.final_url, first.status_code, body,
                            body.decode(), "text/html", hashlib.sha256(body).hexdigest())
+
+    def _icash_catalogue(self, task: Task, fetched_at: str) -> FetchResult:
+        first = fetch_url(task.fetch_url, task.provider['official_domains'], timeout=self.timeout, attempts=2)
+        first_rows, page_numbers = icash_catalogue_page(first)
+        rows = {r['url']: r for r in first_rows}
+        signatures = {tuple(r['url'] for r in first_rows)}
+        pages = max(page_numbers)
+        for page in range(2, pages + 1):
+            result = fetch_url(query_page(task.fetch_url, 'page', page),
+                task.provider['official_domains'], timeout=self.timeout, attempts=2)
+            items, numbers = icash_catalogue_page(result)
+            if max(numbers) != pages:
+                raise ValueError('icash catalogue pagination changed during collection')
+            signature = tuple(r['url'] for r in items)
+            if signature in signatures:
+                raise ValueError('icash catalogue repeated a previous page')
+            signatures.add(signature)
+            rows.update((r['url'], r) for r in items)
+            self._record_catalogue_page(task, result, page, fetched_at)
+        total = re.search(r'共\s*(\d+)\s*項結果', parse_html(first.text, first.final_url).text)
+        if total and int(total[1]) != len(rows):
+            raise ValueError('icash catalogue total does not match complete pagination')
+        selected = [r for r in rows.values() if r['detail'] and is_allowed_url(r['url'], task.provider['official_domains'])]
+        if urlsplit(task.fetch_url).path.lower() == '/activity':
+            for row in selected:
+                self._icash_title_urls.setdefault(icash_title_key(row['title']), set()).add(row['url'])
+        self._catalogue_accounting[task.source_name] = {
+            'provider_id': task.provider['id'], 'source_name': task.source_name, 'url': task.fetch_url,
+            'pages': pages, 'records_total': len(rows), 'pagination_complete': True,
+            'selected': min(len(selected), task.max_links),
+            'excluded': len(rows) - len(selected), 'remaining': max(0, len(selected) - task.max_links),
+            'excluded_records': [dict(r, reason='官方入口已列出；跨站或非標準詳情，未由本擷取器完整核驗；不據此判定無優惠')
+                                 for r in rows.values() if r not in selected]}
+        body = json.dumps({'rows': list(rows.values())}, ensure_ascii=False).encode()
+        return FetchResult(first.requested_url, first.final_url, first.status_code, body,
+                           body.decode(), 'application/json', hashlib.sha256(body).hexdigest())
 
     def _set_discovery_result(self, task: Task, discovered_count: int, *, total_count: int | None = None) -> None:
         total = discovered_count if total_count is None else total_count
@@ -1663,6 +1747,19 @@ class Crawler:
 
     def _discovered_tasks(self, collected: CollectedDocument) -> list[Task]:
         task = collected.task
+        if task.adapter == 'icash_listing':
+            rows = [r for r in collected.document.raw_json['rows'] if r['detail']
+                    and is_allowed_url(r['url'], task.provider['official_domains'])]
+            selected = rows[:task.max_links]
+            self._set_discovery_result(task, len(selected), total_count=len(rows))
+            if any(not r['detail'] for r in collected.document.raw_json['rows']):
+                for attempt in reversed(self.attempts):
+                    if attempt.url == task.fetch_url and not attempt.coverage_issue:
+                        attempt.coverage_issue = 'linked_partner_terms_not_verified'
+                        break
+            role = 'activity_detail' if task.role == 'activity_listing' else 'announcement_detail'
+            return [Task(task.provider, task.source_name + ' → 詳情', role,
+                         r['url'], r['url'], title_hint=r['title']) for r in selected]
         scopes = (collected.document.raw_json or {}).get("offer_scopes", []) if isinstance(collected.document.raw_json, dict) else []
         if scopes and not collected.document.raw_json.get("member_terms_complete"):
             # Follow the directory's visible current offers, not arbitrary page
@@ -2047,6 +2144,14 @@ class Crawler:
     def _activity_from_document(self, collected: CollectedDocument) -> Activity:
         task = collected.task
         document = collected.document
+        if (task.provider['id'] == 'icashpay' and document.title in {
+                '防詐騙提醒', '使用icash Pay跨行轉帳手續費收費標準說明'}):
+            return Activity(task.provider['id'], task.provider['name'], document.title,
+                task.display_url, document.url, lifecycle='reference', record_kind='service_reference',
+                quota_status='unknown', quota_evidence_complete=False,
+                conditions_summary='官方防詐／服務收費說明，並非限期消費回饋活動。',
+                fetched_at=collected.fetched_at, content_hash=document.content_hash,
+                evidence=[Evidence(document.url, document.title, collected.fetched_at, kind='official_service_reference')])
         if (task.provider["id"] == "pluspay"
                 and canonical_url(task.display_url) == "https://www.pluspay.com.tw/Content/lib/js/PayPayEvent.js"):
             # Recover an accidentally followed historical resource via normal
@@ -2279,6 +2384,9 @@ class Crawler:
                 )
             )
         conditions_summary = summarize_conditions(document.text)
+        if metadata.get('verified_icash_previous_url'):
+            evidence.append(Evidence(metadata['verified_icash_previous_url'], document.url,
+                collected.fetched_at, kind='official_icash_url_alias', content_hash=document.content_hash))
         if task.adapter == "linepaymoney_detail":
             content = document.text.split("活動內容", 1)[-1].split("活動注意事項", 1)[0]
             conditions_summary = summarize_conditions(content, limit=400)
@@ -2287,7 +2395,7 @@ class Crawler:
             if "任務進度" in document.text:
                 conditions_summary += " 個人任務進度與券況請查App，公開無法確認。"
         directory_reason = review_reason(task.provider["id"], task.display_url, document.text, date_range)
-        is_directory = directory_reason.startswith("本頁彙整") and not metadata.get("member_terms_complete")
+        is_directory = (directory_reason.startswith("本頁彙整") or bool(metadata.get('offer_scopes'))) and not metadata.get("member_terms_complete")
         review_required = (
             is_directory
             or date_range.confidence in {"none", "low"}
@@ -2350,6 +2458,10 @@ class Crawler:
     def _reconcile_offer_scopes(self, activities):
         by_url = {(a.provider_id, canonical_url(a.url)): a for a in activities}
         for activity in activities:
+            for proof in activity.evidence:
+                if proof.kind == 'official_icash_url_alias' and proof.observed_at == activity.fetched_at:
+                    by_url[(activity.provider_id, canonical_url(proof.source_url))] = activity
+        for activity in activities:
             if not activity.offer_scopes or not activity.review_required:
                 continue
             remaining = 0
@@ -2358,7 +2470,14 @@ class Crawler:
                     row["verification"] = "expired_official_card"
                     continue
                 leaf = by_url.get((activity.provider_id, canonical_url(row.get("terms_url", ""))))
+                if leaf is None and activity.provider_id == 'icashpay':
+                    current_url = self._icash_alias_urls.get(canonical_url(row.get('terms_url', '')))
+                    if current_url:
+                        leaf = by_url.get((activity.provider_id, current_url))
                 if leaf and leaf is not activity and not leaf.review_required and leaf.fetched_at == activity.fetched_at:
+                    if row['terms_url'] != leaf.url:
+                        row['original_terms_url'] = row['terms_url']
+                        row['terms_url'] = leaf.url
                     row.update(verification="linked_official_terms_verified", linked_start_date=leaf.start_date,
                                linked_end_date=leaf.end_date, quota_status=leaf.quota_status)
                     if row.get("end_date") and row["end_date"] != leaf.end_date:

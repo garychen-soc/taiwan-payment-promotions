@@ -250,6 +250,39 @@ class Store:
         value = f"{activity.provider_id}\0{identity}".encode()
         return hashlib.sha256(value).hexdigest()[:24]
 
+    def reconcile_icash_aliases(self, activities: list[Activity]) -> None:
+        """Rekey only aliases proved by a fresh official response/catalogue.
+
+        This is part of saving a run, so quota history and first_seen survive
+        the site migration and the old/new URLs do not become two offers.
+        """
+        for activity in activities:
+            if activity.provider_id != 'icashpay':
+                continue
+            current = urlsplit(activity.url)
+            if (current.hostname != 'www.icashpay.com.tw'
+                    or not re.fullmatch(r'/Activity/Detail/\d+', current.path, re.I)):
+                continue
+            for proof in activity.evidence:
+                old = urlsplit(proof.source_url)
+                if (proof.kind != 'official_icash_url_alias' or proof.observed_at != activity.fetched_at
+                        or proof.excerpt != activity.url or old.hostname != current.hostname
+                        or not re.fullmatch(r'/advertMessage/view/id/\d+', old.path)):
+                    continue
+                row = self.connection.execute(
+                    "SELECT activity_id, payload_json FROM activities WHERE provider_id = 'icashpay' AND url = ?",
+                    (canonical_url(proof.source_url),)).fetchone()
+                if not row:
+                    continue
+                target = self.activity_id(activity)
+                collision = self.connection.execute('SELECT 1 FROM activities WHERE activity_id = ?', (target,)).fetchone()
+                if collision and target != row['activity_id']:
+                    raise ValueError('Conflicting icash URL aliases require review')
+                previous = json.loads(row['payload_json'])
+                previous['url'] = activity.url
+                self.connection.execute('UPDATE activities SET activity_id = ?, url = ?, payload_json = ? WHERE activity_id = ?',
+                    (target, activity.url, json.dumps(previous, ensure_ascii=False), row['activity_id']))
+
     def merge_persistent_status(self, activities: list[Activity]) -> None:
         """Keep confirmed quota evidence until an explicit reopening is observed.
 
@@ -468,16 +501,27 @@ class Store:
         rows = self.connection.execute("SELECT payload_json FROM activities ORDER BY provider_name, title").fetchall()
         return [activity_from_dict(json.loads(row["payload_json"])) for row in rows]
 
-    def load_recheck_targets(self, today: date | None = None) -> list[dict[str, str]]:
+    def load_recheck_targets(self, today: date | None = None) -> list[dict[str, Any]]:
         rows = self.connection.execute(
             """
-            SELECT provider_id, provider_name, external_id, title, url, source_url, start_date, end_date
+            SELECT provider_id, provider_name, external_id, title, url, source_url, start_date, end_date,
+                   CASE WHEN provider_id = 'icashpay' THEN payload_json END AS icash_payload
             FROM activities
             WHERE lifecycle IN ('active', 'upcoming', 'unknown')
             ORDER BY provider_id, url
             """
         ).fetchall()
-        return [dict(row) for row in rows if today is None or not row["end_date"] or row["end_date"] >= today.isoformat()]
+        targets = []
+        for row in rows:
+            if today is not None and row['end_date'] and row['end_date'] < today.isoformat():
+                continue
+            target = dict(row)
+            payload = target.pop('icash_payload')
+            if payload:
+                target['url_aliases'] = [e['source_url'] for e in json.loads(payload).get('evidence', [])
+                    if e.get('kind') == 'official_icash_url_alias' and e.get('excerpt') == target['url']]
+            targets.append(target)
+        return targets
 
     def status_snapshot(self) -> dict[str, dict[str, str]]:
         rows = self.connection.execute(

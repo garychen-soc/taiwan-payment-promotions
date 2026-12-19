@@ -76,7 +76,7 @@ def directory_scopes(raw, document, provider):
     url = document.url
     scopes = []
     clean = re.sub(r'<!--.*?-->', '', raw, flags=re.S)
-    if provider == 'icashpay' and '/id/2481' in url:
+    if provider == 'icashpay' and ('/id/2481' in url or document.title == 'icash Pay 最新優惠'):
         for block in blocks(clean, 'icash-offer-card'):
             parsed = parse_html(block, url)
             heading = re.search(r'<h3\b[^>]*>(.*?)</h3>', block, re.S | re.I)
@@ -109,10 +109,29 @@ def directory_scopes(raw, document, provider):
 
 
 def member_terms_url(raw, url):
-    match = re.search(r'fetch\(["\'](\./memberbenefits-data\.json(?:\?[^"\']*)?)["\']\)', raw)
-    if not match:
+    matches = re.findall(r'\bfetch\s*\(\s*["\'](\./memberbenefits-data\.json(?:\?[^"\']*)?)["\']\s*\)', raw)
+    if len(set(matches)) != 1:
         raise ValueError('Official member modal data link is missing')
-    return urljoin(url, match[1])
+    # fetch() in an external classic script resolves against the HTML document.
+    return urljoin(url, matches[0])
+
+
+def member_script_url(raw, url):
+    class Scripts(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.urls = []
+
+        def handle_starttag(self, tag, attrs):
+            source = dict(attrs).get('src', '')
+            if tag == 'script' and re.fullmatch(r'(?:\./)?js/memberbenefits-modal\.js(?:\?[^#]*)?', source):
+                self.urls.append(urljoin(url, source))
+
+    parser = Scripts()
+    parser.feed(raw)
+    if len(set(parser.urls)) != 1:
+        raise ValueError('Official member modal script link is missing or ambiguous')
+    return parser.urls[0]
 
 
 def member_document(page, terms):

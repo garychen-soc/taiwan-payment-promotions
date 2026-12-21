@@ -1,38 +1,38 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-19T23:38:05.170004+08:00",
-  "headline": "icash Pay新入口與11項會員條款恢復核驗；博客來今日截止、12/23買卡抽獎即將開始，仍保留公開名額與待複核限制。",
+  "generated_at": "2026-12-21T09:24:37.012185+08:00",
+  "headline": "康是美週一與22日優惠分池核對、微風12/25截止；公開覆蓋仍有9項缺口及2項查詢失敗。",
   "highlights": [
     {
       "kind": "official_activity",
       "provider_id": "icashpay",
       "provider_name": "icash Pay",
-      "title": "博客來滿2,500元回饋100點，今天12/19截止",
-      "summary": "12/17–12/19單筆全額以icash Pay支付滿2,500元贈100點OPENPOINT，可累贈、每戶最高300點、總池15萬點；綁uniopen聯名卡另有相同滿額加碼，每戶最高300點、總池30萬點。排除點數折抵及取消退貨，最晚活動結束次次月底前入點。各池達上限不另公告，剩餘名額公開無法確認；卡片最高7%須另符合銀行任務。",
-      "url": "https://www.icashpay.com.tw/Activity/Detail/2662"
+      "title": "康是美今日週一5%；12/22另有滿1,111元贈100點",
+      "summary": "7/1–12/31每週一實體門市icash Pay全額付款享5% OPENPOINT，每戶每月上限200點、月總池50萬點；每月11、22日單筆折扣後滿1,111元贈100點，每戶每日上限200點、日總池40萬點。排除部分門市、嬰幼兒奶粉等指定品項及點數折抵，取消退貨不贈；各池額滿不另公告，剩餘名額公開無法確認。",
+      "url": "https://www.icashpay.com.tw/Activity/Detail/2380"
+    },
+    {
+      "kind": "official_activity",
+      "provider_id": "easywallet",
+      "provider_name": "悠遊付",
+      "title": "微風聖誕滿額酬賓券12/25截止",
+      "summary": "12/5–12/25於微風廣場、南京、信義、南山、松高適用櫃位，單筆滿2,500元贈100元紙本酬賓券；指定專櫃滿12,000元贈600元，兩類不可重複兌換。每戶最多3份，總限800份／8萬元，額滿提前結束並於贈獎處公告，公開剩餘名額未知。券至2027/1/10；最高15%須另符週五、錢包或銀行帳戶與其他活動各別條件，並非基本回饋。",
+      "url": "https://easywallet.easycard.com.tw/benefit/content?id=1793083721"
     },
     {
       "kind": "official_activity",
       "provider_id": "icashpay",
       "provider_name": "icash Pay",
-      "title": "會員優惠11項公開條款已核對，個人券況仍請查App",
-      "summary": "公開頁列7/1–12/31，已按可見通路分列11項條件，隱藏的統一精工與已取消星巴克未列入。康是美門市滿500元折50元券須出示手機票券、全額icash Pay付款，限用一次且有排除品項及併用限制；博客來當月消費2次以上次月贈50元券，滿499元可抵、每月限5,000份。個人領券資格、票夾及剩餘名額公開無法確認。",
-      "url": "https://www.icashpay.com.tw/event/memberbenefits/"
-    },
-    {
-      "kind": "official_activity",
-      "provider_id": "icashpay",
-      "provider_name": "icash Pay",
-      "title": "UNI GIRLS icash2.0買卡抽獎12/23開始",
-      "summary": "12/23 00:00–2027/1/22 23:59於7-ELEVEN購買指定「2026 UNI GIRLS女孩日 icash2.0」，結帳提供uniopen會員帳號，每買1張獲1次簽名商品抽獎機會，獎品共2件；屬買卡抽獎，不是保證回饋。預計2027/2/15 18:00前於icash官方FB公告，3/15前寄送，須符合官方領獎資格。",
+      "title": "UNI GIRLS買卡抽獎12/23開始",
+      "summary": "12/23 00:00–2027/1/22 23:59於7-ELEVEN購買指定2026 UNI GIRLS女孩日icash2.0，結帳提供uniopen會員帳號，每張獲一次簽名商品抽獎機會，共2件獎品。預計2027/2/15 18:00前於icash官方FB公告、3/15前寄送，須符合領獎資格；屬抽獎，非保證回饋。",
       "url": "https://www.icashpay.com.tw/Activity/Detail/2580"
     },
     {
       "kind": "official_activity",
       "provider_id": "icashpay",
       "provider_name": "icash Pay",
-      "title": "聖德科斯週三／週六5%贈點已額滿",
-      "summary": "官方仍明載「週三週六滿500元回饋5%」贈點已於12/16 13:45額滿，原每月每戶／卡上限300點、總池160萬點，勿再以最高16%當作可得回饋。另連結的uniopen聯名卡4%及最高7%方案須依各自條款，這則公告不能證明其他方案也額滿。",
+      "title": "聖德科斯週三週六5%贈點已額滿",
+      "summary": "官方明載滿500元回饋5%贈點已於12/16 13:45額滿；原7/1–12/31每週三、六，每月每戶／卡上限300點、總池160萬點。額滿僅指該5%方案，另列uniopen聯名卡4%與最高7%須各依原辦法核對，不以最高16%作為可得回饋。",
       "url": "https://www.icashpay.com.tw/Activity/Detail/2310"
     }
   ],

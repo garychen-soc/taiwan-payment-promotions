@@ -1,39 +1,39 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-21T09:24:37.012185+08:00",
-  "headline": "康是美週一與22日優惠分池核對、微風12/25截止；公開覆蓋仍有9項缺口及2項查詢失敗。",
+  "generated_at": "2026-12-24T08:34:51.499787+08:00",
+  "headline": "Xiaomi任務今日截止、微風明日截止；苗栗TWQR與義享贈品已額滿，仍有8項公開缺口及2項擷取失敗。",
   "highlights": [
     {
       "kind": "official_activity",
-      "provider_id": "icashpay",
-      "provider_name": "icash Pay",
-      "title": "康是美今日週一5%；12/22另有滿1,111元贈100點",
-      "summary": "7/1–12/31每週一實體門市icash Pay全額付款享5% OPENPOINT，每戶每月上限200點、月總池50萬點；每月11、22日單筆折扣後滿1,111元贈100點，每戶每日上限200點、日總池40萬點。排除部分門市、嬰幼兒奶粉等指定品項及點數折抵，取消退貨不贈；各池額滿不另公告，剩餘名額公開無法確認。",
-      "url": "https://www.icashpay.com.tw/Activity/Detail/2380"
+      "provider_id": "easywallet",
+      "provider_name": "悠遊付",
+      "title": "Xiaomi Watch S5 41mm任務今日12/24截止",
+      "summary": "11/25–12/24購買台灣小米販售指定手錶並完成「新增悠遊卡」，每裝置限一次500元加值金、總限500名；符合資格者須於2027/1/5–1/31用悠遊付App靠錶領取，先領先得。公開頁未公告額滿，剩餘名額無法確認。",
+      "url": "https://easywallet.easycard.com.tw/benefit/content?id=1793944739"
+    },
+    {
+      "kind": "official_activity",
+      "provider_id": "taiwanpay",
+      "provider_name": "台灣 Pay",
+      "title": "TWQR趣苗栗10%方案已公告額滿",
+      "summary": "本輪官方API標題明載「活動額滿」；原12/1–2027/3/31指定店家掃碼10%非即時回饋，每卡／帳戶上限1,000元、總池5萬元。此為本輪新觀察的額滿變更，非確認今日額滿；勿再為該方案新增消費，不套用至其他TWQR活動。",
+      "url": "https://www.taiwanpay.com.tw/fisc-tpay/news/event/01M25D0MERJR5AF2HN4QMR4DW1"
+    },
+    {
+      "kind": "official_activity",
+      "provider_id": "ipassmoney",
+      "provider_name": "一卡通 MONEY",
+      "title": "義享時尚廣場造型一卡通12/20已額滿",
+      "summary": "官方明載領取上限已於12/20 20:30額滿，本輪首次觀察到變更。原12/3–2027/1/3，義享卡會員以iPASS MONEY付款碼於指定櫃位當日累積滿888元贈造型一卡通，每會員及帳號限一次、總限200份；僅指此滿額贈方案，勿再為贈品新增消費。",
+      "url": "https://www.i-pass.com.tw/Preferential/Detail/GM2DKMYBYGVWS64oJ4b6"
     },
     {
       "kind": "official_activity",
       "provider_id": "easywallet",
       "provider_name": "悠遊付",
-      "title": "微風聖誕滿額酬賓券12/25截止",
-      "summary": "12/5–12/25於微風廣場、南京、信義、南山、松高適用櫃位，單筆滿2,500元贈100元紙本酬賓券；指定專櫃滿12,000元贈600元，兩類不可重複兌換。每戶最多3份，總限800份／8萬元，額滿提前結束並於贈獎處公告，公開剩餘名額未知。券至2027/1/10；最高15%須另符週五、錢包或銀行帳戶與其他活動各別條件，並非基本回饋。",
+      "title": "微風聖誕滿額酬賓券明日12/25截止",
+      "summary": "12/5–12/25於微風廣場、南京、信義、南山、松高適用櫃位，單筆滿2,500元贈100元紙本酬賓券；指定專櫃滿12,000元贈600元，兩類不可重複兌換。每戶最多3份，總限800份／8萬元，券至2027/1/10；額滿於贈獎處公告，公開剩餘名額未知。最高15%須另符週五、錢包或銀行帳戶及疊加活動各別條件。",
       "url": "https://easywallet.easycard.com.tw/benefit/content?id=1793083721"
-    },
-    {
-      "kind": "official_activity",
-      "provider_id": "icashpay",
-      "provider_name": "icash Pay",
-      "title": "UNI GIRLS買卡抽獎12/23開始",
-      "summary": "12/23 00:00–2027/1/22 23:59於7-ELEVEN購買指定2026 UNI GIRLS女孩日icash2.0，結帳提供uniopen會員帳號，每張獲一次簽名商品抽獎機會，共2件獎品。預計2027/2/15 18:00前於icash官方FB公告、3/15前寄送，須符合領獎資格；屬抽獎，非保證回饋。",
-      "url": "https://www.icashpay.com.tw/Activity/Detail/2580"
-    },
-    {
-      "kind": "official_activity",
-      "provider_id": "icashpay",
-      "provider_name": "icash Pay",
-      "title": "聖德科斯週三週六5%贈點已額滿",
-      "summary": "官方明載滿500元回饋5%贈點已於12/16 13:45額滿；原7/1–12/31每週三、六，每月每戶／卡上限300點、總池160萬點。額滿僅指該5%方案，另列uniopen聯名卡4%與最高7%須各依原辦法核對，不以最高16%作為可得回饋。",
-      "url": "https://www.icashpay.com.tw/Activity/Detail/2310"
     }
   ],
   "supplemental_activities": []

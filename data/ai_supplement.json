@@ -1,38 +1,30 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T08:34:51.499787+08:00",
-  "headline": "Xiaomi任務今日截止、微風明日截止；苗栗TWQR與義享贈品已額滿，仍有8項公開缺口及2項擷取失敗。",
+  "generated_at": "2026-12-25T08:34:12.337583+08:00",
+  "headline": "Shopline街口券與微風滿額贈今日截止；汐止TWQR20%已公告額滿，仍有8項公開缺口及2項擷取失敗。",
   "highlights": [
-    {
-      "kind": "official_activity",
-      "provider_id": "easywallet",
-      "provider_name": "悠遊付",
-      "title": "Xiaomi Watch S5 41mm任務今日12/24截止",
-      "summary": "11/25–12/24購買台灣小米販售指定手錶並完成「新增悠遊卡」，每裝置限一次500元加值金、總限500名；符合資格者須於2027/1/5–1/31用悠遊付App靠錶領取，先領先得。公開頁未公告額滿，剩餘名額無法確認。",
-      "url": "https://easywallet.easycard.com.tw/benefit/content?id=1793944739"
-    },
     {
       "kind": "official_activity",
       "provider_id": "taiwanpay",
       "provider_name": "台灣 Pay",
-      "title": "TWQR趣苗栗10%方案已公告額滿",
-      "summary": "本輪官方API標題明載「活動額滿」；原12/1–2027/3/31指定店家掃碼10%非即時回饋，每卡／帳戶上限1,000元、總池5萬元。此為本輪新觀察的額滿變更，非確認今日額滿；勿再為該方案新增消費，不套用至其他TWQR活動。",
-      "url": "https://www.taiwanpay.com.tw/fisc-tpay/news/event/01M25D0MERJR5AF2HN4QMR4DW1"
+      "title": "汐止TWQR買菜20%方案已公告額滿",
+      "summary": "本輪官方API明載「活動額滿」；原10/8–12/31於汐止指定市場、夜市及農會受理的TWQR店家掃碼享20%非即時現金回饋，每金融卡／帳戶上限300元，總池435,000元。這是今日新觀察到的變更，無法確認實際額滿時間；僅此方案額滿，勿再為該回饋新增消費。",
+      "url": "https://www.taiwanpay.com.tw/fisc-tpay/news/event/01M25DF97H38K4205DRVJ2VYKJ"
     },
     {
       "kind": "official_activity",
-      "provider_id": "ipassmoney",
-      "provider_name": "一卡通 MONEY",
-      "title": "義享時尚廣場造型一卡通12/20已額滿",
-      "summary": "官方明載領取上限已於12/20 20:30額滿，本輪首次觀察到變更。原12/3–2027/1/3，義享卡會員以iPASS MONEY付款碼於指定櫃位當日累積滿888元贈造型一卡通，每會員及帳號限一次、總限200份；僅指此滿額贈方案，勿再為贈品新增消費。",
-      "url": "https://www.i-pass.com.tw/Preferential/Detail/GM2DKMYBYGVWS64oJ4b6"
+      "provider_id": "jkopay",
+      "provider_name": "街口支付",
+      "title": "Shopline年末街口券今日12/25 23:59截止",
+      "summary": "12/1–12/25須先於App領券，並在指定電商品牌完成街口付款：滿1,500元享93折、最高折100元（600張）；滿2,500元享92折、最高折200元（650張）。單筆限一券、每人每券一次、先折先贏；付款時無券可用代表已折抵完畢，公開無法確認剩餘券額及個人券況。",
+      "url": "https://mkt.jkopay.com/zh-TW/event/shopline202612"
     },
     {
       "kind": "official_activity",
       "provider_id": "easywallet",
       "provider_name": "悠遊付",
-      "title": "微風聖誕滿額酬賓券明日12/25截止",
-      "summary": "12/5–12/25於微風廣場、南京、信義、南山、松高適用櫃位，單筆滿2,500元贈100元紙本酬賓券；指定專櫃滿12,000元贈600元，兩類不可重複兌換。每戶最多3份，總限800份／8萬元，券至2027/1/10；額滿於贈獎處公告，公開剩餘名額未知。最高15%須另符週五、錢包或銀行帳戶及疊加活動各別條件。",
+      "title": "微風聖誕滿額酬賓券今日12/25截止",
+      "summary": "12/5–12/25於微風廣場、南京、信義、南山、松高適用櫃位，單筆滿2,500元贈100元紙本酬賓券；指定專櫃滿12,000元贈600元，兩類不可重複兌換。每戶最多3份，總限800份／8萬元，券至2027/1/10；額滿於贈獎處公告，公開剩餘名額未知。最高15%另須符合週五、錢包或銀行扣款及各項疊加條件與上限。",
       "url": "https://easywallet.easycard.com.tw/benefit/content?id=1793083721"
     }
   ],

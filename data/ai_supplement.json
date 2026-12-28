@@ -1,31 +1,31 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T08:34:12.337583+08:00",
-  "headline": "Shopline街口券與微風滿額贈今日截止；汐止TWQR20%已公告額滿，仍有8項公開缺口及2項擷取失敗。",
+  "generated_at": "2026-12-28T08:38:13.018032+08:00",
+  "headline": "LINE Pay Money十二月乘車碼兩項加碼今日02:00額滿；博客來回饋12/29截止，9項擷取失敗與8項公開缺口仍保留。",
   "highlights": [
     {
       "kind": "official_activity",
-      "provider_id": "taiwanpay",
-      "provider_name": "台灣 Pay",
-      "title": "汐止TWQR買菜20%方案已公告額滿",
-      "summary": "本輪官方API明載「活動額滿」；原10/8–12/31於汐止指定市場、夜市及農會受理的TWQR店家掃碼享20%非即時現金回饋，每金融卡／帳戶上限300元，總池435,000元。這是今日新觀察到的變更，無法確認實際額滿時間；僅此方案額滿，勿再為該回饋新增消費。",
-      "url": "https://www.taiwanpay.com.tw/fisc-tpay/news/event/01M25DF97H38K4205DRVJ2VYKJ"
+      "provider_id": "linepaymoney",
+      "provider_name": "LINE Pay Money",
+      "title": "十二月乘車碼10%與20%兩項加碼皆於12/28 02:00額滿",
+      "summary": "官方今日公告：十二月優惠一（每月前10趟10%）及優惠二（單月累計30筆、每筆實付大於0元的20%）均於12/28 02:00額滿；活動原期間10/1–12/31。僅指十二月這兩項名額，勿將30%標題視為仍可取得；個人任務與券況請查App。",
+      "url": "https://web-tw-pay.line.me/cms/event/template1.3/6e2f1143-fdd5-4a01-9583-611668f4e733"
     },
     {
       "kind": "official_activity",
-      "provider_id": "jkopay",
-      "provider_name": "街口支付",
-      "title": "Shopline年末街口券今日12/25 23:59截止",
-      "summary": "12/1–12/25須先於App領券，並在指定電商品牌完成街口付款：滿1,500元享93折、最高折100元（600張）；滿2,500元享92折、最高折200元（650張）。單筆限一券、每人每券一次、先折先贏；付款時無券可用代表已折抵完畢，公開無法確認剩餘券額及個人券況。",
-      "url": "https://mkt.jkopay.com/zh-TW/event/shopline202612"
+      "provider_id": "linepaymoney",
+      "provider_name": "LINE Pay Money",
+      "title": "TPASS最高63%方案：十二月乘車碼優惠一、二額滿",
+      "summary": "12/1–12/31方案頁亦公告：優惠一10%及優惠二20%於12/28 02:00額滿，與乘車碼活動同一組優惠，勿重複計算。優惠三TPASS常客最高30%及早鳥加碼3%、優惠四好樂投抽獎券未因此公告額滿；各自仍須符合登錄與資格，不保證個人可領。",
+      "url": "https://web-tw-pay.line.me/cms/event/template1.3/a120d186-5e63-4e58-b654-4fbe02df9d8d"
     },
     {
       "kind": "official_activity",
-      "provider_id": "easywallet",
-      "provider_name": "悠遊付",
-      "title": "微風聖誕滿額酬賓券今日12/25截止",
-      "summary": "12/5–12/25於微風廣場、南京、信義、南山、松高適用櫃位，單筆滿2,500元贈100元紙本酬賓券；指定專櫃滿12,000元贈600元，兩類不可重複兌換。每戶最多3份，總限800份／8萬元，券至2027/1/10；額滿於贈獎處公告，公開剩餘名額未知。最高15%另須符合週五、錢包或銀行扣款及各項疊加條件與上限。",
-      "url": "https://easywallet.easycard.com.tw/benefit/content?id=1793083721"
+      "provider_id": "icashpay",
+      "provider_name": "icash Pay",
+      "title": "博客來讀書日回饋至12/29，兩個回饋池分開計算",
+      "summary": "12/27–12/29於博客來單筆全額用icash Pay滿2,500元回饋100點OPENPOINT，可累贈、每戶上限300點，總池10萬點；綁uniopen聯名卡另有同門檻加碼、每戶上限300點，總池30萬點。額滿不另公告，剩餘額度公開無法確認；一般商品實付計算，不含點數折抵，退貨不回饋。",
+      "url": "https://www.icashpay.com.tw/Activity/Detail/2694"
     }
   ],
   "supplemental_activities": []

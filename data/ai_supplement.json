@@ -1,39 +1,31 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T08:23:03.968822+08:00",
-  "headline": "博客來回饋與手機門號轉帳抽獎今日截止，兩項王道新戶活動明日截止；2項擷取失敗與8項公開缺口保留。",
+  "generated_at": "2026-12-30T01:38:39.823Z",
+  "headline": "王道新戶兩項活動今日截止；耐斯購物20%回饋已公告額滿，部分來源及App名額仍未確認。",
   "highlights": [
     {
-      "kind": "official_activity",
-      "provider_id": "icashpay",
-      "provider_name": "icash Pay",
-      "title": "博客來讀書日回饋今日12/29截止，兩池分開計算",
-      "summary": "12/27–12/29於博客來單筆全額用icash Pay滿2,500元回饋100點OPENPOINT，可累贈、每戶上限300點，總池10萬點；綁uniopen聯名卡另有同門檻加碼、每戶上限300點，總池30萬點。額滿不另公告，剩餘額度公開無法確認；限一般商品實付，不含點數折抵，退貨不回饋。",
-      "url": "https://www.icashpay.com.tw/Activity/Detail/2694"
-    },
-    {
-      "kind": "official_activity",
-      "provider_id": "taiwanpay",
-      "provider_name": "台灣 Pay",
-      "title": "手機門號轉帳紅包抽獎今日12/29截止",
-      "summary": "11/27–12/29活動一：用「台灣行動支付」App的手機門號轉帳功能，每成功轉出666元以上至手機門號，可獲1次紅包抽獎機會；每一金融卡／帳戶轉入同一門號，每日最多5次。屬抽獎，非保證獲得888元；指定加碼日與活動二另依官方辦法。",
-      "url": "https://www.taiwanpay.com.tw/fisc-tpay/news/event/01M25CYPR7C5B412Z21PPAJ4N4"
-    },
-    {
-      "kind": "official_activity",
+      "kind": "ending_soon",
       "provider_id": "easywallet",
       "provider_name": "悠遊付",
-      "title": "王道新戶悠遊付500元活動12/30截止，限前850名啟用",
-      "summary": "11/1–12/30首次經悠遊付指定連結開立王道帳戶，啟用後30天內以悠遊付綁該帳戶消費扣款不限金額滿3筆，回饋500元至王道帳戶，每會員限一次；限前850名帳戶啟用者，額滿由銀行公告。今日重讀銀行條款未見明確額滿公告，仍不保證名額；回饋時須維持正常連結。",
+      "title": "王道新戶悠遊付500元今日12/30截止，限前850名啟用",
+      "summary": "11/1–12/30首次經悠遊付指定連結開立王道帳戶，啟用後30天內以悠遊付綁該帳戶消費扣款不限金額滿3筆，回饋500元至王道帳戶，每會員一次；限前850名啟用者。今日重讀主辦銀行條款未見明確額滿公告，剩餘名額未知；回饋時須維持正常連結。",
       "url": "https://easywallet.easycard.com.tw/benefit/content?id=1793608330"
     },
     {
-      "kind": "official_activity",
+      "kind": "ending_soon",
       "provider_id": "ipassmoney",
       "provider_name": "一卡通 MONEY",
-      "title": "王道新戶iPASS MONEY 600元活動12/30截止，限前830名核卡",
-      "summary": "須為未曾持有王道存款帳戶的新戶，經iPASS MONEY指定連結開戶，核卡後30天內以王道簽帳金融卡綁iPASS MONEY完成一般消費不限金額3筆，回饋600元儲值金，每會員一次；限前830名核卡者，額滿由銀行公告、剩餘名額未確認。12月核卡回饋預定2027/2/28前，回饋時仍須正常綁定；與悠遊付500元活動條件分開。",
+      "title": "王道新戶iPASS MONEY 600元今日12/30截止，限前830名核卡",
+      "summary": "限未曾持有王道存款帳戶的新戶，經iPASS MONEY指定連結開戶，核卡後30天內以王道簽帳金融卡綁iPASS MONEY完成一般消費不限金額3筆，回饋600元儲值金，每會員一次；限前830名核卡，剩餘名額未確認。12月核卡預定2027/2/28前回饋，須持續正常綁定。",
       "url": "https://www.i-pass.com.tw/Preferential/Detail/GMZDONI3CBS27642MKg1"
+    },
+    {
+      "kind": "sold_out",
+      "provider_id": "taiwanpay",
+      "provider_name": "台灣 Pay",
+      "title": "耐斯購物20%回饋新增額滿公告",
+      "summary": "官方今日API標題明確公告「活動額滿」。原活動7/1–2027/3/31於耐斯廣場購物中心及耐斯王子大飯店指定櫃位，用台灣Pay付款條碼享20%現金回饋、每卡／帳戶上限1,000元，總池110萬元；現已額滿，不再當成可取得的回饋推薦。",
+      "url": "https://www.taiwanpay.com.tw/fisc-tpay/news/event/01KTBE68A6TEEZDMT9MYRXJDY4"
     }
   ],
   "supplemental_activities": []

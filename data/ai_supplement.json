@@ -1,31 +1,31 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T01:38:39.823Z",
-  "headline": "王道新戶兩項活動今日截止；耐斯購物20%回饋已公告額滿，部分來源及App名額仍未確認。",
+  "generated_at": "2026-12-31T00:20:36.653Z",
+  "headline": "多項2026優惠今日截止；icash Pay新季優惠元旦起接續，週日7%首次適用1月3日，部分來源與名額仍未確認。",
   "highlights": [
     {
-      "kind": "ending_soon",
-      "provider_id": "easywallet",
-      "provider_name": "悠遊付",
-      "title": "王道新戶悠遊付500元今日12/30截止，限前850名啟用",
-      "summary": "11/1–12/30首次經悠遊付指定連結開立王道帳戶，啟用後30天內以悠遊付綁該帳戶消費扣款不限金額滿3筆，回饋500元至王道帳戶，每會員一次；限前850名啟用者。今日重讀主辦銀行條款未見明確額滿公告，剩餘名額未知；回饋時須維持正常連結。",
-      "url": "https://easywallet.easycard.com.tw/benefit/content?id=1793608330"
+      "kind": "upcoming",
+      "provider_id": "icashpay",
+      "provider_name": "icash Pay",
+      "title": "元旦起uniopen聯名卡單筆滿199元享3%回饋",
+      "summary": "2027/1/1–6/30以icash Pay綁uniopen聯名卡，全通路單筆滿199元享3% OPENPOINT，每戶每月上限150點；每月總池250萬點、全期1,500萬點。指定任務另有銀行回饋，不能直接視為人人可拿8%；限一般商品，排除儲值、繳費及點數折抵等。今日尚未開始，額滿不另通知。",
+      "url": "https://www.icashpay.com.tw/Activity/Detail/2727"
     },
     {
-      "kind": "ending_soon",
-      "provider_id": "ipassmoney",
-      "provider_name": "一卡通 MONEY",
-      "title": "王道新戶iPASS MONEY 600元今日12/30截止，限前830名核卡",
-      "summary": "限未曾持有王道存款帳戶的新戶，經iPASS MONEY指定連結開戶，核卡後30天內以王道簽帳金融卡綁iPASS MONEY完成一般消費不限金額3筆，回饋600元儲值金，每會員一次；限前830名核卡，剩餘名額未確認。12月核卡預定2027/2/28前回饋，須持續正常綁定。",
-      "url": "https://www.i-pass.com.tw/Preferential/Detail/GMZDONI3CBS27642MKg1"
+      "kind": "upcoming",
+      "provider_id": "icashpay",
+      "provider_name": "icash Pay",
+      "title": "新一季週日7%回饋，首次適用日為1月3日",
+      "summary": "2027/1/1–3/31期間每週日，限icash Pay帳戶餘額或連結銀行帳戶，全通路單筆滿200元享7% OPENPOINT，每戶每月上限150點、每月總池100萬點。首次適用為1/3；信用卡付款不適用，須全額指定付款並排除儲值、代收及點數折抵等，額滿不另通知。",
+      "url": "https://www.icashpay.com.tw/Activity/Detail/2598"
     },
     {
-      "kind": "sold_out",
-      "provider_id": "taiwanpay",
-      "provider_name": "台灣 Pay",
-      "title": "耐斯購物20%回饋新增額滿公告",
-      "summary": "官方今日API標題明確公告「活動額滿」。原活動7/1–2027/3/31於耐斯廣場購物中心及耐斯王子大飯店指定櫃位，用台灣Pay付款條碼享20%現金回饋、每卡／帳戶上限1,000元，總池110萬元；現已額滿，不再當成可取得的回饋推薦。",
-      "url": "https://www.taiwanpay.com.tw/fisc-tpay/news/event/01KTBE68A6TEEZDMT9MYRXJDY4"
+      "kind": "upcoming",
+      "provider_id": "icashpay",
+      "provider_name": "icash Pay",
+      "title": "7-ELEVEN指定銀行10%活動1月1日開始",
+      "summary": "2027/1/1–6/30以icash Pay綁指定銀行指定信用卡，在7-ELEVEN實體門市單筆滿150元享10% OPENPOINT；每戶每月每銀行上限100點，各銀行總池分開計算。適用卡別含排除條件，須先核對辦法；不含X store、儲值、代收及點數折抵等。今日尚未開始，限量條款不代表已額滿。",
+      "url": "https://www.icashpay.com.tw/Activity/Detail/2732"
     }
   ],
   "supplemental_activities": []
